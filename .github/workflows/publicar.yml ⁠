@@ -1,0 +1,23 @@
+name: Publicar no servidor do Rodrigo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftp.serraseformas.com.br
+          username: alexsite2027@serraseformas.com.br
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/_fonte/**

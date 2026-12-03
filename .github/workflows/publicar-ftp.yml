@@ -1,0 +1,29 @@
+# Publica o site na hospedagem por FTP a cada push na branch main.
+# Os dados de acesso ficam em Settings > Secrets and variables > Actions:
+#   FTP_SERVIDOR  (ex.: ftp.serraseformas.com.br)
+#   FTP_USUARIO
+#   FTP_SENHA
+#   FTP_PASTA     (opcional; padrão: public_html/)
+name: Publicar no servidor (FTP)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar arquivos por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          server-dir: ${{ secrets.FTP_PASTA || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            _fonte/**
+            README.md

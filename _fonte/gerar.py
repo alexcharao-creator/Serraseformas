@@ -48,6 +48,7 @@ def norm(s): return "".join(c for c in unicodedata.normalize("NFD", s) if unicod
 # ---- estilo, símbolos e script das tabelas ----
 css = open(os.path.join(FONTE, "estilo.css"), encoding="utf-8").read()
 css += "\n.lista a{color:inherit}.sr{position:absolute;left:-9999px}\n.grade .grupo{grid-column:1/-1;margin:0;padding:14px 22px 10px;background:var(--bg);font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mata)}\n.ref-cat{margin:44px 0 6px;scroll-margin-top:90px}.ref-cat>h2{font-size:30px}.ref-cat>p{color:var(--muted);margin:4px 0 18px}.ref-grupo h3{font-size:19px;margin:22px 0 10px;font-weight:400}\n.corpo figure.foto img{max-height:560px;background:#fff;object-fit:contain}.corpo figure.foto figcaption strong{color:var(--ink,#1d2a22)}.corpo .credito{display:block;font-size:12px;margin-top:4px;opacity:.85}.corpo .credito a{color:inherit}.corpo .par.fotos2{align-items:start}.corpo .par.fotos2 img{aspect-ratio:auto;max-height:420px;object-fit:contain}.corpo .ver-museu{border:1px dashed var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;background:var(--card)}.corpo .ver-museu p{margin:4px 0;font-size:15px}.corpo .ver-museu .vm-t{font-weight:600}@media(max-width:600px){.corpo .par.fotos2{grid-template-columns:1fr}}\n"
+css += open(os.path.join(FONTE, "inicio.css"), encoding="utf-8").read()
 simbolos = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lupa" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></svg>'
 stack_js = """<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>"""
 ESCOLAS, PAUTAS = ler("escolas"), ler("pautas")
@@ -90,7 +91,9 @@ def pagina(nome, titulo, descricao, corpo, ativo=""):
 """
 
 _pagina_base = pagina
-def pagina(nome, *a, **k): return xiloteca.decorar(nome, _pagina_base(nome, *a, **k))
+def pagina(nome, *a, **k):
+    h = _pagina_base(nome, *a, **k)
+    return h.replace("<body>", '<body class="inicio2">', 1) if nome == "index.html" else xiloteca.decorar(nome, h)
 
 def miniatura(a):
     u = foto_de(a)
@@ -122,77 +125,100 @@ shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fotos.js")
 
 # ---- início ----
 oficina = next((a for a in A if a["slug"] == "como-montar-sua-oficina"), A[0])
-def cartao(sid, nome, desc): return f'<a href="{pag_secao(sid)}"><h3>{nome}<span>{conta(sid) or "em breve"}</span></h3><p>{desc}</p></a>'
-grade = '<p class="grupo">Na bancada</p>' + "".join(cartao(*x) for x in SECOES if x[0] in BANCADA)
-grade += '<p class="grupo">Para ler e aprender</p>' + "".join(cartao(*x) for x in SECOES if x[0] not in BANCADA)
-grade += f'<a href="referencias.html"><h3>Referências<span>{sum(len(p["itens"]) for p in R)}</span></h3><p>Canais do YouTube, sites e cursos online, livros, revistas e lojas do mundo todo.</p></a>'
-cursos = "".join(f'<a href="{e(x["u"]) if x["u"] else "#cursos"}"{" target=\"_blank\" rel=\"noopener\"" if x["u"] else ""}><span class="tipo">{e(x["local"])}</span><strong>{e(x["nome"])}</strong><p>{e(x["d"])}</p><em>{e(x.get("em") or ("Site e cursos" if x["u"] else "Agenda a confirmar"))}</em></a>' for x in ESCOLAS)
-pautas = "".join(f'<li><small>{e(x["s"])} · {e(x["st"])}</small><b>{e(x["t"])}</b><span>{e(x["d"])}</span></li>' for x in PAUTAS)
-bloco_pautas = (f'<section class="band faixa-clara"><div class="wrap"><span class="eyebrow">Próximos artigos</span><h2>Em preparação</h2><p class="contagem" style="margin-bottom:18px">Pautas planejadas, ainda não publicadas.</p><ul class="pautas">{pautas}</ul></div></section>') if PAUTAS else ""
 def foto_de(a):
     if a["slug"] == "como-montar-sua-oficina": return "media/oficina-desengrosso-entrada.webp"
     imgs = re.findall(r'<img src="([^"]+)"', a["corpo"])
     return next((u for u in imgs if not u.lower().endswith(".png")), imgs[0] if imgs else "media/pedra-itaipava.webp")
-GUIAS = ["como-montar-sua-oficina", "plainas-de-metal-guia", "regulagem-serra-de-fita", "graminho-tipos-uso-e-exercicios", "cinco-exercicios-plaina", "afiacao-metodo-morito", "espiga-e-furo", "escolher-armazenar-madeira"]
+# ---- início (estrutura "portal por assunto", dez/2026) ----
+CARTA = [
+ "Já procurou como afiar um formão, regular uma plaina ou escolher a lixa certa e só encontrou respostas em inglês, dispersas em vídeos soltos? Pois o melhor da marcenaria repousa em livros, manuais e revistas de outros idiomas.",
+ "Para devolver à bancada o tempo gasto garimpando a internet, criei o Serras &amp; Formas, uma biblioteca de guias práticos, projetos, estudos de ferramentas e traduções comentadas, escritos em português e sempre com as fontes.",
+ "Sou um entusiasta, com uma pequena oficina na serra de Petrópolis, entre o perfume do cedro e o chiado da plaina. Não sou profissional… mas anoto, com todo o rigor, o que aprendo, para que a sua próxima peça saia melhor.",
+]
+MOSAICO = [  # (seção, imagem, resumo curto, estilo extra da imagem)
+ ("oficina", "media/oficina-vista-fundo.webp", "Layout, bancada, organização", ""),
+ ("ferramentas", "media/plaina-stanley-morito.webp", "Plainas, formões, graminhos", "object-position:center 40%"),
+ ("maquinas", "media/guias-serra-frente.jpg", "Serra de fita, regulagens", ""),
+ ("encaixes", "media/cunhas-espiga-passante.webp", "Espiga, furo, rabo de andorinha", "object-position:center 55%"),
+ ("madeiras", "media/madeiras-secao-tronco.svg", "Escolher, secar, armazenar", "object-fit:contain;object-position:center 18%;background:#1b4136"),
+ ("afiacao", "media/gabarito-veritas-mk2.webp", "Pedras, ângulos e escolas", ""),
+ ("acabamento", "media/maquete-graos-lixa.webp", "Lixas, óleos e sequências", ""),
+ ("projetos", "media/mini-cadeira-cunhas.webp", "Mesas, tábuas, cadeiras", "object-position:center 72%;transform:scale(1.35);transform-origin:60% 62%"),
+]
+LER = ["mestres", "historia", "formacao", "traducoes", "glossario"]
+LER_DESC = {"mestres": "Perfis de marceneiros, autores e livros", "historia": "Design, ferramentas e tradições",
+            "formacao": "Escolas presenciais no Brasil e no mundo", "traducoes": "Textos clássicos em português",
+            "glossario": "Vocabulário português–inglês"}
+def tile(sid, img, res, est, grande=False):
+    n = conta(sid)
+    return (f'<a href="{pag_secao(sid)}"{" class=\"grande\"" if grande else ""}><img src="{img}" alt="" loading="eager"{f" style=\"{est}\"" if est else ""}>'
+            f'<div><h3>{SEC[sid][1]}</h3><span>{plural(n, "artigo", "artigos")} · {res}</span></div></a>')
+mosaico = "".join(tile(*m, grande=(i == 0)) for i, m in enumerate(MOSAICO))
+mosaico += ('<a href="biblioteca.html" class="todos"><img src="media/jogo-de-formoes.svg" alt="" style="object-position:center top">'
+            f'<div><h3>Todos os {len(SECOES)} assuntos →</h3><span>Biblioteca completa</span></div></a>')
+def cartao_artigo(a, resumo=True):
+    p = f"<p>{e(a['resumo'][:130].rsplit(' ', 1)[0])}…</p>" if resumo and len(a["resumo"]) > 130 else (f"<p>{e(a['resumo'])}</p>" if resumo else "")
+    return (f'<a class="cartao" href="{pag_artigo(a)}"><img src="{miniatura(a) if False else foto_de(a)}" alt="" loading="lazy"><div>'
+            f'<span class="meta"><b>{e(SEC[a["secao"]][1])}</b>{e(a["tipo"])} · {minutos(a)} min</span><h3>{e(a["titulo"])}</h3>{p}</div></a>')
+GUIAS = ["como-montar-sua-oficina", "plainas-de-metal-guia", "regulagem-serra-de-fita", "afiacao-metodo-morito", "graminho-tipos-uso-e-exercicios", "cinco-exercicios-plaina", "espiga-e-furo", "escolher-armazenar-madeira"]
 POR = {a["slug"]: a for a in A}
-def slide(a, n):
-    if a["slug"] == "como-montar-sua-oficina":
-        olho, tit = "Organização do espaço · 17,3 m²", "Quer montar sua oficina e não sabe por onde começar?"
-        txt = "Uma garagem de 6,40 × 2,70 m serve de estudo de caso para discutir layout, circulação, posição das máquinas, bancada, iluminação, energia, armazenamento e controle de pó. Não é um modelo a copiar: é um ponto de partida para pensar no seu espaço."
-    else:
-        olho, tit, txt = f'{SEC[a["secao"]][1]} · {minutos(a)} min de leitura', e(a["titulo"]), e(a["resumo"])
-    return f'<a class="feature" href="{pag_artigo(a)}"><img src="{foto_de(a)}" alt="" loading="{"eager" if n == 0 else "lazy"}"><div><span class="eyebrow">{olho}</span><h3>{tit}</h3><p>{txt}</p><span class="mais">Ler o guia completo →</span></div></a>'
 guias = [POR[g] for g in GUIAS if g in POR]
-BLOCO_GUIAS = f'''<section class="band guias-band cor-verde"><div class="wrap">
-<span class="eyebrow">Primeiro guia publicado</span><h2>Comece pela oficina</h2>
-<div class="arraste"><span>Arraste para o lado para ver outros guias</span><span class="setas"><button type="button" data-d="-1" aria-label="Guia anterior">←</button><button type="button" data-d="1" aria-label="Próximo guia">→</button></span></div>
-<div class="carrossel" tabindex="0" aria-label="Guias publicados">{"".join(slide(a, n) for n, a in enumerate(guias))}</div>
-</div></section>
-<script>(()=>{{const c=document.querySelector('.carrossel');document.querySelectorAll('.arraste button').forEach(b=>b.onclick=()=>c.scrollBy({{left:b.dataset.d*c.clientWidth*.9,behavior:'smooth'}}))}})()</script>'''
-BLOCO_RECENTES = f'''<section class="band recentes cor-ouro"><div class="wrap"><div class="titulo-bloco"><div><span class="eyebrow">Novidades</span><h2>Publicados recentemente</h2></div></div>
-<ul class="lista com-foto">{"".join(item_lista(a, True) for a in A[:4])}</ul>
-<p class="ver-mais"><a href="biblioteca.html">Veja mais publicações →</a></p></div></section>'''
-inicio = f"""<section class="hero hero-capa"><div class="wrap hero-grid">
-<div><span class="eyebrow">Petrópolis · Serra Fluminense</span>
-<h1>O prazer de aprender, criar e compartilhar.</h1>
-<p class="sub">Guias, ferramentas, projetos e técnicas de marcenaria em português. Um caderno de bancada onde a madeira e o aço encontram a precisão e a dedicação.</p>
-<div class="botoes"><a class="btn" href="biblioteca.html">Explorar o acervo</a><a class="btn sec" href="#sobre">Conheça o projeto</a></div>
-<form class="busca" role="search" action="biblioteca.html" method="get"><svg aria-hidden="true"><use href="#lupa"/></svg><label class="sr" for="q-inicio">Buscar no acervo</label><input id="q-inicio" name="q" type="search" placeholder="Buscar: afiação, serra de fita, encaixe…" autocomplete="off"></form>
-</div>
-<p class="capa-legenda">Serra dos Órgãos e o Dedo de Deus, a paisagem da Serra Fluminense.</p>
-</div></section>
+pautas = "".join(f'<li><small>{e(x["s"])} · {e(x["st"])}</small><b>{e(x["t"])}</b><span>{e(x["d"])}</span></li>' for x in PAUTAS)
+bloco_pautas = (f'<section class="band faixa-clara"><div class="wrap"><span class="eyebrow">Próximos artigos</span><h2>Em preparação</h2><p class="contagem" style="margin-bottom:18px">Pautas planejadas, ainda não publicadas.</p><ul class="pautas">{pautas}</ul></div></section>') if PAUTAS else ""
+escolas_li = "".join(f'<li><a href="{e(x["u"]) if x["u"] else "escolas.html"}"{" target=\"_blank\" rel=\"noopener\"" if x["u"] else ""}><b>{e(x["nome"])}</b><span>{e(x["local"])}</span></a></li>' for x in ESCOLAS[:9])
+inicio = f"""<section class="portal">
+ <div class="esq"><span class="eyebrow">Biblioteca de marcenaria em português</span>
+  <h1>Do tronco à peça fina: aprenda a técnica, escolha o assunto.</h1>
+  <p class="sub">Guias, ferramentas, encaixes, madeiras e os grandes mestres, escritos numa pequena oficina na serra de Petrópolis, sempre com as fontes.</p>
+  <form class="busca" role="search" action="biblioteca.html" method="get"><svg aria-hidden="true"><use href="#lupa"/></svg><label class="sr" for="q-inicio">Buscar no acervo</label><input id="q-inicio" name="q" type="search" placeholder="O que você quer aprender? Afiação, plaina, encaixe…" autocomplete="off"></form>
+  <figure class="mestre"><img src="media/morito-curso-capa.jpg" alt="Alexandre Charão com o mestre Morito Ebine" width="901" height="901">
+   <figcaption><p><b>Com o mestre Morito Ebine</b>, no curso de afiação e lixamento a óleo. Aqui eu registro o que aprendo com quem ensina de verdade.</p>
+   <div class="nums"><div><b>{len(A)}</b><span>artigos</span></div><div><b>{len(SECOES)}</b><span>assuntos</span></div><div><b>{len(ESCOLAS)}</b><span>escolas no Brasil</span></div></div></figcaption></figure>
+ </div>
+ <nav class="mosaico" aria-label="Assuntos">{mosaico}</nav>
+</section>
 
-<section class="band" id="sobre"><div class="wrap intro so">
-<div><span class="eyebrow">Por que este site existe</span><h2>Um caderno aberto de marcenaria</h2>
-<p>Já procurou como afiar um formão, regular uma plaina ou escolher a lixa certa e só encontrou respostas em inglês, dispersas em vídeos soltos? Pois o melhor da marcenaria repousa em livros, manuais e revistas de outros idiomas.</p>
-<p>Para devolver à bancada o tempo gasto garimpando a internet, criei o Serras &amp; Formas, uma biblioteca de guias práticos, projetos, estudos de ferramentas e traduções comentadas, escritos em português e sempre com as fontes.</p>
-<p>Sou um entusiasta, com uma pequena oficina na serra de Petrópolis, entre o perfume do cedro e o chiado da plaina. Não sou profissional… mas anoto, com todo o rigor, o que aprendo, para que a sua próxima peça saia melhor.</p>
-<div class="assina">{ASSINATURA}<span>Petrópolis, Serra Fluminense</span></div></div>
-
+<section class="faixa-inicio"><div class="wrap">
+ <div class="tb"><div><span class="eyebrow">Novidades</span><h2>Novos no acervo</h2></div><a href="biblioteca.html">Ver todas as publicações →</a></div>
+ <div class="cartoes">{"".join(cartao_artigo(a) for a in A[:4])}</div>
 </div></section>
 
-{BLOCO_RECENTES}
+<section class="faixa-inicio" style="padding-top:0"><div class="wrap">
+ <div class="tb"><div><span class="eyebrow">Para ler e aprender</span><h2>Além da bancada</h2></div><a href="referencias.html">Referências: canais, sites e livros →</a></div>
+ <div class="ler">{"".join(f'<a href="{pag_secao(s)}"><b>{plural(conta(s), "artigo", "artigos")}</b><h3>{SEC[s][1]}</h3><p>{LER_DESC[s]}</p></a>' for s in LER)}</div>
+</div></section>
 
-{BLOCO_GUIAS}
+<section class="carta-serra" id="sobre"><div class="wrap">
+ <figure><img src="media/plaina-bancada-oficina.webp" alt="Plaina na bancada da oficina" loading="lazy"></figure>
+ <div class="txt"><span class="eyebrow">Por que este site existe</span><h2>Um caderno aberto de marcenaria</h2>
+ {"".join(f"<p>{p}</p>" for p in CARTA)}
+ <div class="assina">{ASSINATURA}<span>Petrópolis, Serra Fluminense</span></div></div>
+</div></section>
 
-<section class="band faixa-clara cor-branca"><div class="wrap">
-<div class="titulo-bloco"><div><span class="eyebrow">Biblioteca em construção</span><h2>Explore por assunto</h2></div><a href="biblioteca.html">Ver o acervo inteiro</a></div>
-<div class="grade">{grade}</div></div></section>
+<section class="faixa-inicio"><div class="wrap">
+ <div class="tb"><div><span class="eyebrow">Por onde começar</span><h2>Guias essenciais</h2></div><a href="biblioteca.html">Todos os guias →</a></div>
+ <div class="cartoes">{"".join(cartao_artigo(a) for a in guias)}</div>
+</div></section>
 
 {bloco_pautas}
 
-<section class="band" id="cursos"><div class="wrap">
-<div class="titulo-bloco"><div><span class="eyebrow">Formação presencial</span><h2>Escolas e cursos</h2></div><a href="secao-formacao.html">Escolas no exterior</a></div>
-<p class="lede" style="max-width:62ch;color:var(--muted);margin:0 0 22px">Nenhum livro, nenhum vídeo substitui a mão de um mestre corrigindo a sua. Minha recomendação mais importante para quem começa: <strong>procure aulas práticas com orientação de profissionais</strong>. Reuni {len(ESCOLAS)} escolas e mestres no Brasil, separados por estado, com uma resenha de cada um.</p>
-<p class="ver-escolas"><a class="botao-escolas" href="escolas.html">Clique aqui para conhecer as escolas →</a></p>
-<p class="lede" style="margin:24px 0 0;color:var(--muted)">No exterior: escolas nos <a href="artigo-escolas-de-marcenaria-eua.html">Estados Unidos</a>, no <a href="artigo-escolas-de-marcenaria-canada.html">Canadá</a>, na <a href="artigo-escolas-de-marcenaria-reino-unido.html">Inglaterra e Escócia</a>, na <a href="artigo-escolas-de-marcenaria-franca.html">França</a>, na <a href="artigo-escolas-de-marcenaria-espanha.html">Espanha</a> e <a href="artigo-escolas-de-marcenaria-pelo-mundo.html">pelo mundo</a>. Prefere aprender online? <a href="referencias.html">Canais, sites e livros →</a></p><p class="discreto"><a href="fabricantes.html">Quem faz as ferramentas? Conheça os fabricantes →</a></p></div></section>
+<section class="escolas-inicio" id="cursos"><div class="wrap">
+ <figure><img src="media/morito-retrato-plaina.webp" alt="Morito Ebine aplainando na bancada do seu ateliê" loading="lazy"><figcaption>O mestre Morito Ebine na bancada do seu ateliê. Foto: Rafael Mollica.</figcaption></figure>
+ <div><div class="tb"><div><span class="eyebrow">Formação presencial</span><h2>Escolas e cursos</h2></div><a href="escolas.html">Ver as {len(ESCOLAS)} escolas no Brasil →</a></div>
+  <p>Nenhum livro, nenhum vídeo substitui a mão de um mestre corrigindo a sua. Minha recomendação mais importante para quem começa: <strong>procure aulas práticas com orientação de profissionais</strong>.</p>
+  <ul class="lst">{escolas_li}</ul>
+  <p class="ext">No exterior: <a href="artigo-escolas-de-marcenaria-eua.html">Estados Unidos</a>, <a href="artigo-escolas-de-marcenaria-canada.html">Canadá</a>, <a href="artigo-escolas-de-marcenaria-reino-unido.html">Inglaterra e Escócia</a>, <a href="artigo-escolas-de-marcenaria-franca.html">França</a>, <a href="artigo-escolas-de-marcenaria-espanha.html">Espanha</a> e <a href="artigo-escolas-de-marcenaria-pelo-mundo.html">pelo mundo</a> · <a href="fabricantes.html">Quem faz as ferramentas?</a></p>
+ </div>
+</div></section>
 
 <section class="band seguranca" id="seguranca"><div class="wrap">
 <span class="eyebrow">Antes de começar</span><h2>Segurança em primeiro lugar</h2>
 <p>A lâmina que corta a madeira não distingue a fibra do dedo. Ferramentas afiadas, máquinas de alta rotação e a poeira fina pedem respeito.</p>
 <p>Este site reúne estudos e experiência pessoal: não substitui cursos presenciais, manuais dos fabricantes nem a orientação de profissionais. Cada leitor responde pelos riscos que assume.</p>
 <p>Antes de ligar uma máquina, faça um curso, conheça cada equipamento e use a proteção adequada. A segurança também é parte da arte.</p>
+<p class="creditos-inicio">Fotos do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica. Gabarito Veritas Mk.II: Lee Valley Tools.</p>
 </div></section>"""
+
 w("index.html", pagina("index.html", "Serras & Formas — Artigos e técnicas de marcenaria",
   "Guias, técnicas, projetos, glossário e estudos de marcenaria em português, reunidos por um entusiasta de marcenaria em Petrópolis, Serra Fluminense.", inicio, "inicio"))
 

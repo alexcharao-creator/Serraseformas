@@ -1,0 +1,41 @@
+# Verifica os links externos do site e os endereços principais no ar.
+# Roda só quando alguém pede (aba Actions > "Verificar links" > Run workflow),
+# porque a rede do ambiente do Claude não alcança a maioria dos sites.
+# Não altera nada no site: só lê e mostra um relatório no resumo da execução.
+name: Verificar links
+on:
+  workflow_dispatch:
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Endereços principais do site
+        run: |
+          for u in https://serraseformas.com.br/ https://www.serraseformas.com.br/ http://serraseformas.com.br/ http://www.serraseformas.com.br/ https://serraseformas.com.br/sitemap.xml https://serraseformas.com.br/robots.txt https://serraseformas.com.br/google55331feadcadd2ae.html https://serraseformas.com.br/fabricantes.html https://serraseformas.com.br/pagina-que-nao-existe.html; do
+            printf '%s  ' "$u"
+            curl -sS -o /dev/null -w '%{http_code} -> %{redirect_url}\n' --max-time 25 "$u" || echo "falhou"
+          done | tee enderecos.txt
+          { echo '### Endereços principais'; echo '```'; cat enderecos.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Links externos (lychee)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --scheme https --scheme http
+            --max-concurrency 6
+            --timeout 30
+            --max-retries 2
+            --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+            --exclude-path _fonte
+            --exclude-path .github
+            './*.html'
+          format: markdown
+          output: lychee/relatorio.md
+          fail: false
+      - name: Relatório
+        if: always()
+        run: |
+          cat lychee/relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          echo "=====RELATORIO====="
+          cat lychee/relatorio.md

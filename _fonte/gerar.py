@@ -290,6 +290,33 @@ for sid, nome, desc in SECOES:
     w(pag_secao(sid), pagina(pag_secao(sid), f"{nome}: guias de marcenaria em português — Serras & Formas",
       f"{desc} {plural(len(lista), 'artigo', 'artigos')} em português, com fontes e fotos.", corpo, "biblioteca", imagem=capa_sec, ld=lds))
 
+
+# ---- "Leia também": artigos relacionados ----
+_STOP = set("a o e de da do das dos em no na nas nos para com um uma uns umas que por como seu sua seus suas os as ao aos à às mais sem sobre entre cada quando onde quem qual pela pelo pelas pelos este esta isso essa esse".split())
+def _toks(a):
+    t = norm(a["titulo"] + " " + (a.get("descricao") or a["resumo"]))
+    return {w for w in re.findall(r"[a-z0-9]+", t) if len(w) > 3 and w not in _STOP}
+_TOK = {a["slug"]: _toks(a) for a in A}
+_LINKS = {a["slug"]: set(re.findall(r'href="artigo-([^"#]+)\.html', a["corpo"])) for a in A}
+def _nota(a, b):
+    ta, tb = _TOK[a["slug"]], _TOK[b["slug"]]
+    j = len(ta & tb) / (len(ta | tb) or 1)
+    return j + (0.12 if b["secao"] == a["secao"] else 0) + (0.08 if b["slug"] in _LINKS[a["slug"]] or a["slug"] in _LINKS[b["slug"]] else 0)
+_REL = {a["slug"]: sorted((b for b in A if b["slug"] != a["slug"]), key=lambda b: _nota(a, b), reverse=True)[:3] for a in A}
+# todo artigo é indicado por pelo menos um outro: o órfão entra no lugar do 3º do anfitrião mais próximo
+for _o in A:
+    _rec = lambda: {x["slug"]: sum(1 for v in _REL.values() for y in v if y["slug"] == x["slug"]) for x in A}
+    if _rec()[_o["slug"]]: continue
+    cont = _rec()
+    for host in sorted((h for h in A if h["slug"] != _o["slug"]), key=lambda h: _nota(h, _o), reverse=True):
+        ult = _REL[host["slug"]][-1]
+        if cont[ult["slug"]] > 1:
+            _REL[host["slug"]][-1] = _o; break
+def relacionados(a, n=3): return _REL[a["slug"]][:n]
+def bloco_leia(a):
+    cs = "".join(f'<a href="{pag_artigo(b)}"><img src="{miniatura(b)}" alt="{e(b["titulo"])}" loading="lazy"><span class="lt-sec">{e(SEC[b["secao"]][1])}</span><strong>{e(b["titulo"])}</strong></a>' for b in relacionados(a))
+    return f'<aside class="leia-tambem" aria-label="Leia também"><h2>Leia também</h2><div class="lt-grade">{cs}</div></aside>'
+
 # ---- artigos ----
 for a in A:
     s = SEC[a["secao"]]
@@ -321,7 +348,7 @@ for a in A:
 <div class="linha-meta"><span><b>{e(a["tipo"])}</b></span><span>{data_br(a["data"])}</span><span>{minutos(a)} min de leitura</span></div></div>
 <p class="lead" style="margin-top:22px">{e(a["resumo"])}</p>
 <div class="corpo">{ajusta_corpo(a["corpo"])}</div>
-{fontes}{viz}
+{fontes}{bloco_leia(a)}{viz}
 </article></div>"""
     w(pag_artigo(a), pagina(pag_artigo(a), f"{a['titulo']} — Serras & Formas", a.get("descricao") or a["resumo"], corpo, "biblioteca", imagem=capa, tipo="article", ld=[ld, trilha], publicado=a["data"]))
 

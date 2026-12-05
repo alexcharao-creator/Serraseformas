@@ -154,7 +154,7 @@ def tile(sid, img, res, est, grande=False):
     return (f'<a href="{pag_secao(sid)}"{" class=\"grande\"" if grande else ""}><img src="{img}" alt="" loading="eager"{f" style=\"{est}\"" if est else ""}>'
             f'<div><h3>{SEC[sid][1]}</h3><span>{plural(n, "artigo", "artigos")} · {res}</span></div></a>')
 mosaico = "".join(tile(*m, grande=(i == 0)) for i, m in enumerate(MOSAICO))
-mosaico += ('<a href="biblioteca.html" class="todos"><img src="media/jogo-de-formoes.svg" alt="" style="object-position:center top">'
+mosaico += ('<a href="biblioteca.html" class="todos"><img src="media/estojo-formoes-narex.webp" alt="" style="object-position:left 40%">'
             f'<div><h3>Todos os {len(SECOES)} assuntos →</h3><span>Biblioteca completa</span></div></a>')
 def cartao_artigo(a, resumo=True):
     p = f"<p>{e(a['resumo'][:130].rsplit(' ', 1)[0])}…</p>" if resumo and len(a["resumo"]) > 130 else (f"<p>{e(a['resumo'])}</p>" if resumo else "")

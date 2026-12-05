@@ -82,6 +82,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 <title>{e(titulo_seo(titulo))}</title>
 <meta name="description" content="{e(desc_seo(descricao))}">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="gIDhWt_2H_TGv1tY9i73rjH0lJe2ZNy08E8XJ0AUv8Q" />
 <link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="{tipo}"><meta property="og:url" content="{e(url)}"><meta property="og:site_name" content="Serras & Formas">
 <meta property="og:title" content="{e(titulo_seo(titulo))}"><meta property="og:description" content="{e(desc_seo(descricao))}">

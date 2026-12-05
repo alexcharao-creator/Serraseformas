@@ -126,6 +126,7 @@ shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fotos.js")
 # ---- início ----
 oficina = next((a for a in A if a["slug"] == "como-montar-sua-oficina"), A[0])
 def foto_de(a):
+    if a.get("capa"): return a["capa"]
     if a["slug"] == "como-montar-sua-oficina": return "media/oficina-desengrosso-entrada.webp"
     imgs = re.findall(r'<img src="([^"]+)"', a["corpo"])
     return next((u for u in imgs if not u.lower().endswith(".png")), imgs[0] if imgs else "media/pedra-itaipava.webp")

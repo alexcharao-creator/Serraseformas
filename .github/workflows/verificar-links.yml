@@ -5,12 +5,30 @@
 name: Verificar links
 on:
   workflow_dispatch:
+    inputs:
+      urls:
+        description: "Opcional: endereços separados por espaço para conferir um a um (vazio = verificar o site todo)"
+        required: false
+        default: ""
 jobs:
   verificar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Conferir endereços avulsos
+        if: ${{ inputs.urls != '' }}
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          echo "=====AVULSOS====="
+          for u in $URLS; do
+            r=$(curl -sS -L -o /dev/null --max-time 40 -A "$UA" -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" -H "Accept-Language: pt-BR,pt;q=0.9,en;q=0.8" -w '%{http_code} %{num_redirects} %{url_effective}' "$u" 2>&1) || r="falhou: $r"
+            echo "$u  =>  $r"
+          done | tee avulsos.txt
+          { echo '### Endereços avulsos'; echo '```'; cat avulsos.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Endereços principais do site
+        if: ${{ inputs.urls == '' }}
         run: |
           for u in https://serraseformas.com.br/ https://www.serraseformas.com.br/ http://serraseformas.com.br/ http://www.serraseformas.com.br/ https://serraseformas.com.br/sitemap.xml https://serraseformas.com.br/robots.txt https://serraseformas.com.br/google55331feadcadd2ae.html https://serraseformas.com.br/fabricantes.html https://serraseformas.com.br/pagina-que-nao-existe.html; do
             printf '%s  ' "$u"
@@ -18,6 +36,7 @@ jobs:
           done | tee enderecos.txt
           { echo '### Endereços principais'; echo '```'; cat enderecos.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Links externos (lychee)
+        if: ${{ inputs.urls == '' }}
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
@@ -34,7 +53,7 @@ jobs:
           output: lychee/relatorio.md
           fail: false
       - name: Relatório
-        if: always()
+        if: ${{ always() && inputs.urls == '' }}
         run: |
           cat lychee/relatorio.md >> "$GITHUB_STEP_SUMMARY"
           echo "=====RELATORIO====="

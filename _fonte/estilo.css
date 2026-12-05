@@ -388,3 +388,13 @@ article.texto .cabeca{padding-top:0}
 /* assinatura com cumes: um pouco mais alta para manter a leitura */
 .assina .assinatura{height:50px}
 footer .rod .assinatura{height:32px}
+
+.guia-fab{max-width:760px;margin:0 0 22px;font-size:17px;line-height:1.65}
+.guia-fab p{margin:0 0 14px}
+.guia-tipos{font-size:14px;color:var(--mata);font-weight:600}
+.guia-nota{font-size:14px;opacity:.8}
+.ref-cat h2 small{font-size:14px;font-weight:400;opacity:.7;margin-left:6px}
+h3.fab-cat{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mata);margin:18px 0 10px}
+.refs .sem-link{background:var(--card);display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.para-fab{max-width:760px;font-size:17px;line-height:1.65}
+.ref-cat{scroll-margin-top:90px}

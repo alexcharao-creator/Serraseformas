@@ -134,7 +134,30 @@ def ajusta_corpo(h):
             return f'<img src="{poster}" alt="Quadro do vídeo" loading="lazy">'
         h = re.sub(r"<video[^>]*></video>", troca, h)
         h = h.replace("<figcaption>Vídeo da oficina:", "<figcaption>Vídeo da oficina (em breve no canal):")
-    return h
+    return ligar_marcas(h)
+
+MARCAS_LINK = {"Lie-Nielsen": "eua", "Stanley": "eua", "Starrett": "eua", "Benchcrafted": "eua", "Veritas": "canada", "Lee Valley": "canada",
+               "Vonder": "brasil", "Tramontina": "brasil", "Makita": "japao", "Festool": "alemanha", "Narex": "republica-tcheca"}
+def ligar_marcas(h):
+    """Liga a primeira menção de cada marca ao guia de fabricantes, só em texto corrido (fora de links, títulos, legendas e SVG)."""
+    feitas, saida, dentro = set(), [], []
+    for parte in re.split(r"(<[^>]+>)", h):
+        if parte.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", parte)
+            if m and m.group(2).lower() in ("a", "h1", "h2", "h3", "figcaption", "svg", "script", "style", "button"):
+                if m.group(1): 
+                    if dentro: dentro.pop()
+                elif not parte.endswith("/>"): dentro.append(m.group(2))
+            saida.append(parte); continue
+        if not dentro:
+            for n, pid in MARCAS_LINK.items():
+                if n in feitas: continue
+                mm = re.search(r"\b" + re.escape(n) + r"\b", parte)
+                if mm:
+                    parte = parte[:mm.start()] + f'<a class="marca" href="fabricantes.html#{pid}">{n}</a>' + parte[mm.end():]
+                    feitas.add(n)
+        saida.append(parte)
+    return "".join(saida)
 
 os.makedirs(OUT, exist_ok=True)
 w = lambda nome, txt: open(os.path.join(OUT, nome), "w", encoding="utf-8").write(txt)
@@ -408,16 +431,35 @@ w("escolas.html", pagina("escolas.html", "Escolas e cursos de marcenaria no Bras
 # ---- fabricantes ----
 FAB = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fabricantes.json"), encoding="utf-8"))
 nf = sum(len(p["itens"]) for p in FAB)
-fab = f'<div class="wrap"><div class="cabeca"><h1>Fabricantes</h1><p>Por trás de cada boa ferramenta há uma mão que a temperou, afiou e ajustou. Quem faz as ferramentas: {nf} fabricantes de {len(FAB)} países, do artesão que faz uma plaina por vez às oficinas que abastecem o mundo. A lista vai crescer; para escolas, veja <a href="escolas.html">Escolas e cursos</a>, e para lojas, canais e livros, as <a href="referencias.html">Referências</a>.</p></div>'
-fab += '<div class="paises claro" style="margin-bottom:12px">' + "".join(f'<a href="#{p["id"]}">{p["pais"]}</a>' for p in FAB) + "</div>"
+ORDEM_CAT = ["Grandes fabricantes", "Ferramentas manuais finas", "Artesãos", "Máquinas e serras de fita", "Chaves e ferramentas de aperto", "Marcas históricas", "Lojas"]
+from collections import Counter
+cc = Counter(it["cat"] for p in FAB for it in p["itens"])
+def cartao_fab(it):
+    miolo = f'<span class="tipo">{e(it["local"])}</span><strong>{e(it["n"])}</strong><p>{it["d"]}</p><em>{e(it["faz"])}</em>'
+    return f'<a href="{e(it["u"])}" target="_blank" rel="noopener">{miolo}</a>' if it.get("u") else f'<div class="sem-link">{miolo}</div>'
+fab = f"""<div class="wrap"><div class="cabeca"><h1>Fabricantes e lojas de marcenaria pelo mundo</h1>
+<p>Por trás de cada boa ferramenta há uma mão que temperou o aço, afiou o fio e ajustou a sola. Este guia reúne {nf} marcas de {len(FAB)} países: do artesão paraibano que faz uma plaina por vez às fábricas que abastecem o mundo, das serras de fita de ferro fundido aos serrotes japoneses de puxar.</p></div>
+<div class="guia-fab">
+<p>A marcenaria brasileira sempre conviveu com dois mundos. De um lado, as ferramentas de loja de ferragens, fáceis de achar e às vezes boas. Do outro, as marcas que a gente só conhecia por revista estrangeira e que hoje chegam por importação. Entre os dois, há uma história nacional que vale lembrar: a Invicta, de Limeira, já foi a maior fabricante de máquinas para madeira da América do Sul, e suas serras de fita de ferro fundido ainda trabalham em muita marcenaria do interior.</p>
+<p><strong>Como ler este guia.</strong> As marcas estão separadas por país e, dentro de cada país, por tipo: <em>grandes fabricantes</em> de ferramentas elétricas e de uso geral; <em>ferramentas manuais finas</em> (plainas, formões, serrotes, instrumentos de marcação e pedras de afiar); <em>artesãos</em>; <em>máquinas e serras de fita</em>; <em>chaves e ferramentas de aperto</em>; <em>marcas históricas</em>, que já não existem ou mudaram de dono mas seguem vivas no mercado de usados; e <em>lojas</em>. Cada cartão leva ao site oficial quando há um.</p>
+<p><strong>Para quem está começando.</strong> Não é preciso comprar o topo de linha. Um jogo de formões Narex, uma plaina Stanley antiga bem regulada, um serrote japonês de lâmina trocável e uma boa pedra de afiar fazem quase tudo. As marcas caras pagam a si mesmas no conforto e no acabamento, não na possibilidade de fazer um bom móvel.</p>
+<p class="guia-tipos">""" + " · ".join(f"{c}: {cc[c]}" for c in ORDEM_CAT if cc[c]) + """</p>
+<p class="guia-nota">Este guia é independente: nenhuma marca pagou para aparecer, e não há links de afiliado. Informações conferidas em dezembro de 2026; preços e linhas mudam, então confirme no site de cada fabricante.</p>
+</div>"""
+fab += '<div class="paises claro" style="margin-bottom:12px">' + "".join(f'<a href="#{p["id"]}">{p["pais"]}</a>' for p in FAB) + '<a href="#para-fabricantes">Para fabricantes e lojas</a></div>'
 for p in FAB:
-    fab += f'<section class="ref-cat" id="{p["id"]}"><h2>{p["pais"]}</h2><div class="refs">'
-    for it in p["itens"]:
-        fab += f'<a href="{e(it["u"])}" target="_blank" rel="noopener"><span class="tipo">{e(it["local"])}</span><strong>{e(it["n"])}</strong><p>{it["d"]}</p><em>{e(it["faz"])}</em></a>'
-    fab += "</div></section>"
-fab += "</div>"
-w("fabricantes.html", pagina("fabricantes.html", "Fabricantes de ferramentas de marcenaria — Serras & Formas",
-  "Fabricantes de ferramentas manuais de marcenaria no Brasil, Estados Unidos, Canadá, Inglaterra e Alemanha: plainas, formões, serrotes e morsas.", fab, "referencias"))
+    fab += f'<section class="ref-cat" id="{p["id"]}"><h2>{p["pais"]} <small>{len(p["itens"])} marcas</small></h2>'
+    for c in ORDEM_CAT:
+        its = [it for it in p["itens"] if it["cat"] == c]
+        if its:
+            fab += f'<h3 class="fab-cat">{c}</h3><div class="refs">' + "".join(cartao_fab(it) for it in its) + "</div>"
+    fab += "</section>"
+fab += """<section class="ref-cat para-fab" id="para-fabricantes"><h2>Para fabricantes e lojas</h2>
+<p>Sua marca está aqui porque faz ou vende ferramentas que merecem ser conhecidas por quem trabalha madeira em português. Se algum dado estiver desatualizado, se faltar uma linha de produtos ou se você quiser indicar uma marca que ficou de fora, a correção é bem-vinda.</p>
+<p>O Serras & Formas é uma biblioteca independente e sem fins comerciais: os textos falam de técnica, história e experiência de bancada, e citam ferramentas quando elas fazem parte da explicação. Fabricantes que queiram enviar fotos, catálogos, a história da empresa ou ferramentas para avaliação honesta podem entrar em contato. As avaliações seguem a mesma regra dos artigos: o que funciona e o que não funciona.</p>
+</section></div>"""
+w("fabricantes.html", pagina("fabricantes.html", "Fabricantes e lojas de marcenaria pelo mundo — Serras & Formas",
+  f"Guia com {nf} fabricantes e lojas de marcenaria do Brasil e do mundo: plainas, formões, serrotes japoneses, serras de fita, máquinas e chaves.", fab, "referencias"))
 
 # ---- galeria ----
 gal = '<div class="wrap"><div class="cabeca"><h1>Galeria</h1><p>A oficina, as ferramentas e algumas peças, ainda com cheiro de serragem. Toque numa foto para abrir o artigo relacionado.</p></div><div class="fotos">'

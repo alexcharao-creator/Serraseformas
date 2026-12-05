@@ -29,7 +29,9 @@ body.inicio2 main{overflow:hidden}
 .inicio2 .mosaico a.grande h3{font-size:28px}
 .inicio2 .mosaico a.todos{background:#cba55b}
 .inicio2 .mosaico a.todos::before{display:none}
-.inicio2 .mosaico a.todos img{height:66%;object-fit:cover;object-position:center top}
+.inicio2 .mosaico a.todos{flex-direction:column;align-items:stretch;justify-content:flex-start}
+.inicio2 .mosaico a.todos img{position:static;flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:contain;padding:10px 10px 0;transform:none!important}
+.inicio2 .mosaico a.todos>div{flex:none}
 .inicio2 .mosaico a.todos h3,.inicio2 .mosaico a.todos span{color:#15261d}
 .inicio2 .faixa-inicio{padding:56px 0}
 .inicio2 .tb{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px;flex-wrap:wrap}
@@ -82,8 +84,7 @@ body.inicio2 main{overflow:hidden}
 @media(max-width:1000px){
  .inicio2 .portal{grid-template-columns:1fr;max-height:none;min-height:0}
  .inicio2 .mosaico{grid-template-columns:repeat(2,1fr)}
- .inicio2 .mosaico a.todos{min-height:250px}
- .inicio2 .mosaico a.todos img{height:60%}
+ .inicio2 .mosaico a.todos{min-height:220px}
  .inicio2 .cartoes,.inicio2 .escolas-inicio .lst{grid-template-columns:repeat(2,1fr)}
  .inicio2 .ler{grid-template-columns:repeat(2,1fr)}
  .inicio2 .escolas-inicio .wrap{grid-template-columns:1fr}

@@ -54,7 +54,21 @@ stack_js = """<script>new MutationObserver(()=>{for(const c of document.querySel
 ESCOLAS, PAUTAS = ler("escolas"), ler("pautas")
 ASSINATURA = open(os.path.join(FONTE, "assinatura.svg"), encoding="utf-8").read()
 
-def pagina(nome, titulo, descricao, corpo, ativo=""):
+MARCA = " — Serras & Formas"
+def titulo_seo(t):
+    return t[:-len(MARCA)] if t.endswith(MARCA) and len(t) > 62 else t
+def desc_seo(d, n=155):
+    d = re.sub(r"\s+", " ", sem_tags(html.unescape(d))).strip()
+    if len(d) <= n: return d
+    frases, out = re.split(r"(?<=[.!?])\s+", d), ""
+    for f in frases:
+        if len(out) + len(f) + 1 > n: break
+        out = (out + " " + f).strip()
+    if len(out) >= 90: return out
+    return d[:n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+def url_abs(u):
+    return u if not u or re.match(r"https?://", u) else DOM.rstrip("/") + "/" + u.lstrip("/")
+def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-formas.webp", tipo="website", ld=None, publicado=None):
     def item(href, rot, k):
         cur = ' aria-current="page"' if k == ativo else ""
         return f'<a href="{href}"{cur}>{rot}</a>'
@@ -65,12 +79,15 @@ def pagina(nome, titulo, descricao, corpo, ativo=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(titulo)}</title>
-<meta name="description" content="{e(descricao)}">
+<title>{e(titulo_seo(titulo))}</title>
+<meta name="description" content="{e(desc_seo(descricao))}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{e(url)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Serras & Formas">
-<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descricao)}">
+<meta property="og:type" content="{tipo}"><meta property="og:url" content="{e(url)}"><meta property="og:site_name" content="Serras & Formas">
+<meta property="og:title" content="{e(titulo_seo(titulo))}"><meta property="og:description" content="{e(desc_seo(descricao))}">
+<meta property="og:image" content="{e(url_abs(imagem))}"><meta name="twitter:card" content="summary_large_image">{f'<meta property="article:published_time" content="{publicado}">' if publicado else ""}
 <meta property="og:locale" content="pt_BR">
+{"".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))}
 <link rel="icon" href="media/favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
 {'<script src="fotos.js"></script>' if re.search(r'<img[^>]+src="https?://', corpo) else ""}
@@ -152,14 +169,14 @@ LER_DESC = {"mestres": "Perfis de marceneiros, autores e livros", "historia": "D
             "glossario": "Vocabulário português–inglês"}
 def tile(sid, img, res, est, grande=False):
     n = conta(sid)
-    return (f'<a href="{pag_secao(sid)}"{" class=\"grande\"" if grande else ""}><img src="{img}" alt="" loading="eager"{f" style=\"{est}\"" if est else ""}>'
+    return (f'<a href="{pag_secao(sid)}"{" class=\"grande\"" if grande else ""}><img src="{img}" alt="{e(SEC[sid][1])}: {e(res)}" loading="eager"{f" style=\"{est}\"" if est else ""}>'
             f'<div><h3>{SEC[sid][1]}</h3><span>{plural(n, "artigo", "artigos")} · {res}</span></div></a>')
 mosaico = "".join(tile(*m, grande=(i == 0)) for i, m in enumerate(MOSAICO))
-mosaico += ('<a href="biblioteca.html" class="todos"><img src="media/estojo-formoes-narex.webp" alt="" style="object-position:left 40%">'
+mosaico += ('<a href="biblioteca.html" class="todos"><img src="media/estojo-formoes-narex.webp" alt="Estojo com jogo de formões" style="object-position:left 40%">'
             f'<div><h3>Todos os {len(SECOES)} assuntos →</h3><span>Biblioteca completa</span></div></a>')
 def cartao_artigo(a, resumo=True):
     p = f"<p>{e(a['resumo'][:130].rsplit(' ', 1)[0])}…</p>" if resumo and len(a["resumo"]) > 130 else (f"<p>{e(a['resumo'])}</p>" if resumo else "")
-    return (f'<a class="cartao" href="{pag_artigo(a)}"><img src="{miniatura(a) if False else foto_de(a)}" alt="" loading="lazy"><div>'
+    return (f'<a class="cartao" href="{pag_artigo(a)}"><img src="{foto_de(a)}" alt="{e(a["titulo"])}" loading="lazy"><div>'
             f'<span class="meta"><b>{e(SEC[a["secao"]][1])}</b>{e(a["tipo"])} · {minutos(a)} min</span><h3>{e(a["titulo"])}</h3>{p}</div></a>')
 GUIAS = ["como-montar-sua-oficina", "plainas-de-metal-guia", "regulagem-serra-de-fita", "afiacao-metodo-morito", "graminho-tipos-uso-e-exercicios", "cinco-exercicios-plaina", "espiga-e-furo", "escolher-armazenar-madeira"]
 POR = {a["slug"]: a for a in A}
@@ -220,8 +237,12 @@ inicio = f"""<section class="portal">
 <p class="creditos-inicio">Fotos do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica. Gabarito Veritas Mk.II: Lee Valley Tools.</p>
 </div></section>"""
 
-w("index.html", pagina("index.html", "Serras & Formas — Artigos e técnicas de marcenaria",
-  "Guias, técnicas, projetos, glossário e estudos de marcenaria em português, reunidos por um entusiasta de marcenaria em Petrópolis, Serra Fluminense.", inicio, "inicio"))
+LD_SITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "Serras & Formas", "url": DOM.rstrip("/") + "/", "inLanguage": "pt-BR",
+  "description": "Biblioteca de marcenaria em português: técnicas, ferramentas manuais, afiação, encaixes, madeiras e mestres.",
+  "potentialAction": {"@type": "SearchAction", "target": DOM.rstrip("/") + "/biblioteca.html?q={search_term_string}", "query-input": "required name=search_term_string"}}
+w("index.html", pagina("index.html", "Serras & Formas: marcenaria em português, técnicas e ferramentas",
+  "Biblioteca de marcenaria em português: afiação, ferramentas manuais, encaixes, madeiras brasileiras, máquinas e grandes mestres, sempre com as fontes.",
+  inicio, "inicio", imagem="media/plaina-stanley-morito.webp", ld=[LD_SITE]))
 
 # ---- biblioteca (lista completa + busca no navegador) ----
 indice = [{"s": a["secao"], "t": norm(a["titulo"] + " " + a["resumo"] + " " + sem_tags(a["corpo"]))} for a in A]
@@ -262,7 +283,12 @@ for sid, nome, desc in SECOES:
         extra = f'<li data-s="formacao"><a href="escolas.html"><h3>Escolas de marcenaria no Brasil</h3><p>Mestres e escolas brasileiras com cursos presenciais: {len(ESCOLAS)} endereços, de Cruzeiro (SP) a Nova Friburgo (RJ) e Campo Alegre (SC). Lista completa, separada por estado.</p><span class="meta"><b>Formação</b>Lista por estado</span></a></li>'
     corpo += (f'<p class="contagem">{plural(len(lista) + (1 if extra else 0),"item","itens") if extra else plural(len(lista),"artigo","artigos")}</p><ul class="lista">{extra}{"".join(item_lista(a) for a in lista)}</ul>' if lista
               else '<div class="vazio">Esta seção ainda não tem artigos. Os primeiros chegam em breve.</div>') + "</div>"
-    w(pag_secao(sid), pagina(pag_secao(sid), f"{nome} — Serras & Formas", f"{nome}: {desc}", corpo, "biblioteca"))
+    lds = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Biblioteca", "item": DOM.rstrip("/") + "/biblioteca.html"},
+      {"@type": "ListItem", "position": 2, "name": nome, "item": DOM.rstrip("/") + "/" + pag_secao(sid)}]}]
+    capa_sec = next((foto_de(a) for a in lista if not foto_de(a).startswith("http")), "media/logo-serras-formas.webp")
+    w(pag_secao(sid), pagina(pag_secao(sid), f"{nome}: guias de marcenaria em português — Serras & Formas",
+      f"{desc} {plural(len(lista), 'artigo', 'artigos')} em português, com fontes e fotos.", corpo, "biblioteca", imagem=capa_sec, ld=lds))
 
 # ---- artigos ----
 for a in A:
@@ -278,8 +304,17 @@ for a in A:
         if ant: viz += f'<a href="{pag_artigo(ant)}"><small>Anterior</small>{e(ant["titulo"])}</a>'
         if prox: viz += f'<a class="prox" href="{pag_artigo(prox)}"><small>Próximo</small>{e(prox["titulo"])}</a>'
         viz += "</nav>"
-    ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["titulo"], "description": a["resumo"],
-          "datePublished": a["data"], "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "Serras & Formas"}}
+    capa = foto_de(a)
+    url_a = DOM.rstrip("/") + "/" + pag_artigo(a)
+    imgs_a = [url_abs(u) for u in re.findall(r'<img src="([^"]+)"', a["corpo"])][:6]
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["titulo"][:110], "description": desc_seo(a.get("descricao") or a["resumo"]),
+          "image": [url_abs(capa)] + [u for u in imgs_a if u != url_abs(capa)], "datePublished": a["data"], "dateModified": a["data"],
+          "inLanguage": "pt-BR", "articleSection": s[1], "wordCount": len(sem_tags(a["corpo"]).split()), "mainEntityOfPage": url_a,
+          "author": {"@type": "Person", "name": "Alexandre Charão", "url": DOM.rstrip("/") + "/"}, "publisher": {"@type": "Organization", "name": "Serras & Formas", "logo": {"@type": "ImageObject", "url": url_abs("media/logo-96.png")}}}
+    trilha = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Biblioteca", "item": DOM.rstrip("/") + "/biblioteca.html"},
+          {"@type": "ListItem", "position": 2, "name": s[1], "item": DOM.rstrip("/") + "/" + pag_secao(s[0])},
+          {"@type": "ListItem", "position": 3, "name": a["titulo"], "item": url_a}]}
     corpo = f"""<div class="wrap"><article class="texto">
 <div class="cabeca" style="border:0;margin:0;padding-bottom:0"><div class="trilha"><a href="biblioteca.html">Biblioteca</a> / <a href="{pag_secao(s[0])}">{s[1]}</a></div>
 <h1>{e(a["titulo"])}</h1>
@@ -287,9 +322,8 @@ for a in A:
 <p class="lead" style="margin-top:22px">{e(a["resumo"])}</p>
 <div class="corpo">{ajusta_corpo(a["corpo"])}</div>
 {fontes}{viz}
-</article></div>
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>"""
-    w(pag_artigo(a), pagina(pag_artigo(a), f"{a['titulo']} — Serras & Formas", a["resumo"], corpo, "biblioteca"))
+</article></div>"""
+    w(pag_artigo(a), pagina(pag_artigo(a), f"{a['titulo']} — Serras & Formas", a.get("descricao") or a["resumo"], corpo, "biblioteca", imagem=capa, tipo="article", ld=[ld, trilha], publicado=a["data"]))
 
 # ---- referências ----
 CATS = [("canais","Canais do YouTube","Para assistir: quem ensina em vídeo.",("Canal",)),
@@ -368,8 +402,13 @@ w("404.html", pagina("404.html", "Página não encontrada — Serras & Formas", 
   '<div class="wrap"><div class="cabeca"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. <a href="biblioteca.html" style="color:var(--mata)">Voltar à biblioteca</a>.</p></div></div>'))
 paginas = ["", "biblioteca.html", "referencias.html", "escolas.html", "fabricantes.html", "galeria.html"] + [pag_secao(s[0]) for s in SECOES] + [pag_artigo(a) for a in A]
 base = DOM.rstrip("/") + "/"
+DATA_PAG = {pag_artigo(a): a["data"] for a in A}
+DATA_PAG[""] = A[0]["data"]
+for _s in SECOES:
+    _l = [a["data"] for a in A if a["secao"] == _s[0]]
+    if _l: DATA_PAG[pag_secao(_s[0])] = max(_l)
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  "".join(f"  <url><loc>{base}{p}</loc></url>\n" for p in paginas) + "</urlset>\n")
+  "".join(f"  <url><loc>{base}{p}</loc>{('<lastmod>' + DATA_PAG[p] + '</lastmod>') if p in DATA_PAG else ''}</url>\n" for p in paginas) + "</urlset>\n")
 w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
 
 print("ok", len(os.listdir(OUT)), "arquivos na raiz")

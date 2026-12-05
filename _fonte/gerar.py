@@ -348,7 +348,7 @@ for a in A:
     i = irm.index(a); ant = irm[i+1] if i + 1 < len(irm) else None; prox = irm[i-1] if i > 0 else None
     fontes = ""
     if a.get("fontes"):
-        fontes = '<div class="fontes"><h3>Fontes e leitura complementar</h3><ul>' + "".join(f'<li><a href="{e(f["u"])}" target="_blank" rel="noopener">{e(f["t"])}</a></li>' for f in a["fontes"]) + "</ul></div>"
+        fontes = '<div class="fontes"><h3>Fontes e leitura complementar</h3><ul>' + "".join((f'<li><a href="{e(f["u"])}" target="_blank" rel="noopener">{e(f["t"])}</a></li>' if f.get("u") else f'<li>{e(f["t"])}</li>') for f in a["fontes"]) + "</ul></div>"
     viz = ""
     if ant or prox:
         viz = '<nav class="vizinhos" aria-label="Outros artigos da seção">'

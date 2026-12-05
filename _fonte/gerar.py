@@ -465,7 +465,7 @@ w("fabricantes.html", pagina("fabricantes.html", "Fabricantes e lojas de marcena
 gal = '<div class="wrap"><div class="cabeca"><h1>Galeria</h1><p>A oficina, as ferramentas e algumas peças, ainda com cheiro de serragem. Toque numa foto para abrir o artigo relacionado.</p></div><div class="fotos">'
 gal += "".join(f'<a class="foto" href="{(f["link"].replace("artigo-", "artigo-", 1) + ".html") if f.get("link") else "galeria.html"}"><img src="{e(f["src"])}" alt="{e(f["alt"])}" loading="lazy"><span>{e(f.get("legenda",""))}</span></a>' for f in F)
 gal += "</div></div>"
-w("galeria.html", pagina("galeria.html", "Galeria — Serras & Formas", "Fotos da oficina, das máquinas e das peças do Serras & Formas.", gal, "galeria"))
+w("galeria.html", pagina("galeria.html", "Galeria — Serras & Formas", "Fotos da oficina na serra de Petrópolis: máquinas, ferramentas manuais, encaixes e peças prontas, cada uma ligada ao artigo que a explica.", gal, "galeria"))
 
 # ---- 404, robots e sitemap ----
 w("404.html", pagina("404.html", "Página não encontrada — Serras & Formas", "Página não encontrada.",

@@ -3,7 +3,10 @@
 #   FTP_SERVIDOR  (ex.: ftp.serraseformas.com.br)
 #   FTP_USUARIO
 #   FTP_SENHA
-#   FTP_PASTA     (opcional; padrão: public_html/)
+#
+# IMPORTANTE: o login FTP já entra direto em /public_html/ (a raiz do site).
+# Por isso o destino é "./". NÃO use "public_html/" aqui: isso cria a pasta
+# errada /public_html/public_html/ (erro corrigido em dez/2026).
 name: Publicar no servidor (FTP)
 on:
   push:
@@ -20,7 +23,7 @@ jobs:
           server: ${{ secrets.FTP_SERVIDOR }}
           username: ${{ secrets.FTP_USUARIO }}
           password: ${{ secrets.FTP_SENHA }}
-          server-dir: ${{ secrets.FTP_PASTA || 'public_html/' }}
+          server-dir: ./
           exclude: |
             **/.git*
             **/.git*/**

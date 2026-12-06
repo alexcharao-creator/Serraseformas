@@ -71,7 +71,7 @@ lista(["1. Princípio de funcionamento", "2. História: de Roma a Stanley e Bail
 H.append(PageBreak())
 
 h1("1. Princípio de funcionamento")
-p("A plaina é uma cunha controlada: o ferro corta uma apara fina e a sola, que desliza sobre a superfície, limita a profundidade do corte.")
+p("A plaina é uma lâmina guiada: o ferro corta uma apara fina e a sola, que desliza sobre a superfície, limita a profundidade do corte.")
 lista(["<b>Ferro:</b> a lâmina de corte. Fica com o bisel para baixo, assentada no frog, num ângulo de 45° nas Stanley/Bailey.",
        "<b>Contra-ferro</b> (<i>cap iron</i>): peça presa sobre o ferro. Dobra e quebra a apara logo após o corte, o que evita que a fibra seja arrancada à frente da lâmina (<i>tearout</i>).",
        "<b>Boca:</b> abertura da sola à frente do ferro. Segura a fibra para baixo, perto do corte.",
@@ -117,11 +117,11 @@ tabela(["Nº", "Comprimento", "Ferro", "Nome tradicional"],
        [16, 40, 30, 84])
 lista(["<b>Nomes herdados.</b> <i>Smoother</i>, <i>jack</i>, <i>fore</i> e <i>jointer</i> já designavam as plainas de madeira, por tamanho e função. Os números 1 a 8 cobrem essa escada de comprimentos em ferro fundido.",
        "<b>Os \"meios\".</b> A 4½ e a 5½ são uma polegada mais longas que a nº 4 e a nº 5 e têm o ferro mais largo (2-3/8\" e 2¼\", em vez de 2\").",
-       "<b>Depois do 8.</b> A numeração deixa de seguir o tamanho: a nº 9 é uma plaina de bloco (<i>block plane</i>), e as faixas seguintes são de rebaixadoras, combinadas e outras especializadas.",
+       "<b>Depois do 8.</b> A numeração deixa de seguir o tamanho: a nº 9 é uma plaina de topo (<i>block plane</i>), e as faixas seguintes são de rebaixadoras, combinadas e outras especializadas.",
        "<b>Padrão da indústria.</b> Os concorrentes (como a Millers Falls) copiaram o sistema, e hoje Lie-Nielsen, Veritas e outras marcas ainda vendem \"nº 4\", \"nº 5½\", \"nº 7\" na mesma lógica."])
 h2("2.6 Justus Traut: o inventor por trás da Stanley")
 p("Traut foi um dos inventores contratados da Stanley, lembrado pelo museu industrial de New Britain como \"o rei das patentes\". Muitas das "
-  "patentes dele eram refinamentos das plainas de Bailey. Em 1875, ele patenteou a plaina de bloco nº 110, de baixo custo; Bailey alegou que "
+  "patentes dele eram refinamentos das plainas de Bailey. Em 1875, ele patenteou a plaina de topo nº 110, de baixo custo; Bailey alegou que "
   "ela cortava seus royalties e rompeu o contrato. Bailey montou então a linha concorrente Victor, e em 1880 a Stanley passou a ser a agente "
   "exclusiva dessas plainas. A linha Bedrock, patenteada em 1895 e associada a Traut, chegou aos catálogos em 1898, com um modo melhor de "
   "prender o frog, que assenta numa base usinada (veja o capítulo 4).")
@@ -153,14 +153,14 @@ h2("3.1 Como é uma Bailey por dentro")
 lista(["Corpo de ferro fundido com a sola usinada e a boca fresada.",
        "Frog parafusado na parte de dentro do corpo. Na Bailey ele se apoia em poucos pontos de contato usinados (quatro pequenas áreas, das quais só duas levam parafuso) e para antes da boca: entre o frog e a boca, o ferro atravessa um vão.",
        "Ajuste de profundidade por roda de latão e, desde cerca de 1885, alavanca lateral para centralizar o fio.",
-       "Ferro e contra-ferro presos pela cunha (<i>lever cap</i>), com o ferro a 45°.",
+       "Ferro e contra-ferro presos pela capa (<i>lever cap</i>), com o ferro a 45°.",
        "Punhos de madeira: o da frente (<i>knob</i>) e o de trás (<i>tote</i>)."])
 h2("3.2 Por que o frog Bailey é limitado")
 lista(["Os parafusos que prendem o frog ficam embaixo do ferro. Para regular a boca é preciso tirar o ferro, soltar o frog, mover e remontar.",
        "O frog Bailey desliza paralelo à sola, o que facilita pequenos desalinhamentos.",
        "O parafuso de ajuste do frog, que facilita o movimento, chegou às Bailey em 1907."])
 h2("3.3 Tipos, datação e sola corrugada")
-p("A Stanley mudou detalhes das Bailey ao longo de décadas (formato dos punhos, da cunha, do ajustador, marcações na base). Os colecionadores "
+p("A Stanley mudou detalhes das Bailey ao longo de décadas (formato dos punhos, da capa, do ajustador, marcações na base). Os colecionadores "
   "organizaram isso nos estudos de tipos (<i>type studies</i>), com cerca de vinte tipos para as Bailey. A referência mais usada é o "
   "\"Blood &amp; Gore\", de Patrick Leach (supertool.com).")
 p("A letra C depois do número (como em nº 5C) indica sola corrugada, com sulcos que reduzem o atrito e o grude da resina.")
@@ -179,7 +179,7 @@ h2("4.1 A diferença está no frog")
 p("Na Bailey o frog apoia em poucos pontos. Na Bedrock a base inteira do frog é usinada plana e casa com uma área igualmente usinada no corpo, "
   "que vai até a boca. Esse apoio total é a característica essencial de toda Bedrock, de qualquer época.")
 lista(["<b>Parafuso de ajuste do frog:</b> permite avançar ou recuar o frog com precisão, mudando a abertura da boca.",
-       "<b>1911, patente de Edmund Schade:</b> os parafusos que prendem o frog passaram a ser apertados por trás, e o frog passou a se mover sem tirar a cunha e o ferro.",
+       "<b>1911, patente de Edmund Schade:</b> os parafusos que prendem o frog passaram a ser apertados por trás, e o frog passou a se mover sem tirar a capa e o ferro.",
        "<b>Sem folga lateral:</b> o frog Bedrock não tem movimento lateral nem rotação sobre a base, ao contrário da Bailey."])
 h2("4.2 Numeração")
 p("As Bedrock usam a numeração Stanley mais 600: a nº 4 vira 604, a nº 5 vira 605, e assim até a 608. Nunca existiu uma 601 original. Os "
@@ -188,7 +188,7 @@ p("As Bedrock usam a numeração Stanley mais 600: a nº 4 vira 604, a nº 5 vir
 h2("4.3 Bailey x Bedrock")
 tabela(["Item", "Bailey", "Bedrock"],
        [["Apoio do frog", "Poucos pontos usinados", "Base inteira plana, casada com o corpo"],
-        ["Regular a boca", "Tirar o ferro, soltar o frog, mover e remontar", "Parafuso de ajuste; desde 1911, sem tirar a cunha e o ferro"],
+        ["Regular a boca", "Tirar o ferro, soltar o frog, mover e remontar", "Parafuso de ajuste; desde 1911, sem tirar a capa e o ferro"],
         ["Movimento do frog", "Paralelo à sola; pode girar um pouco", "Sem folga lateral"],
         ["Numeração", "1 a 8", "602 a 608 (não existe 601 original)"],
         ["Preço e oferta", "Abundante e barata", "Mais rara; sempre mais cara que a Bailey equivalente"],
@@ -203,13 +203,13 @@ p("Em resumo: a Bedrock compensa para quem mexe muito na boca (por exemplo, troc
   "bancada da Lie-Nielsen usam um frog de desenho Bedrock.")
 
 h1("5. Outras plainas Stanley")
-p("Além das de bancada (nº 1 a 8), a Stanley numerou centenas de modelos: plainas de bloco, de rebaixo, de ranhura, de fundo, raspadoras e "
+p("Além das de bancada (nº 1 a 8), a Stanley numerou centenas de modelos: plainas de topo, de rebaixo, de ranhura, de fundo, raspadoras e "
   "combinadas. Cada tipo de trabalho ganhou o seu número.")
 h2("5.1 Como os números estão organizados")
 tabela(["Faixa", "Família"],
-       [["1 a 8", "Plainas de bancada (<i>bench planes</i>)"], ["9 a 9¾", "Plainas de bloco (<i>block planes</i>)"],
+       [["1 a 8", "Plainas de bancada (<i>bench planes</i>)"], ["9 a 9¾", "Plainas de topo (<i>block planes</i>)"],
         ["10 a 10½", "Rebaixadoras grandes de carroceiro (<i>carriage maker's rabbet</i>)"], ["11 e 12", "Raspadoras e plainas para correeiros"],
-        ["13 a 20", "Plainas circulares e de bloco"], ["21 a 37", "<i>Transitional planes</i>: sola de madeira com mecanismo metálico"],
+        ["13 a 20", "Plainas circulares e de topo"], ["21 a 37", "<i>Transitional planes</i>: sola de madeira com mecanismo metálico"],
         ["39 a 44", "Plainas de encaixe, de desbaste (<i>scrub</i>) e de ranhura"], ["45 a 47", "Combinadas e de encaixe"],
         ["48 a 54", "Macho e fêmea, ranhura e tábua de esquadrejar"], ["55 a 57", "Combinada universal e <i>core box</i> (canais redondos)"],
         ["60 a 65", "Bloco de baixo ângulo e <i>jack</i> de baixo ângulo"], ["66 a 71", "Molduras, raspadoras e plaina de fundo (<i>router</i>)"],
@@ -217,13 +217,13 @@ tabela(["Faixa", "Família"],
         ["100 a 140", "Bloco, raspadoras e circulares"]],
        [30, 140])
 miudo("As faixas se sobrepõem em alguns pontos, porque a Stanley reutilizou números. Fonte: índices de colecionadores, como o Blood &amp; Gore, de Patrick Leach.")
-h2("5.2 Plainas de bloco (block planes)")
+h2("5.2 Plainas de topo (block planes)")
 p("Plainas pequenas, para uma mão, sem contra-ferro. A diferença entre elas é o ângulo da cama do ferro.")
 lista(["<b>Nº 9½:</b> ângulo padrão, cama a 20°. É a mais comum.",
        "<b>Nº 60½:</b> baixo ângulo, cama a 12°. É a mais procurada hoje e a mais indicada para madeira de topo.",
        "<b>Nº 65:</b> baixo ângulo com boca ajustável.",
-       "<b>Nº 110:</b> a plaina de bloco barata que Traut patenteou em 1875 (capítulo 2).",
-       "Nas plainas de bloco o ferro vai com o bisel para cima, e o ângulo de corte é a soma do ângulo da cama com o do bisel."])
+       "<b>Nº 110:</b> a plaina de topo barata que Traut patenteou em 1875 (capítulo 2).",
+       "Nas plainas de topo o ferro vai com o bisel para cima, e o ângulo de corte é a soma do ângulo da cama com o do bisel."])
 h2("5.3 Rebaixadoras (rabbet planes)")
 lista(["<b>Nº 10 e 10½:</b> rebaixadoras grandes de carroceiro, hoje usadas em rebaixos largos.",
        "<b>Nº 78:</b> rebaixadora com guia lateral e profundidade ajustável, a mais comum para rebaixos.",
@@ -246,7 +246,7 @@ lista(["<b>Nº 80:</b> raspadora de marceneiro (<i>cabinet scraper</i>), com lâ
        "<b>Nº 72:</b> plaina de chanfro.",
        "<b>Nº 26, 27, 127 e outras:</b> as <i>transitional planes</i>, de sola de madeira."])
 h2("5.7 Quais valem mais a pena? (opinião de usuários)")
-lista(["Entre marceneiros que listam suas plainas de encaixe, as mais citadas são a 45, a 78, a 75, a plaina de fundo 71 e a de bloco de baixo ângulo 60½.",
+lista(["Entre marceneiros que listam suas plainas de encaixe, as mais citadas são a 45, a 78, a 75, a plaina de fundo 71 e a de topo de baixo ângulo 60½.",
        "A 45 só compensa completa, com todos os ferros.",
        "Quem faz rebaixos e canais com frequência resolve muita coisa com a combinação 60½ + 71 + 78, que custa pouco na versão antiga."])
 nota("Esta seção reúne opiniões de fóruns e de blogs. Preços mudam: confirme antes de comprar.")

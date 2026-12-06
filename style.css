@@ -17,7 +17,7 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,72px)}
 .band{padding:clamp(32px,5vw,72px) 0}
 :focus-visible{outline:3px solid var(--sol);outline-offset:2px;border-radius:4px}
 

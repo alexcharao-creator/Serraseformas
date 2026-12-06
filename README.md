@@ -1,6 +1,6 @@
 # Serras & Formas
 
-Biblioteca de marcenaria em língua portuguesa. Site estático (HTML, CSS e um pouco de JavaScript), publicado na Hostinger a partir deste repositório: cada mudança no ramo `main` vai ao ar automaticamente.
+Biblioteca de marcenaria em língua portuguesa. Site estático (HTML, CSS e um pouco de JavaScript), publicado na hospedagem de Rodrigo Sampaio a partir deste repositório: cada push no ramo `main` dispara o workflow "Publicar no servidor (FTP)" (`.github/workflows/publicar-ftp.yml`), que envia o site por FTP e o coloca no ar automaticamente.
 
 ## Como publicar um artigo novo
 

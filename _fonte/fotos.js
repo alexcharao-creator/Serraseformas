@@ -17,7 +17,7 @@
     box.innerHTML =
       '<svg viewBox="0 0 48 36" aria-hidden="true"><rect x="2" y="4" width="44" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>' +
       '<circle cx="14" cy="14" r="4" fill="currentColor"/><path d="M6 29l12-11 9 8 6-5 9 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
-      (mini ? '' : '<span class="fa-txt"></span><small>Foto visível no site publicado</small>');
+      (mini ? '' : '<span class="fa-txt"></span><small>Imagem externa indisponível</small>');
     if (!mini && img.alt) box.querySelector('.fa-txt').textContent = img.alt;
     img.replaceWith(box);
   }

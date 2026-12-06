@@ -1,0 +1,92 @@
+# Confere as fotos externas do site: se carregam e se o crédito publicado
+# bate com a licença e o autor registrados na Wikimedia Commons.
+# Roda sozinho em branches de revisão (revisao-...) e, no main, só quando
+# alguém pede (aba Actions > "Conferir imagens e créditos" > Run workflow).
+# Não altera nada no site: só lê e mostra um relatório no resumo da execução.
+name: Conferir imagens e créditos
+on:
+  workflow_dispatch:
+  push:
+    branches: ['revisao-**']
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir fotos externas e créditos
+        run: |
+          python3 - <<'PY'
+          import glob, html, json, os, re, time, urllib.parse, urllib.request
+          UA = "SerrasEFormas-conferencia/1.0 (https://www.serraseformas.com.br)"
+          def get(url, n=4096):
+              req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+              try:
+                  with urllib.request.urlopen(req, timeout=40) as r:
+                      corpo = r.read(n)
+                      return r.status, r.headers.get("Content-Type", ""), corpo
+              except urllib.error.HTTPError as e:
+                  return e.code, "", b""
+              except Exception as e:
+                  return 0, str(e)[:60], b""
+          def texto(s):
+              return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+          fotos = {}
+          for pg in sorted(glob.glob("*.html")):
+              h = open(pg, encoding="utf-8").read()
+              for fig in re.findall(r"<figure\b.*?</figure>", h, flags=re.S):
+                  if "ytimg.com" in fig or "youtube.com" in fig:
+                      continue
+                  for src in re.findall(r'<img[^>]+src="(https?://[^"]+)"', fig):
+                      cap = re.search(r"<figcaption>(.*?)</figcaption>", fig, flags=re.S)
+                      d = fotos.setdefault(html.unescape(src), {"paginas": set(), "legenda": texto(cap.group(1) if cap else "")})
+                      d["paginas"].add(pg)
+          def arquivo_commons(u):
+              p = urllib.parse.urlparse(u)
+              if "wikimedia.org" not in p.netloc:
+                  return None
+              path = urllib.parse.unquote(p.path)
+              if "/Special:FilePath/" in path:
+                  return path.split("/Special:FilePath/")[1]
+              if "/wiki/File:" in path:
+                  return path.split("/wiki/File:")[1]
+              partes = path.split("/")
+              if "thumb" in partes:
+                  i = partes.index("thumb"); return partes[i + 3]
+              return partes[-1]
+          def norm(s):
+              s = s.lower().replace("domínio público", "public domain").replace("-", " ")
+              return re.sub(r"\s+", " ", s)
+          linhas = []
+          for src, d in sorted(fotos.items()):
+              st, ct, _ = get(src, 2048)
+              carrega = "sim" if st == 200 and ct.startswith("image") else f"NÃO ({st} {ct[:25]})"
+              lic = autor = ""; confere = "conferir à mão (não é Commons)"
+              nome = arquivo_commons(src)
+              if nome:
+                  api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata&titles="
+                         + urllib.parse.quote("File:" + nome))
+                  s2, _, j = get(api, 400000)
+                  try:
+                      pagina = next(iter(json.loads(j)["query"]["pages"].values()))
+                      meta = pagina["imageinfo"][0]["extmetadata"]
+                      lic = texto(meta.get("LicenseShortName", {}).get("value", ""))
+                      autor = texto(meta.get("Artist", {}).get("value", ""))[:80]
+                      leg = norm(d["legenda"])
+                      ok_lic = norm(lic) in leg or ("public domain" in norm(lic) and "public domain" in leg) or (lic.upper().startswith("PD") and "public domain" in leg)
+                      pal = [w for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", autor) if w.lower() not in ("user", "own", "work", "unknown", "author", "talk", "commons", "wikimedia", "photo")]
+                      ok_aut = (not pal) or any(w.lower() in d["legenda"].lower() for w in pal)
+                      confere = "ok" if ok_lic and ok_aut else ("licença diferente" if not ok_lic else "autor diferente")
+                  except Exception as e:
+                      confere = f"arquivo não encontrado no Commons ({s2})"
+                  time.sleep(0.4)
+              linhas.append([carrega, confere, lic, autor, d["legenda"][-160:], src, " ".join(sorted(d["paginas"]))])
+          problemas = [l for l in linhas if l[0] != "sim" or l[1] != "ok"]
+          resumo = [f"### Fotos externas: {len(linhas)} · carregam: {sum(l[0]=='sim' for l in linhas)} · crédito confere com o Commons: {sum(l[1]=='ok' for l in linhas)}", "",
+                    "| Carrega | Crédito | Licença no Commons | Autor no Commons | Fim da legenda publicada | Página |", "|---|---|---|---|---|---|"]
+          for l in problemas:
+              resumo.append("| " + " | ".join(x.replace("|", "/") for x in [l[0], l[1], l[2], l[3], l[4][-90:], l[6][:60]]) + " |")
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(resumo) + "\n")
+          print("=====IMAGENS=====")
+          print(json.dumps(linhas, ensure_ascii=False))
+          print("=====FIM=====")
+          PY

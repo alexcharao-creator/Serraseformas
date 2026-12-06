@@ -401,3 +401,16 @@ h3.fab-cat{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:va
 
 .corpo a{overflow-wrap:break-word}
 .tabela{overflow-x:auto}
+
+/* Revisão visual de 6/12/2026 (ChatGPT, ajustada): só no corpo dos artigos */
+.corpo figure.diagrama{background:light-dark(#faf8f3,var(--card));border:1px solid light-dark(#dedbd2,var(--line));padding:clamp(8px,2vw,18px);border-radius:9px;margin:32px 0}
+.corpo figure.diagrama svg{display:block;width:100%;height:auto;overflow:visible}
+.corpo figure.sf-visual svg{max-width:440px;margin:0 auto}
+.corpo figure.sf-visual figcaption{color:var(--ink);line-height:1.6}
+.corpo .sf-credit{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.corpo figure.foto,.corpo figure:has(>img){margin-top:30px;margin-bottom:30px}
+.corpo .par figure{margin:0}
+.corpo figcaption{line-height:1.6;max-width:72ch}
+.corpo .sf-foto-link{border-left:2px solid var(--line);padding:8px 14px;margin:18px 0;color:var(--muted);font-size:14px}
+.corpo .sf-foto-link p{margin:0}
+@media(max-width:600px){.corpo figure.diagrama{margin:24px 0;padding:8px}.corpo .par{grid-template-columns:1fr}.corpo .par img{aspect-ratio:auto;object-fit:contain}.corpo .sf-visual svg{min-width:0}}

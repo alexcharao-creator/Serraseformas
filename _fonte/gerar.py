@@ -154,7 +154,7 @@ def ligar_marcas(h):
                 if n in feitas: continue
                 mm = re.search(r"\b" + re.escape(n) + r"\b", parte)
                 if mm:
-                    parte = parte[:mm.start()] + f'<a class="marca" href="fabricantes.html#{pid}">{n}</a>' + parte[mm.end():]
+                    parte = parte[:mm.start()] + f'<a class="marca-link" href="fabricantes.html#{pid}">{n}</a>' + parte[mm.end():]
                     feitas.add(n)
         saida.append(parte)
     return "".join(saida)
@@ -213,8 +213,8 @@ inicio = f"""<section class="portal">
   <h1>Do tronco à peça fina: aprenda a técnica, escolha o assunto.</h1>
   <p class="sub">Guias, ferramentas, encaixes, madeiras e os grandes mestres, escritos numa pequena oficina na serra de Petrópolis, sempre com as fontes.</p>
   <form class="busca" role="search" action="biblioteca.html" method="get"><svg aria-hidden="true"><use href="#lupa"/></svg><label class="sr" for="q-inicio">Buscar no acervo</label><input id="q-inicio" name="q" type="search" placeholder="O que você quer aprender? Afiação, plaina, encaixe…" autocomplete="off"></form>
-  <figure class="mestre"><img src="media/morito-curso-capa.jpg" alt="Alexandre Charão com o mestre Morito Ebine" width="901" height="901">
-   <figcaption><p><b>Com o mestre Morito Ebine</b>, no curso de afiação e lixamento a óleo. Aqui eu registro o que aprendo com quem ensina de verdade.</p>
+  <figure class="mestre"><img src="media/morito-curso-capa.jpg" alt="O autor com o mestre Morito Ebine" width="901" height="901">
+   <figcaption><p><b>Com o mestre Morito Ebine</b>, no curso da mini cadeira. Aqui eu registro o que aprendo com quem ensina de verdade.</p>
    <div class="nums"><div><b>{len(A)}</b><span>artigos</span></div><div><b>{len(SECOES)}</b><span>assuntos</span></div><div><b>{len(ESCOLAS)}</b><span>escolas no Brasil</span></div></div></figcaption></figure>
  </div>
  <nav class="mosaico" aria-label="Assuntos">{mosaico}</nav>

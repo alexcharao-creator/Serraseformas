@@ -210,7 +210,7 @@ def d04_plainas_usos():
     # comprimentos em proporção aproximada: nº 5 ≈ 35 cm, nº 4 ≈ 24 cm, bloco ≈ 16 cm (1 px ≈ 1 mm)
     linhas = [("Nº 5 · jack", "desbastar, desempenar bordas", "e superfícies maiores", 350, "b"),
               ("Nº 4 · de alisar", "acabamento", "", 240, "b"),
-              ("Plaina de bloco", "chanfros, cantos e", "madeira de topo", 160, "k")]
+              ("Plaina de topo", "chanfros, cantos e", "madeira de topo", 160, "k")]
     y = 108
     for nome, l1, l2, L, tipo in linhas:
         x0 = 25
@@ -243,20 +243,74 @@ def d05_sola():
 
 
 # ---------------- D7 ----------------
+def _rot(ang, cx, cy):
+    a = math.radians(ang)
+    def f(x, y):
+        return (cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a))
+    return f
+
 def d06_contra_ferro():
     title = "Assentamento do contra-ferro"
     b = []
-    b.append('<g transform="translate(55 -10)">' + p("M45 220 L280 105 L290 124 L53 239 Z", fill=STEEL)
-             + p("M280 105 L165 144 Q130 161 105 190 L98 194", stroke=GREEN, sw=13) + "</g>")
-    b.append(t(200, 268, "Certo: a ponta encosta no ferro,", 15, 600, GREEN))
-    b.append(t(200, 287, "sem fresta", 15, 600, GREEN))
-    b.append(linha_div(308))
-    b.append('<g transform="translate(-310 210)">' + p("M410 220 L645 105 L655 124 L418 239 Z", fill=STEEL)
-             + p("M645 90 L530 144 Q495 161 470 173 L463 177", stroke=GREEN, sw=13)
-             + seta(430, 172, 466, 190, color=RED) + "</g>")
-    b.append(t(200, 488, "Errado: fresta entre os dois,", 15, 600, RED))
-    b.append(t(200, 507, "a apara entra e entope a boca", 15, 600, RED))
-    H = H_(530, title)
+    ANG = -15
+    # ---------- 1 · visão geral: o contra-ferro é curvo ----------
+    cx, cy = 200, 150
+    P = _rot(ANG, cx, cy)
+    g = []
+    # ferro (bisel para baixo, fio à esquerda)
+    g.append(p("M-150 0 L160 0 L160 11 L-128 11 Z", fill=STEEL))
+    # contra-ferro: assenta atrás, sobe e desce até encostar perto do fio
+    g.append(p("M145 0 L60 0 C20 0 -30 -24 -80 -19 C-108 -16 -122 -6 -127 0 L-137 0 "
+               "L-134 -6 C-121 -12 -108 -22 -80 -25 C-30 -31 20 -6 60 -6 L145 -6 Z", fill="#7fa08b"))
+    g.append(c(108, -3, 3.2, fill=INK, stroke=INK, sw=1))
+    b.append(f'<g transform="translate({cx} {cy}) rotate({ANG})">' + "".join(g) + "</g>")
+    # círculo do detalhe na ponta
+    tx, ty = P(-136, -2)
+    b.append(c(tx, ty, 16, fill="none", stroke=RED, sw=1.8))
+    # rótulos
+    fx, fy = P(150, 11); b.append(p(f"M{fx:.0f} {fy:.0f} L346 146", stroke=GREEN, sw=1.2)); b.append(t(350, 162, "ferro", 14, anchor="end"))
+    sx, sy = P(108, -3); b.append(p(f"M{sx:.0f} {sy:.0f} L296 98", stroke=GREEN, sw=1.2)); b.append(t(296, 92, "parafuso: assenta aqui", 13, anchor="middle"))
+    hx, hy = P(-40, -28); b.append(p(f"M{hx:.0f} {hy:.0f} L140 104", stroke=GREEN, sw=1.2)); b.append(t(140, 98, "sobe…", 13, anchor="middle"))
+    b.append(t(tx + 22, ty + 26, "…e desce até encostar", 13, anchor="start"))
+    b.append(t(tx + 22, ty + 42, "no ferro, perto do fio", 13, anchor="start"))
+    b.append(t(200, 268, "1 · O contra-ferro é curvo: sobe e desce,", 15, 600))
+    b.append(t(200, 287, "e a pressão da ponta estabiliza o ferro", 15, 600))
+    b.append(linha_div(306))
+
+    # ---------- 2 · a ponta vista de perto (lupa) ----------
+    def lupa(cx, cy, ok, cid):
+        R = 78
+        q = []
+        q.append(f'<clipPath id="{cid}"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath>')
+        h = []
+        # ferro: face de cima é o eixo x; bisel embaixo, fio à esquerda
+        h.append(p("M-62 0 L140 0 L140 34 L-20 34 Z", fill=STEEL))
+        if ok:
+            ponta = ("M-34 0 L-18 0 C14 -2 46 -24 90 -66 L76 -82 C36 -42 6 -20 -28 -17 Z")
+            h.append(p(ponta, fill="#7fa08b"))
+            # apara bate na frente da ponta e sobe
+            h.append(p("M-60 -3 L-40 -6 Q-30 -12 -32 -30 Q-36 -50 -58 -54", stroke=WOOD, sw=6))
+        else:
+            ponta = ("M-34 -14 L-18 0 C14 -2 46 -24 90 -66 L76 -82 C36 -42 6 -20 -30 -25 Z")
+            h.append(p(ponta, fill="#7fa08b"))
+            h.append(p("M-34 0 L-34 -14 L-18 0 Z", fill="#fbe3dc", stroke=RED, sw=1.6))
+            # apara entra na fresta
+            h.append(p("M-64 -3 L-24 -3", stroke=WOOD, sw=4))
+        q.append(f'<g clip-path="url(#{cid})"><rect x="{cx-R}" y="{cy-R}" width="{2*R}" height="{2*R}" fill="{BG}"/>'
+                 f'<g transform="translate({cx} {cy+12}) rotate(-14)">' + "".join(h) + "</g></g>")
+        q.append(c(cx, cy, R, fill="none", stroke=RED if not ok else GREEN, sw=2.2))
+        return "".join(q)
+
+    b.append(lupa(104, 400, True, "sf06a"))
+    b.append(lupa(296, 400, False, "sf06b"))
+    b.append(t(104, 500, "Certo: encosta em", 14, 600, GREEN))
+    b.append(t(104, 518, "toda a espessura", 14, 600, GREEN))
+    b.append(t(104, 536, "a apara bate e sobe", 13, fill=GREEN))
+    b.append(t(296, 500, "Errado: ângulo da ponta", 14, 600, RED))
+    b.append(t(296, 518, "fora, encosta só em parte", 14, 600, RED))
+    b.append(t(296, 536, "a apara entra na fresta", 13, fill=RED))
+    b.append(t(200, 568, "2 · A ponta vista de perto (ampliada)", 15, 600))
+    H = H_(592, title)
     return frame(title, H, "".join(b))[0]
 
 
@@ -293,7 +347,7 @@ def d08_pecas():
     cells.append((333, "Ferro", r(310, 98, 46, 68) + r(326, 108, 14, 36, fill=BG)))
     # linha 2
     cells.append((133, "Contra-ferro", r(110, 232, 46, 68) + c(133, 262, 7, fill=BG)))
-    cells.append((267, "Cunha", r(244, 232, 46, 68) + c(267, 252, 7, fill=BG) + p("M254 292 L280 292", sw=4)))
+    cells.append((267, "Capa", r(244, 232, 46, 68) + c(267, 252, 7, fill=BG) + p("M254 292 L280 292", sw=4)))
     for x, lab, g in cells:
         b.append(g)
     for x, lab, g in cells:

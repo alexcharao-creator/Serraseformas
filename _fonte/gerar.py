@@ -431,7 +431,7 @@ w("escolas.html", pagina("escolas.html", "Escolas e cursos de marcenaria no Bras
 # ---- fabricantes ----
 FAB = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fabricantes.json"), encoding="utf-8"))
 nf = sum(len(p["itens"]) for p in FAB)
-ORDEM_CAT = ["Grandes fabricantes", "Ferramentas manuais finas", "Artesãos", "Máquinas e serras de fita", "Chaves e ferramentas de aperto", "Marcas históricas", "Lojas"]
+ORDEM_CAT = ["Grandes fabricantes", "Ferramentas manuais finas", "Artesãos", "Máquinas e serras de fita", "Ferramentas de corte para máquinas", "Chaves e ferramentas de aperto", "Marcas históricas", "Lojas"]
 from collections import Counter
 cc = Counter(it["cat"] for p in FAB for it in p["itens"])
 def cartao_fab(it):

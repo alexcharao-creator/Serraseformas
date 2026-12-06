@@ -40,7 +40,7 @@
     "local": "Paraná",
     "faz": "Máquinas para marcenaria: serras, desengrossos, tupias, furadeiras",
     "d": "Fabricante paranaense de máquinas para marcenarias pequenas e médias, de serras circulares de bancada a desempenadeiras e serras de fita.",
-    "u": "",
+    "u": "https://www.maksiwa.com.br/",
     "cat": "Máquinas e serras de fita"
    },
    {
@@ -90,6 +90,14 @@
     "d": "Nome tradicional da indústria paulista de máquinas. A linha de marcenaria inclui serras, desempenadeiras e tupias, e incorporou modelos que eram da antiga Penedo.",
     "u": "",
     "cat": "Máquinas e serras de fita"
+   },
+   {
+    "n": "Indfema",
+    "local": "São Leopoldo, RS",
+    "faz": "Discos de serra, fresas, cabeçotes, brocas e facas para desempenadeira e desengrossadeira",
+    "d": "Fabricante gaúcha de ferramentas de corte para madeira, com mais de mil pontos de venda no Brasil e exportação. As facas da desempenadeira Maksiwa da minha oficina são Indfema.",
+    "u": "https://indfema.com.br/",
+    "cat": "Ferramentas de corte para máquinas"
    },
    {
     "n": "Ramada",

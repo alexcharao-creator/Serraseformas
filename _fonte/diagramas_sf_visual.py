@@ -1361,7 +1361,7 @@ def fv_roda_fixa(x, y):
 
 
 def fv_apresentar_peca():
-    title = "Como apresentar a peça à roda"
+    title = "Como apresentar a peça ao disco"
     b = []
     # 1 · no ar ou no batente
     b.append(t(20, 100, "1 · No ar ou no batente", 16, 600, anchor="start"))
@@ -1393,7 +1393,7 @@ def fv_apresentar_peca():
     b.append(r(230, 400, 100, 90, fill=PALE, stroke=WOOD_LINE, rx=1))
     b.append(r(323, 452, 7, 30, fill=GREEN, stroke=GREEN, sw=1, rx=1))
     b.append(fv_roda_fixa(330, 452))
-    b.append(t(200, 594, "tracejado: a altura da roda, que não muda", 12, fill=GREEN, italic=True))
+    b.append(t(200, 594, "tracejado: a altura do disco, que não muda", 12, fill=GREEN, italic=True))
     b.append(t(90, 620, "batente baixo:", 13, 600))
     b.append(t(90, 637, "faixa no alto da face", 13))
     b.append(t(300, 620, "batente alto:", 13, 600))
@@ -1420,7 +1420,7 @@ def fv_apresentar_peca():
     b.append(t(200, cy + rr + 18, "peça", 12.5, 600))
     b.append(seta(110, 862, 290, 862, color=GREEN, sw=3))
     b.append(t(200, 886, "a peça vai da esquerda para a direita", 13.5, 600, GREEN))
-    b.append(t(200, 906, "contra o giro: a roda não puxa a peça", 13))
+    b.append(t(200, 906, "contra o giro: o disco não puxa a peça", 13))
     b.append(t(200, 928, "(você está deste lado)", 12, fill=GREEN, italic=True))
     H = H_(950, title)
     return frame(title, H, "".join(b))[0]

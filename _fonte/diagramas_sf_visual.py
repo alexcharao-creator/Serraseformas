@@ -1432,6 +1432,59 @@ DIAGRAMAS_FV = {
 }
 
 
+def tb_tambor_flap():
+    title = "Tambor de lixar ou roda flap"
+    b = []
+    BOR = "#3a3a35"; LIXA = "#b5654a"; LIXA_L = "#8c4532"
+    # 1 · tambor
+    b.append(t(20, 100, "1 · Tambor de lixar", 16, 600, anchor="start"))
+    cx = 110
+    b.append(p(f"M{cx} 118 L{cx} 300", stroke=STEEL, sw=7))                       # haste
+    b.append(r(cx - 30, 150, 60, 10, fill=STEEL, rx=1))                            # arruela de cima
+    b.append(r(cx - 30, 160, 60, 110, fill=BOR, stroke=INK, rx=4))                 # borracha
+    b.append(r(cx - 30, 270, 60, 10, fill=STEEL, rx=1))                            # arruela de baixo
+    b.append(p(f"M{cx-14} 280 L{cx+14} 280 L{cx+10} 294 L{cx-10} 294 Z", fill=STEEL))  # porca
+    # capa de lixa ao lado, entrando
+    sx = 220
+    b.append(r(sx, 150, 66, 110, fill=LIXA, stroke=LIXA_L, rx=3))
+    for k in range(4):
+        y0 = 160 + k * 28
+        b.append(p(f"M{sx} {y0+18} L{sx+66} {y0}", stroke=LIXA_L, sw=1.5))     # emenda em espiral
+    b.append(seta(sx - 8, 205, cx + 40, 205, color=GREEN, sw=2.5))
+    b.append(t(253, 140, "capa de lixa", 13, 600, anchor="middle"))
+    b.append(t(253, 280, "troca-se só a capa,", 12.5, fill=GREEN))
+    b.append(t(253, 296, "no grão que quiser", 12.5, fill=GREEN))
+    b.append(t(cx, 322, "cilindro de borracha:", 12.5, 600))
+    b.append(t(cx, 338, "a porca aperta e ele", 12.5))
+    b.append(t(cx, 354, "engorda, prendendo a capa", 12.5))
+    b.append(linha_div(378))
+    # 2 · roda flap
+    b.append(t(20, 412, "2 · Roda flap (roda de lixa com haste)", 16, 600, anchor="start"))
+    cx2 = 110
+    b.append(p(f"M{cx2} 430 L{cx2} 470", stroke=STEEL, sw=7))
+    b.append(fv_roda(cx2 - 45, 470, 90, 56))
+    b.append(t(cx2, 548, "de lado", 12, fill=GREEN, italic=True))
+    cx3, cy3, rr = 290, 500, 46
+    for ang in range(0, 360, 15):
+        a = math.radians(ang)
+        b.append(p(f"M{cx3+14*math.cos(a):.1f} {cy3+14*math.sin(a):.1f} L{cx3+rr*math.cos(a):.1f} {cy3+rr*math.sin(a):.1f}",
+                   stroke=WOOD_LINE, sw=1.2))
+    b.append(c(cx3, cy3, rr, fill="none", stroke=WOOD_LINE, sw=2))
+    b.append(c(cx3, cy3, 14, fill=PALE, stroke=INK, sw=1.5))
+    b.append(t(cx3, 566, "de cima", 12, fill=GREEN, italic=True))
+    b.append(t(20, 598, "Lâminas de lixa coladas num miolo, peça", 13, anchor="start"))
+    b.append(t(20, 616, "única: o grão vem de fábrica e, gasta,", 13, anchor="start"))
+    b.append(t(20, 634, "troca-se a roda inteira.", 13, anchor="start"))
+    b.append(linha_div(656))
+    b.append(t(20, 686, "Tambor: rígido, segue o risco da curva.", 13.5, 600, anchor="start"))
+    b.append(t(20, 708, "Roda flap: macia, alisa sem corrigir a forma.", 13.5, 600, anchor="start"))
+    H = H_(730, title)
+    return frame(title, H, "".join(b))[0]
+
+
+DIAGRAMAS_TB = {"tb-tambor-flap": tb_tambor_flap}
+
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -1455,6 +1508,7 @@ DIAGRAMAS = {
 DIAGRAMAS.update(DIAGRAMAS_L5)
 DIAGRAMAS.update(DIAGRAMAS_L6)
 DIAGRAMAS.update(DIAGRAMAS_FV)
+DIAGRAMAS.update(DIAGRAMAS_TB)
 
 
 if __name__ == "__main__":

@@ -1265,6 +1265,173 @@ DIAGRAMAS_L6 = {
 }
 
 
+# ---------- furadeira vertical como lixadeira (matéria de 7/12/2026) ----------
+MAQ = "#cfdccd"   # verde-claro da carcaça da furadeira
+
+
+def fv_mandril(cx, y):
+    """Mandril (trapézio) com o topo em y; devolve o y da ponta."""
+    return p(f"M{cx-14} {y} L{cx+14} {y} L{cx+8} {y+24} L{cx-8} {y+24} Z", fill=STEEL), y + 24
+
+
+def fv_roda(x, y, w=50, h=30):
+    """Roda flap vista de lado: retângulo com as lâminas."""
+    g = r(x, y, w, h, fill=WOOD, stroke=WOOD_LINE, rx=2)
+    for xi in range(int(x) + 5, int(x + w) - 2, 6):
+        g += p(f"M{xi} {y+2} L{xi} {y+h-2}", stroke=WOOD_LINE, sw=1)
+    return g
+
+
+def fv_conjunto(cx, y_cab, mangote, ferramenta="roda"):
+    """Cabeçote, mangote, mandril e broca ou roda. Devolve (svg, y do meio da roda ou ponta da broca)."""
+    g = r(cx - 50, y_cab, 100, 30, fill=MAQ, stroke=INK, rx=3)
+    yq = y_cab + 30
+    g += r(cx - 12, yq, 24, mangote, fill=STEEL, rx=1)
+    m, ym = fv_mandril(cx, yq + mangote)
+    g += m
+    if ferramenta == "broca":
+        g += p(f"M{cx} {ym} L{cx} {ym+40}", stroke=INK, sw=4)
+        return g, ym + 40
+    g += p(f"M{cx} {ym} L{cx} {ym+8}", stroke=INK, sw=4)
+    g += fv_roda(cx - 25, ym + 8)
+    return g, ym + 23
+
+
+def fv_cota(x, y1, y2, cor):
+    return (p(f"M{x} {y1} L{x} {y2}", stroke=cor, sw=2) +
+            p(f"M{x-6} {y1} L{x+6} {y1}", stroke=cor, sw=2) + p(f"M{x-6} {y2} L{x+6} {y2}", stroke=cor, sw=2))
+
+
+def fv_forca_eixo():
+    title = "Para onde vai a força no eixo"
+    b = []
+    # 1 · furar e lixar
+    b.append(t(20, 100, "1 · Furar e lixar", 16, 600, anchor="start"))
+    g, yb = fv_conjunto(105, 118, 26, "broca")
+    b.append(g)
+    b.append(r(55, yb, 100, 18, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    b.append(seta(142, 178, 142, 230, color=GREEN, sw=3))
+    b.append(t(105, 282, "furar: a força desce", 13, 600, GREEN))
+    b.append(t(105, 299, "pelo eixo", 13, 600, GREEN))
+    g, ymr = fv_conjunto(285, 118, 10)
+    b.append(g)
+    b.append(r(310, ymr - 21, 56, 42, fill=PALE, stroke=WOOD_LINE, rx=1))
+    b.append(seta(372, ymr - 30, 322, ymr - 30, color=RED, sw=3))
+    b.append(t(285, 282, "lixar: a força vem", 13, 600, RED))
+    b.append(t(285, 299, "de lado", 13, 600, RED))
+    b.append(linha_div(322))
+    # 2 · mangote baixado × recolhido
+    b.append(t(20, 356, "2 · Mangote em cima e travado", 16, 600, anchor="start"))
+    g, ym1 = fv_conjunto(105, 374, 80)
+    b.append(g)
+    b.append(fv_cota(62, 404, ym1, RED))
+    b.append(t(50, 470, "braço", 11.5, 600, RED, anchor="end"))
+    b.append(seta(172, ym1, 136, ym1, color=RED, sw=3))
+    b.append(t(152, 450, "mangote", 12, anchor="start"))
+    b.append(seta(150, 446, 121, 446, color=INK, sw=1.5, head=6))
+    g, ym2 = fv_conjunto(285, 374, 8)
+    b.append(g)
+    b.append(fv_cota(242, 404, ym2, GREEN))
+    b.append(t(234, 436, "braço", 11.5, 600, GREEN, anchor="end"))
+    b.append(seta(352, ym2, 316, ym2, color=RED, sw=3))
+    b.append(t(105, 576, "baixado: braço longo,", 13, 600, RED))
+    b.append(t(105, 593, "mais folga e vibração", 13, fill=RED))
+    b.append(t(285, 576, "recolhido: braço curto,", 13, 600, GREEN))
+    b.append(t(285, 593, "eixo firme", 13, fill=GREEN))
+    b.append(t(20, 630, "A altura se acerta pela mesa ou pelos", 13.5, anchor="start"))
+    b.append(t(20, 650, "batentes, nunca baixando o mangote.", 13.5, anchor="start"))
+    H = H_(674, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def fv_compensado(x, y, w, h, passo=9):
+    g = r(x, y, w, h, fill=CREAM, stroke=WOOD_LINE, rx=1)
+    yy = y + passo
+    while yy < y + h - 2:
+        g += p(f"M{x} {yy} L{x+w} {yy}", stroke=WOOD_LINE, sw=1)
+        yy += passo
+    return g
+
+
+def fv_roda_fixa(x, y):
+    """Roda flap encostada à direita da face, com haste e mandril acima."""
+    cx = x + 20
+    return (p(f"M{cx-12} {y-32} L{cx+12} {y-32} L{cx+6} {y-8} L{cx-6} {y-8} Z", fill=STEEL) +
+            p(f"M{cx} {y-8} L{cx} {y}", stroke=INK, sw=4) + fv_roda(x, y, 40, 30))
+
+
+def fv_apresentar_peca():
+    title = "Como apresentar a peça à roda"
+    b = []
+    # 1 · no ar ou no batente
+    b.append(t(20, 100, "1 · No ar ou no batente", 16, 600, anchor="start"))
+    b.append(r(20, 272, 360, 10, fill=CREAM, stroke=RULE, rx=1))
+    b.append(t(380, 266, "mesa", 11.5, fill=GREEN, anchor="end", italic=True))
+    b.append(fv_roda_fixa(120, 178))
+    b.append(f'<g transform="rotate(-12 85 198)">{r(48, 172, 74, 52, fill=PALE, stroke=WOOD_LINE, rx=1)}</g>')
+    b.append(t(105, 306, "no ar: a peça inclina", 13, 600, RED))
+    b.append(t(105, 323, "e a face sai chanfrada", 13, fill=RED))
+    b.append(fv_compensado(222, 236, 80, 36))
+    b.append(r(222, 182, 80, 54, fill=PALE, stroke=WOOD_LINE, rx=1))
+    b.append(fv_roda_fixa(302, 194))
+    b.append(p("M290 236 L290 224 L302 224", stroke=GREEN, sw=2))
+    b.append(t(262, 216, "90°", 13, 600, GREEN))
+    b.append(t(262, 260, "batente", 12, fill=INK))
+    b.append(t(285, 306, "no batente: apoio plano", 13, 600, GREEN))
+    b.append(t(285, 323, "e face em esquadro", 13, fill=GREEN))
+    b.append(linha_div(346))
+    # 2 · o batente escolhe a faixa (roda sempre na mesma altura)
+    b.append(t(20, 380, "2 · O batente escolhe a faixa", 16, 600, anchor="start"))
+    for yy in (452, 482):
+        b.append(p(f"M20 {yy} L380 {yy}", stroke=GREEN, sw=1.2, extra=' stroke-dasharray="5 5"'))
+    b.append(r(20, 560, 360, 10, fill=CREAM, stroke=RULE, rx=1))
+    b.append(fv_compensado(40, 540, 100, 20, 10))
+    b.append(r(40, 450, 100, 90, fill=PALE, stroke=WOOD_LINE, rx=1))
+    b.append(r(133, 452, 7, 30, fill=GREEN, stroke=GREEN, sw=1, rx=1))
+    b.append(fv_roda_fixa(140, 452))
+    b.append(fv_compensado(230, 490, 100, 70, 14))
+    b.append(r(230, 400, 100, 90, fill=PALE, stroke=WOOD_LINE, rx=1))
+    b.append(r(323, 452, 7, 30, fill=GREEN, stroke=GREEN, sw=1, rx=1))
+    b.append(fv_roda_fixa(330, 452))
+    b.append(t(200, 594, "tracejado: a altura da roda, que não muda", 12, fill=GREEN, italic=True))
+    b.append(t(90, 620, "batente baixo:", 13, 600))
+    b.append(t(90, 637, "faixa no alto da face", 13))
+    b.append(t(300, 620, "batente alto:", 13, 600))
+    b.append(t(300, 637, "faixa mais embaixo", 13))
+    b.append(linha_div(658))
+    # 3 · visto de cima: contra o giro
+    b.append(t(20, 692, "3 · Visto de cima: contra o giro", 16, 600, anchor="start"))
+    cx, cy, rr = 200, 774, 38
+    for ang in range(0, 360, 20):
+        a = math.radians(ang)
+        b.append(p(f"M{cx+12*math.cos(a):.1f} {cy+12*math.sin(a):.1f} L{cx+rr*math.cos(a):.1f} {cy+rr*math.sin(a):.1f}",
+                   stroke=WOOD_LINE, sw=1))
+    b.append(c(cx, cy, rr, fill="none", stroke=WOOD_LINE, sw=2))
+    b.append(c(cx, cy, 12, fill=PALE, stroke=INK, sw=1.5))
+    ra = 50
+    x1, y1 = cx + ra * math.cos(math.radians(200)), cy + ra * math.sin(math.radians(200))
+    x2, y2 = cx + ra * math.cos(math.radians(340)), cy + ra * math.sin(math.radians(340))
+    xm, ym = cx + ra * math.cos(math.radians(326)), cy + ra * math.sin(math.radians(326))
+    b.append(p(f"M{x1:.1f} {y1:.1f} A{ra} {ra} 0 0 1 {x2:.1f} {y2:.1f}", stroke=RED, sw=2.5))
+    b.append(seta(round(xm, 1), round(ym, 1), round(x2, 1), round(y2, 1), color=RED, sw=2.5, head=9))
+    b.append(t(258, 736, "gira no sentido", 12.5, fill=RED, anchor="start"))
+    b.append(t(258, 752, "horário", 12.5, fill=RED, anchor="start"))
+    b.append(r(80, cy + rr, 240, 26, fill=PALE, stroke=WOOD_LINE, rx=1))
+    b.append(t(200, cy + rr + 18, "peça", 12.5, 600))
+    b.append(seta(110, 862, 290, 862, color=GREEN, sw=3))
+    b.append(t(200, 886, "a peça vai da esquerda para a direita", 13.5, 600, GREEN))
+    b.append(t(200, 906, "contra o giro: a roda não puxa a peça", 13))
+    b.append(t(200, 928, "(você está deste lado)", 12, fill=GREEN, italic=True))
+    H = H_(950, title)
+    return frame(title, H, "".join(b))[0]
+
+
+DIAGRAMAS_FV = {
+    "fv-forca-eixo": fv_forca_eixo,
+    "fv-apresentar-peca": fv_apresentar_peca,
+}
+
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -1287,6 +1454,7 @@ DIAGRAMAS = {
 }
 DIAGRAMAS.update(DIAGRAMAS_L5)
 DIAGRAMAS.update(DIAGRAMAS_L6)
+DIAGRAMAS.update(DIAGRAMAS_FV)
 
 
 if __name__ == "__main__":

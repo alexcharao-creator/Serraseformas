@@ -64,5 +64,47 @@
   "alt": "Broca chata de 35 mm",
   "legenda": "Broca chata de 35 mm",
   "link": "artigo-o-misterio-da-madeira-albina"
+ },
+ {
+  "src": "media/oficina-serra-de-fita-noite.webp",
+  "alt": "Serra de fita no fundo da oficina, à noite",
+  "legenda": "A serra de fita, à noite",
+  "link": "artigo-serra-de-fita-harvey-hw616-manutencao"
+ },
+ {
+  "src": "media/bancada-pecas-cadeira.webp",
+  "alt": "Bancada com peças curvas de cadeira e parede de ferramentas",
+  "legenda": "Peças de cadeira na bancada",
+  "link": "artigo-como-montar-sua-oficina"
+ },
+ {
+  "src": "media/furadeira-helmo-bancada-tupia.webp",
+  "alt": "Furadeira de bancada verde sobre um armário branco, com uma tupia ao lado",
+  "legenda": "A furadeira Helmo e a tupia",
+  "link": "artigo-tambor-de-lixar-furadeira-de-bancada"
+ },
+ {
+  "src": "media/desempenadeira-maksiwa.webp",
+  "alt": "Desempenadeira com mesas de ferro e guia de encosto",
+  "legenda": "A desempenadeira",
+  "link": "artigo-desempenadeira-afiar-e-reinstalar-as-facas"
+ },
+ {
+  "src": "media/serra-de-bancada-dewalt.webp",
+  "alt": "Serra de bancada amarela sobre um carrinho de madeira",
+  "legenda": "A serra de bancada no seu carrinho",
+  "link": "artigo-como-montar-sua-oficina"
+ },
+ {
+  "src": "media/porta-esquadros-oculos.webp",
+  "alt": "Porta de madeira com esquadros vermelhos, guia de meia-esquadria e óculos de proteção pendurados",
+  "legenda": "Esquadros, guia e óculos junto da máquina",
+  "link": "artigo-chaves-sempre-a-mao-organizar-a-marcenaria"
+ },
+ {
+  "src": "media/porta-guia-paralela-serra.webp",
+  "alt": "Guia paralela da serra de bancada pendurada numa porta, ao lado dos esquadros",
+  "legenda": "A guia paralela guardada na porta",
+  "link": "artigo-chaves-sempre-a-mao-organizar-a-marcenaria"
  }
 ]

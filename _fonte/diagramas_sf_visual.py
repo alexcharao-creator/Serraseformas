@@ -1642,6 +1642,627 @@ DIAGRAMAS_L7 = {
 }
 
 
+# ---------- Lote 8 (revisão de 7/12/2026): diagramas antigos redesenhados em pé ----------
+GOLD = "#a8802f"
+FEM = "#d9c49a"; FEM_TOP = "#efe3c8"; FEM_DARK = "#bfa577"
+MACHO = "#c9d1c4"; MACHO_TOP = "#e6e9e2"; MACHO_DARK = "#aab6a5"
+
+
+def poly(pts, fill, sw=1.6, extra=""):
+    return f'<polygon points="{pts}" fill="{fill}" stroke="{INK}" stroke-width="{sw}" stroke-linejoin="round"{extra}/>'
+
+
+def tr_pts(pts, s, x0, y0, ox=0.0, oy=0.0):
+    """Leva pontos 'x,y x,y' do desenho original para a escala s, com origem (ox, oy) em (x0, y0)."""
+    out = []
+    for pr in pts.split():
+        x, y = (float(v) for v in pr.split(","))
+        out.append(f"{x0 + s * (x - ox):.1f},{y0 + s * (y - oy):.1f}")
+    return " ".join(out)
+
+
+def tracejado(x1, y1, x2, y2, color=INK, sw=1.3):
+    return p(f"M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}", stroke=color, sw=sw, extra=' stroke-dasharray="5 4"')
+
+
+def guia(x1, y1, x2, y2):
+    """Linha de chamada fina, do rótulo ao ponto, com um ponto na ponta."""
+    return p(f"M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}", stroke=INK, sw=1.1) + c(x2, y2, 2.6, fill=INK, stroke=INK, sw=0)
+
+
+def num(cx, cy, n, cor=GOLD, rr=11):
+    return c(cx, cy, rr, fill=cor, stroke=BG, sw=1.5) + t(cx, cy + 4.5, str(n), 12.5, 700, BG)
+
+
+def etapas_lista(title, etapas, y=94, nota=None, destaque=None):
+    """Lista vertical numerada: (nome, sub). destaque = índices com fundo dourado-claro."""
+    b = []
+    for i, (nome, sub) in enumerate(etapas):
+        fill = PALE if destaque and i in destaque else (CREAM if i % 2 == 0 else BG)
+        b.append(r(28, y, 344, 50, fill=fill, stroke=INK, rx=9))
+        b.append(c(54, y + 25, 13, fill=GREEN, stroke=BG))
+        b.append(t(54, y + 30, str(i + 1), 13, 700, BG))
+        b.append(t(78, y + 21, nome, 15, 600, anchor="start"))
+        if sub:
+            b.append(t(78, y + 40, sub, 12.5, anchor="start"))
+        y += 58
+    if nota:
+        y += 10
+        for ln in textwrap.wrap(nota, 48):
+            y += 19
+            b.append(t(20, y, ln, 13, fill=GREEN, anchor="start", italic=True))
+    H = round(H_(y + 28, title))
+    return frame(title, H, "".join(b))[0]
+
+
+# ----- Sam Maloof -----
+def l8_maloof_linha():
+    return linha_tempo("Linha do tempo de Sam Maloof", [
+        ("1916", "Nasce em Chino", "Califórnia"),
+        ("1949", "Móveis por encomenda", "os primeiros, na oficina da garagem"),
+        ("1953", "Alta Loma", "casa e oficina por 50 anos"),
+        ("1985", "Bolsa MacArthur", "1º artesão premiado")])
+
+
+def _y_balanco(x):
+    # curva do balanço: ponta da frente em x=30, ponta de trás em x=388
+    return 350 - 15 * (x - 30) / 358 + 0.0011 * (x - 30) * (388 - x)
+
+
+def _membro(d, sw=13):
+    return p(d, stroke=INK, sw=sw + 4) + p(d, stroke=WOOD, sw=sw)
+
+
+def l8_maloof_balanco():
+    title = "A razão dos balanços longos"
+    b = []
+    pts = " ".join(f"L{x} {_y_balanco(x):.1f}" for x in range(30, 389, 6))
+    d_bal = "M" + pts[1:]
+    b.append(_membro(d_bal, 11))
+    pts_tras = " ".join(f"L{x} {_y_balanco(x):.1f}" for x in range(276, 389, 4))
+    b.append(p("M" + pts_tras[1:], stroke=RED, sw=5))
+    # perna de trás e montante do encosto
+    b.append(_membro(f"M266 {_y_balanco(266) - 4:.1f} L276 258 L330 112", 12))
+    # varetas curvas do encosto
+    b.append(p("M282 254 Q272 196 322 120", stroke=INK, sw=7) + p("M282 254 Q272 196 322 120", stroke=WOOD, sw=4))
+    b.append(p("M292 254 Q284 198 330 124", stroke=INK, sw=7) + p("M292 254 Q284 198 330 124", stroke=WOOD, sw=4))
+    # travessa do alto
+    b.append(_membro("M312 112 L356 104", 10))
+    # assento esculpido
+    b.append(p("M118 250 Q200 274 286 250 L286 262 Q200 288 118 262 Z", fill=WOOD))
+    # braço que desce e vira a perna da frente, numa peça só
+    b.append(_membro(f"M306 192 Q210 196 150 206 Q126 212 126 240 L122 {_y_balanco(122) - 4:.1f}", 12))
+    # rótulos
+    b.append(t(20, 144, "braço que flui", 13.5, 600, anchor="start"))
+    b.append(t(20, 161, "para a perna", 13.5, 600, anchor="start"))
+    b.append(guia(70, 168, 126, 222))
+    b.append(t(200, 318, "assento esculpido", 13.5, 600))
+    b.append(guia(200, 304, 200, 279))
+    b.append(t(30, 400, "frente", 12.5, fill=GREEN, anchor="start"))
+    b.append(t(388, 400, "trás", 12.5, fill=GREEN, anchor="end"))
+    b.append(guia(330, 424, 344, _y_balanco(344) + 2))
+    b.append(t(200, 446, "balanço longo para trás:", 15, 600))
+    b.append(t(200, 465, "impede que a cadeira tombe para trás", 13.5, fill=RED))
+    H = round(H_(492, title))
+    return frame(title, H, "".join(b))[0]
+
+
+def l8_maloof_junta():
+    title = "O princípio da junta Maloof"
+    b = []
+    # 1 · canto do assento visto de cima
+    b.append(t(20, 104, "1 · O canto do assento, visto de cima", 14.5, 600, anchor="start"))
+    b.append(p("M40 124 L260 124 L260 178 L214 178 L214 230 L40 230 Z", fill=WOOD))
+    b.append(r(208, 172, 66, 66, fill="none", stroke=GREEN, sw=2, rx=2, extra=' stroke-dasharray="6 4"'))
+    b.append(t(127, 182, "assento", 14, 600))
+    b.append(t(380, 150, "entalhe", 13, anchor="end"))
+    b.append(t(380, 166, "no canto", 13, anchor="end"))
+    b.append(guia(322, 170, 238, 190))
+    b.append(t(380, 214, "a perna", 13, fill=GREEN, anchor="end"))
+    b.append(t(380, 230, "entra aqui", 13, fill=GREEN, anchor="end"))
+    b.append(linha_div(258))
+    # 2 · em corte: rebaixos, lingueta e canal
+    b.append(t(20, 288, "2 · Em corte: a lingueta e o canal", 14.5, 600, anchor="start"))
+    b.append(p("M40 330 L238 330 L238 342 L262 342 L262 366 L238 366 L238 378 L40 378 Z", fill=WOOD))
+    b.append(p("M290 306 L346 306 L346 404 L290 404 L290 366 L314 366 L314 342 L290 342 Z", fill=WOOD))
+    b.append(seta(196, 396, 252, 396, sw=2))
+    b.append(t(120, 358, "assento", 14, 600))
+    b.append(t(318, 428, "perna", 14, 600))
+    b.append(t(20, 316, "rebaixos em cima e embaixo", 12.5, anchor="start"))
+    b.append(guia(140, 320, 244, 336))
+    b.append(t(150, 420, "a lingueta entra no canal", 12.5, fill=GREEN))
+    b.append(t(372, 300, "canal", 12.5, anchor="end"))
+    b.append(guia(360, 304, 306, 352))
+    b.append(linha_div(450))
+    # 3 · montada e esculpida
+    b.append(t(20, 480, "3 · Montada e esculpida", 14.5, 600, anchor="start"))
+    b.append(p("M40 520 L270 520 Q290 520 292 500 L292 494 L348 494 L348 610 L292 610 L292 588 Q290 568 270 568 L40 568 Z", fill=WOOD))
+    b.append(tracejado(338, 544, 250, 544, color=INK))
+    b.append(c(338, 544, 7, fill=WOOD_LINE, stroke=INK, sw=1.5))
+    b.append(t(120, 549, "assento", 14, 600))
+    b.append(t(20, 640, "colada e parafusada; o parafuso fica sob", 12.5, anchor="start"))
+    b.append(t(20, 657, "um tampão de madeira, e a junta é esculpida", 12.5, anchor="start"))
+    b.append(t(20, 674, "até assento e perna parecerem uma peça só", 12.5, anchor="start"))
+    H = round(H_(700, title))
+    return frame(title, H, "".join(b))[0]
+
+
+# ----- Curso de cadeiras -----
+def l8_cadeira_etapas():
+    title = "O caminho da semana"
+    b = []
+    etapas = [("Desenho", "papel milimetrado, em escala"),
+              ("Maquete", "pequena, para ver a forma"),
+              ("Mock-up 1:1", "madeira barata: cedro úmido,|compensado ou MDF"),
+              ("Um dia…", "a cadeira na madeira definitiva")]
+    b.append(t(20, 102, "no curso, de segunda a sexta", 13, 600, GREEN, "start"))
+    y = 116
+    for i, (nome, sub) in enumerate(etapas):
+        if i == 3:
+            y += 30
+            b.append(t(20, y - 4, "depois do curso", 13, 600, GREEN, "start"))
+            y += 12
+        subs = sub.split("|")
+        hh = 52 + 18 * (len(subs) - 1)
+        dash = ' stroke-dasharray="6 4"' if i == 3 else ""
+        b.append(r(28, y, 344, hh, fill=CREAM if i < 3 else BG, stroke=INK, rx=9, extra=dash))
+        b.append(c(54, y + hh / 2, 13, fill=GREEN if i < 3 else GOLD, stroke=BG))
+        b.append(t(54, y + hh / 2 + 5, str(i + 1), 13, 700, BG))
+        b.append(t(78, y + 22, nome, 15, 600, anchor="start"))
+        for k, ln in enumerate(subs):
+            b.append(t(78, y + 41 + 18 * k, ln, 12.5, anchor="start"))
+        if i < 2:
+            b.append(seta(200, y + hh + 2, 200, y + hh + 14, sw=2, head=6))
+        y += hh + 18 if i < 2 else hh
+    H = round(H_(y + 26, title))
+    return frame(title, H, "".join(b))[0]
+
+
+# ----- Daniel Stopa -----
+def l8_stopa_linha():
+    return linha_tempo("Linha do tempo de Daniel Stopa e do Stopa Lab", [
+        ("2007", "Casa Stopa", "móveis sob medida, SP"),
+        ("2016", "Stopa Lab", "madeira e ensino"),
+        ("mai/2017", "Canal no YouTube", ""),
+        ("ago/2019", "Marcenarias do Brasil", "8 episódios"),
+        ("ago/2020", "Morte de Daniel", "o projeto continua")])
+
+
+def l8_stopa_episodios():
+    return etapas_lista("Os oito episódios", [
+        ("Rumo ao Sul", "os polos moveleiros"),
+        ("O Brasil colonial e sua produção", "a Estrada Real"),
+        ("Uma revolução chamada MDF", "as últimas três décadas"),
+        ("Fora da caixinha", "marcenarias fora do convencional"),
+        ("Marcenaria sustentável", "o uso responsável da madeira"),
+        ("Os nossos japoneses", "a imigração japonesa"),
+        ("Design do Brasil", "tradição artesanal e grandes designers"),
+        ("Paixão e ofício", "hobbistas e profissionais")])
+
+
+# ----- ISHITANI FURNITURE: koshikake ari tsugi -----
+ISH_EXPLODIDA = [('164.1,253.6 302.2,333.4 302.2,289.9 279.6,276.8 279.6,233.3 164.1,166.6', '#d9c49a'), ('360.0,300.0 302.2,333.4 302.2,289.9 360.0,256.5', '#bfa577'), ('337.4,243.4 360.0,256.5 302.2,289.9 279.6,276.8', '#efe3c8'), ('319.8,253.6 293.4,228.2 253.3,251.4 297.2,266.6', '#bfa577'), ('319.8,253.6 293.4,228.2 293.4,184.7 319.8,210.1', '#d9c49a'), ('293.4,228.2 253.3,251.4 253.3,207.9 293.4,184.7', '#bfa577'), ('337.4,243.4 319.8,253.6 319.8,210.1 337.4,199.9', '#bfa577'), ('297.2,266.6 279.6,276.8 279.6,233.3 297.2,223.2', '#bfa577'), ('221.9,133.2 337.4,199.9 319.8,210.1 293.4,184.7 253.3,207.9 297.2,223.2 279.6,233.3 164.1,166.6', '#efe3c8'), ('334.9,121.7 290.9,106.4 290.9,62.9 334.9,78.2', '#c9d1c4'), ('339.9,188.3 478.0,268.1 478.0,181.1 317.3,88.3 317.3,131.8 339.9,144.8', '#c9d1c4'), ('535.8,234.8 478.0,268.1 478.0,181.1 535.8,147.8', '#aab6a5'), ('535.8,147.8 478.0,181.1 317.3,88.3 334.9,78.2 290.9,62.9 331.1,39.7 357.5,65.1 375.1,55.0', '#e6e9e2')]
+
+
+def l8_ishitani_explodida():
+    title = "O encaixe peça por peça"
+    s, x0, y0, ox, oy = 0.95, 200, 180, 350, 40
+    b = []
+    for pts, fill in ISH_EXPLODIDA:
+        b.append(poly(tr_pts(pts, s, x0, y0, ox, oy), fill, sw=1.3))
+    X = lambda x: x0 + s * (x - ox)
+    Y = lambda y: y0 + s * (y - oy)
+    b.append(seta(X(311), Y(103), X(311), Y(147), color=GOLD, sw=2.5))
+    b.append(t(380, 104, "男木 ogi — peça macho", 14, 600, anchor="end"))
+    b.append(t(380, 121, "entra de cima", 13, fill=GREEN, anchor="end"))
+    b.append(guia(330, 128, X(430), Y(112)))
+    b.append(t(20, 172, "a cauda alarga", 13, anchor="start"))
+    b.append(t(20, 188, "para a ponta", 13, anchor="start"))
+    b.append(guia(104, 183, X(324.6), Y(59.5)))
+    b.append(t(20, 228, "aba que pousa", 13, anchor="start"))
+    b.append(t(20, 244, "no assento", 13, anchor="start"))
+    b.append(guia(96, 238, X(332.6), Y(105.5)))
+    b.append(t(380, 492, "腰掛け koshikake: o assento", 13, anchor="end"))
+    b.append(guia(310, 480, X(354.7), Y(254)))
+    b.append(t(20, 518, "蟻 ari: encaixe em rabo de andorinha", 13, anchor="start"))
+    b.append(guia(60, 506, X(284.9), Y(252)))
+    b.append(t(20, 552, "女木 megi — peça fêmea (recebe)", 14, 600, anchor="start"))
+    H = round(H_(578, title))
+    return frame(title, H, "".join(b))[0]
+
+
+# vistas ortogonais: coordenadas do desenho original (fêmea à esquerda, macho à direita)
+ISH_F_LADO = "78,215 190,215 190,167 161.2,167 161.2,119 78,119"
+ISH_M_LADO_SEP = "190,151 302,151 302,55 116.4,55 116.4,103 190,103"
+ISH_M_LADO_MONT = "190,215 302,215 302,119 116.4,119 116.4,167 190,167"
+ISH_F_PLANTA = "78,300 161.2,300 161.2,322.4 116.4,311.2 116.4,362.4 161.2,351.2 161.2,373.6 78,373.6"
+ISH_ASSENTO_PLANTA = "161.2,300 190,300 190,373.6 161.2,373.6"
+ISH_M_PLANTA_SEP = "356.4,300 356.4,373.6 215.6,373.6 215.6,351.2 170.8,362.4 170.8,311.2 215.6,322.4 215.6,300"
+ISH_M_PLANTA_MONT = "302,300 302,373.6 161.2,373.6 161.2,351.2 116.4,362.4 116.4,311.2 161.2,322.4 161.2,300"
+
+
+def l8_ishitani_vistas():
+    title = "De lado e de cima"
+    s = 1.2
+    b = []
+    X = lambda x: 34 + s * (x - 78)
+    # 1 · de lado, separadas (y original 55 a 215)
+    b.append(t(20, 102, "De lado · peças separadas", 14.5, 600, GREEN, "start"))
+    Y1 = lambda y: 118 + s * (y - 55)
+    b.append(poly(tr_pts(ISH_F_LADO, s, 34, 118, 78, 55), FEM))
+    b.append(r(X(116.4), Y1(119), s * 44.8, s * 48, fill="none", stroke=INK, sw=1.3, rx=0, extra=' stroke-dasharray="5 4"'))
+    b.append(poly(tr_pts(ISH_M_LADO_SEP, s, 34, 118, 78, 55), MACHO))
+    b.append(tracejado(X(161.2), Y1(55), X(161.2), Y1(103)))
+    b.append(t(X(138.8), Y1(113) + 4, "encaixe (tracejado)", 11.5))
+    b.append(t(X(175.6), Y1(215) + 22, "assento", 12.5))
+    b.append(guia(X(175.6), Y1(215) + 9, X(175.6), Y1(195)))
+    y = Y1(215) + 58
+    b.append(linha_div(y - 16))
+    # 2 · de lado, montado (y original 119 a 215)
+    b.append(t(20, y + 10, "De lado · montado", 14.5, 600, GREEN, "start"))
+    Y2 = lambda yy: y + 26 + s * (yy - 119)
+    b.append(poly(tr_pts(ISH_F_LADO, s, 34, y + 26, 78, 119), FEM))
+    b.append(poly(tr_pts(ISH_M_LADO_MONT, s, 34, y + 26, 78, 119), MACHO))
+    b.append(tracejado(X(161.2), Y2(119), X(161.2), Y2(167)))
+    b.append(tracejado(X(116.4), Y2(167), X(161.2), Y2(167)))
+    y = Y2(215) + 40
+    b.append(linha_div(y - 16))
+    # 3 · de cima, separadas (y original 300 a 373.6)
+    b.append(t(20, y + 10, "De cima · peças separadas", 14.5, 600, GREEN, "start"))
+    Y3 = lambda yy: y + 30 + s * (yy - 300)
+    b.append(poly(tr_pts(ISH_F_PLANTA, s, 34, y + 30, 78, 300), FEM_TOP))
+    b.append(poly(tr_pts(ISH_ASSENTO_PLANTA, s, 34, y + 30, 78, 300), FEM_DARK))
+    b.append(poly(tr_pts(ISH_M_PLANTA_SEP, s, 34, y + 30, 78, 300), MACHO_TOP))
+    b.append(p(f"M{X(116.4):.1f} {Y3(311.2):.1f} L{X(116.4):.1f} {Y3(362.4):.1f}", stroke=GOLD, sw=3))
+    b.append(p(f"M{X(161.2):.1f} {Y3(322.4):.1f} L{X(161.2):.1f} {Y3(351.2):.1f}", stroke=GOLD, sw=3))
+    b.append(t(X(116.4), Y3(300) - 8, "larga", 12, fill=GOLD))
+    b.append(t(X(150), Y3(373.6) + 18, "boca estreita", 12, fill=GOLD))
+    y = Y3(373.6) + 50
+    b.append(linha_div(y - 16))
+    # 4 · de cima, montado
+    b.append(t(20, y + 10, "De cima · montado", 14.5, 600, GREEN, "start"))
+    Y4 = lambda yy: y + 26 + s * (yy - 300)
+    b.append(poly(tr_pts(ISH_F_PLANTA, s, 34, y + 26, 78, 300), FEM_TOP))
+    b.append(poly(tr_pts(ISH_ASSENTO_PLANTA, s, 34, y + 26, 78, 300), FEM_DARK))
+    b.append(poly(tr_pts(ISH_M_PLANTA_MONT, s, 34, y + 26, 78, 300), MACHO_TOP, extra=' fill-opacity="0.85"'))
+    y = Y4(373.6) + 30
+    for ln in textwrap.wrap("Fêmea em bege, macho em verde-claro. Na planta, o retângulo escuro é o assento; o macho cobre o assento e a cauda.", 48):
+        y += 19
+        b.append(t(20, y, ln, 13, fill=GREEN, anchor="start", italic=True))
+    H = round(H_(y + 26, title))
+    return frame(title, H, "".join(b))[0]
+
+
+# montagem: peças do desenho original, já sem o deslocamento de cada etapa
+ISH_MONT_F = "76.5,200 150,200 150,168.5 131.1,168.5 131.1,137 76.5,137"
+ISH_MONT_M = "150,{a} 223.5,{a} 223.5,{c} 101.6,{c} 101.6,{b} 150,{b}"  # a = base, c = topo, b = meio
+
+
+def l8_ishitani_montagem():
+    title = "A montagem em três tempos"
+    s = 1.3
+    X = lambda x: 200 + s * (x - 150)
+    b = []
+    y = 102
+    for n, (rot, topo) in enumerate([("1. O macho chega por cima", 63.5),
+                                      ("2. A cauda entra no encaixe", 107.6),
+                                      ("3. A aba senta no assento", 137.0)], 1):
+        b.append(t(20, y, rot, 14.5, 600, anchor="start"))
+        top_desenho = min(topo - 16, 137) if n < 3 else 137
+        oy = top_desenho
+        y0 = y + 18
+        Y = lambda yy: y0 + s * (yy - oy)
+        b.append(poly(tr_pts(ISH_MONT_F, s, 200, y0, 150, oy), FEM))
+        b.append(r(X(101.6), Y(137), s * 29.4, s * 31.5, fill="none", stroke=INK, sw=1.3, rx=0, extra=' stroke-dasharray="5 4"'))
+        mpts = ISH_MONT_M.format(a=topo + 63, b=topo + 31.5, c=topo)
+        b.append(poly(tr_pts(mpts, s, 200, y0, 150, oy), MACHO))
+        b.append(tracejado(X(131.1), Y(topo), X(131.1), Y(topo + 31.5)))
+        if n < 3:
+            b.append(seta(X(207.7), Y(topo - 16), X(207.7), Y(topo + 2), color=GOLD, sw=2.5))
+        y = Y(200) + 44
+        if n < 3:
+            b.append(linha_div(y - 20))
+    for ln in textwrap.wrap("Nenhuma força lateral: o encaixe se fecha com a gravidade e um ou dois golpes de macete.", 48):
+        b.append(t(20, y, ln, 13, fill=GREEN, anchor="start", italic=True))
+        y += 19
+    H = round(H_(y + 12, title))
+    return frame(title, H, "".join(b))[0]
+
+
+ISH_PESO_F = "95.5,190 190,190 190,149.5 165.7,149.5 165.7,109 95.5,109"
+ISH_PESO_M = "190,190 284.5,190 284.5,109 127.9,109 127.9,149.5 190,149.5"
+ISH_TRACAO_F = "425,95 503,95 503,116 461,105.5 461,153.5 503,143 503,164 425,164"
+ISH_TRACAO_ASS = "503,95 530,95 530,164 503,164"
+ISH_TRACAO_M = "635,95 635,164 503,164 503,143 461,153.5 461,105.5 503,116 503,95"
+
+
+def l8_ishitani_forcas():
+    title = "Peso e tração"
+    b = []
+    # peso: vista de lado
+    s = 1.4
+    X = lambda x: 200 + s * (x - 190)
+    b.append(t(20, 102, "Peso: quem carrega é o assento", 14.5, 600, GREEN, "start"))
+    y0 = 186; oy = 109
+    Y = lambda yy: y0 + s * (yy - oy)
+    b.append(poly(tr_pts(ISH_PESO_F, s, 200, y0, 190, oy), FEM))
+    b.append(r(X(127.9), Y(109), s * 37.8, s * 40.5, fill="none", stroke=INK, sw=1.3, rx=0, extra=' stroke-dasharray="5 4"'))
+    b.append(poly(tr_pts(ISH_PESO_M, s, 200, y0, 190, oy), MACHO))
+    b.append(tracejado(X(165.7), Y(109), X(165.7), Y(149.5)))
+    b.append(seta(X(246.7), 124, X(246.7), Y(109) - 4, color=GOLD, sw=3))
+    b.append(t(X(246.7) + 12, 140, "carga", 13, anchor="start"))
+    b.append(seta(X(177.8), Y(190) + 62, X(177.8), Y(152), color=GOLD, sw=3))
+    b.append(t(X(177.8) + 12, Y(190) + 56, "apoio no assento", 13, anchor="start"))
+    y = Y(190) + 92
+    b.append(linha_div(y - 18))
+    # tração: vista de cima
+    s2 = 1.2
+    X2 = lambda x: 200 + s2 * (x - 530)
+    b.append(t(20, y + 10, "Tração: quem segura é a cauda", 14.5, 600, GREEN, "start"))
+    y0 = y + 36; oy = 95
+    Y2 = lambda yy: y0 + s2 * (yy - oy)
+    b.append(poly(tr_pts(ISH_TRACAO_F, s2, 200, y0, 530, oy), FEM_TOP))
+    b.append(poly(tr_pts(ISH_TRACAO_ASS, s2, 200, y0, 530, oy), FEM_DARK))
+    b.append(poly(tr_pts(ISH_TRACAO_M, s2, 200, y0, 530, oy), MACHO_TOP, extra=' fill-opacity="0.8"'))
+    b.append(seta(X2(615), Y2(129.5), X2(645), Y2(129.5), color=GOLD, sw=3))
+    b.append(t(X2(650) + 6, Y2(129.5) + 5, "puxão", 13, anchor="start"))
+    b.append(seta(X2(501.9), Y2(100.2), X2(482.9), Y2(109.2), color=INK, sw=1.6, head=6))
+    b.append(seta(X2(501.9), Y2(158.7), X2(482.9), Y2(149.7), color=INK, sw=1.6, head=6))
+    y = Y2(164) + 34
+    for ln in ("as faces inclinadas travam a cauda", "como uma cunha"):
+        b.append(t(200, y, ln, 13.5, fill=GREEN, italic=True))
+        y += 19
+    H = round(H_(y + 12, title))
+    return frame(title, H, "".join(b))[0]
+
+
+ISH_FAMILIA = [
+    ("蟻継ぎ ari tsugi", "cauda simples, sem assento",
+     "222.5,84 222.5,141.5 140,141.5 140,124 105,132.8 105,92.8 140,101.5 140,84",
+     "105,250 222.5,250 222.5,175 105,175", "a mais rápida; pede apoio por baixo"),
+    ("腰掛け蟻継ぎ koshikake ari tsugi", "cauda + assento",
+     "462.5,84 462.5,141.5 357.5,141.5 357.5,124 322.5,132.8 322.5,92.8 357.5,101.5 357.5,84",
+     "380,250 462.5,250 462.5,175 322.5,175 322.5,212.5 380,212.5", "soleiras, vigas e a cama do Ishitani"),
+    ("腰掛け鎌継ぎ koshikake kama tsugi", "cabeça de \"foice\" + assento",
+     "702.5,84 702.5,141.5 597.5,141.5 597.5,120.2 570,120.2 567.5,131.5 542.5,126.5 542.5,99 567.5,94 570,105.2 597.5,105.2 597.5,84",
+     "620,250 702.5,250 702.5,175 562.5,175 562.5,212.5 620,212.5", "segura mais tração; mais trabalhosa"),
+]
+
+
+def _bbox(pts):
+    xs = [float(pr.split(",")[0]) for pr in pts.split()]
+    ys = [float(pr.split(",")[1]) for pr in pts.split()]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def l8_ishitani_familia():
+    title = "A família do encaixe"
+    b = []
+    y = 100
+    s = 1.05
+    for i, (nome, sub, planta, lado, nota) in enumerate(ISH_FAMILIA):
+        b.append(t(20, y, nome, 15, 600, anchor="start"))
+        b.append(t(20, y + 19, sub, 13, fill=GREEN, anchor="start"))
+        yl = y + 42
+        b.append(t(40, yl, "de cima", 11.5, fill=GREEN, anchor="start"))
+        b.append(t(236, yl, "de lado", 11.5, fill=GREEN, anchor="start"))
+        x0, y0p, x1, y1p = _bbox(planta)
+        b.append(poly(tr_pts(planta, s, 196 - s * (x1 - x0), yl + 12 + (79 - s * (y1p - y0p)) / 2, x0, y0p), MACHO_TOP))
+        x0, y0l, x1, y1l = _bbox(lado)
+        b.append(poly(tr_pts(lado, s, 380 - s * (x1 - x0), yl + 12, x0, y0l), MACHO))
+        b.append(t(20, yl + 112, nota, 13, anchor="start", italic=True))
+        y = yl + 150
+        if i < 2:
+            b.append(linha_div(y - 22))
+    H = round(H_(y - 10, title))
+    return frame(title, H, "".join(b))[0]
+
+
+ISH_CORTE_M_LADO = "150,170 290,170 290,50 58,50 58,110 150,110"
+ISH_CORTE_M_PLANTA = "290,215 290,307 114,307 114,279 58,293 58,229 114,243 114,215"
+
+
+def l8_ishitani_corte():
+    title = "Como se corta a peça macho"
+    s = 1.2
+    X = lambda x: 30 + s * (x - 36)
+    Y = lambda y: 128 + s * (y - 44)
+    b = []
+    b.append(t(20, 100, "De lado (em cima) e de cima (embaixo).", 13.5, anchor="start"))
+    b.append(t(20, 118, "Em dourado, os cortes de serra.", 13.5, fill=GOLD, anchor="start"))
+    b.append(r(X(58), Y(50), s * 232, s * 120, fill="none", stroke="#8a7a5a", sw=1.3, rx=0, extra=' stroke-dasharray="5 4"'))
+    b.append(poly(tr_pts(ISH_CORTE_M_LADO, s, 30, 128, 36, 44), MACHO))
+    b.append(p(f"M{X(58):.1f} {Y(110):.1f} L{X(150):.1f} {Y(110):.1f} L{X(150):.1f} {Y(170):.1f}", stroke=GOLD, sw=3.5))
+    b.append(r(X(58), Y(215), s * 232, s * 92, fill="none", stroke="#8a7a5a", sw=1.3, rx=0, extra=' stroke-dasharray="5 4"'))
+    b.append(poly(tr_pts(ISH_CORTE_M_PLANTA, s, 30, 128, 36, 44), MACHO_TOP))
+    for (x1, y1, x2, y2) in ((114, 279, 58, 293), (114, 243, 58, 229), (114, 215, 114, 243), (114, 279, 114, 307)):
+        b.append(p(f"M{X(x1):.1f} {Y(y1):.1f} L{X(x2):.1f} {Y(y2):.1f}", stroke=GOLD, sw=3.5))
+    for n, (cx, cy) in enumerate([(312, 56), (36, 261), (86, 128), (130, 201), (90, 327)], 1):
+        b.append(num(X(cx) if n != 2 else X(cx) + 6, Y(cy), n))
+    passos = ["Riscar com graminho e esquadro em todas as faces.",
+              "De cima: serrar os flancos da cauda, a favor do fio, até a linha do assento.",
+              "De lado: serrar na horizontal e no ombro, e tirar o bloco de baixo.",
+              "De cima: serrar os ombros ao lado da cauda e limpar com formão.",
+              "Provar na fêmea: entra firme, com o macete."]
+    y = Y(338) + 34
+    for n, txt in enumerate(passos, 1):
+        b.append(num(32, y - 5, n, rr=10))
+        for k, ln in enumerate(textwrap.wrap(txt, 42)):
+            b.append(t(52, y + 19 * k, ln, 13.5, anchor="start"))
+        y += 19 * len(textwrap.wrap(txt, 42)) + 14
+    H = round(H_(y + 10, title))
+    return frame(title, H, "".join(b))[0]
+
+
+# ----- Nick Engler -----
+ENGLER_VOLUMES = [("Wood and Woodworking Materials", "#1d3a2c"), ("Using Hand Tools", "#7f9a86"),
+                  ("Joining Wood", "#a8743a"), ("Routing and Shaping", "#c9a07a"), ("Advanced Routing", "#6b4a2a"),
+                  ("Making Jigs and Fixtures", "#1d3a2c"), ("Workbenches and Shop Furniture", "#7f9a86"),
+                  ("Making Tables and Chairs", "#a8743a"), ("Making Desks and Bookcases", "#c9a07a"),
+                  ("Making Boxes and Chests", "#6b4a2a"), ("Gluing and Clamping", "#1d3a2c"), ("Finishing", "#7f9a86"),
+                  ("Finish Carpentry", "#a8743a"), ("Using the Scroll Saw", "#c9a07a"),
+                  ("Complete Index & Shop Manual", "#6b4a2a"), (None, "#1d3a2c"), (None, "#7f9a86"),
+                  (None, "#a8743a"), (None, "#c9a07a"), (None, "#6b4a2a"), (None, "#1d3a2c")]
+
+
+def l8_engler_estante():
+    title = "A coleção inteira na estante"
+    b = []
+    y = 96
+    claros = ("#c9a07a", "#7f9a86")
+    for i, (nome, cor) in enumerate(ENGLER_VOLUMES):
+        w = 300 + (17 * i) % 44
+        x = (400 - w) / 2
+        b.append(r(x, y, w, 21, fill=cor, stroke=INK, sw=1.2, rx=2))
+        if nome:
+            b.append(t(200, y + 15, nome, 12.5, 600, INK if cor in claros else BG))
+        y += 23
+    b.append(r(30, y + 2, 340, 8, fill=WOOD_LINE, stroke=INK, sw=1.2, rx=1))
+    y += 36
+    b.append(t(200, y, "The Workshop Companion · Rodale Press", 13.5, 600, GREEN))
+    b.append(t(200, y + 19, "21 volumes, mais de 2.600 páginas", 13, fill=GREEN, italic=True))
+    H = round(H_(y + 44, title))
+    return frame(title, H, "".join(b))[0]
+
+
+def l8_engler_linha():
+    return linha_tempo("Linha do tempo dos livros e do canal", [
+        ("1990", "American Country Furniture", ""),
+        ("anos 1990", "Workshop Companion", "21 volumes, Rodale"),
+        ("1997", "Woodworking Wisdom", "o livro único"),
+        ("1998", "Weekend Projects Plus", "40 projetos"),
+        ("out/2018", "Canal no YouTube", "mais de 1 milhão de inscritos (dez/2026)")])
+
+
+# ----- O artífice -----
+def l8_sennett_partes():
+    title = "As três partes do livro"
+    partes = [("Parte I", "O artífice como pessoa", "guildas, Stradivari, Diderot, Ruskin"),
+              ("Parte II", "O ofício como habilidade", "mão, repetição, ferramentas, material"),
+              ("Parte III", "O trabalho bem feito", "um valor ao alcance de quase todos")]
+    b = []
+    y = 96
+    for i, (parte, nome, sub) in enumerate(partes):
+        b.append(r(28, y, 344, 84, fill=PALE if i == 1 else CREAM, stroke=INK, rx=10))
+        b.append(t(46, y + 26, parte, 13, 700, GREEN, "start"))
+        b.append(t(46, y + 50, nome, 17, 600, anchor="start"))
+        b.append(t(46, y + 70, sub, 13, anchor="start"))
+        y += 96
+    y += 14
+    for ln in ("a Parte II é a que mais interessa", "a quem trabalha com madeira"):
+        b.append(t(20, y, ln, 13.5, fill=GREEN, anchor="start", italic=True))
+        y += 19
+    H = round(H_(y + 12, title))
+    return frame(title, H, "".join(b))[0]
+
+
+def l8_sennett_arendt():
+    title = "Fazer e pensar"
+    b = []
+    b.append(t(20, 104, "Hannah Arendt", 16, 600, anchor="start"))
+    b.append(r(40, 122, 130, 50, fill=CREAM, stroke=INK, rx=9))
+    b.append(t(105, 153, "fazer", 16, 600))
+    b.append(seta(176, 147, 222, 147, color=INK, sw=2))
+    b.append(r(230, 122, 130, 50, fill=CREAM, stroke=INK, rx=9))
+    b.append(t(295, 153, "pensar", 16, 600))
+    b.append(t(200, 198, "primeiro executa, depois discute", 13.5, fill=GREEN, italic=True))
+    b.append(linha_div(222))
+    b.append(t(20, 256, "Richard Sennett", 16, 600, anchor="start"))
+    b.append(r(40, 274, 130, 50, fill=PALE, stroke=INK, rx=9))
+    b.append(t(105, 305, "mão", 16, 600))
+    b.append(seta(178, 290, 222, 290, color=GREEN, sw=2))
+    b.append(seta(222, 308, 178, 308, color=GREEN, sw=2))
+    b.append(r(230, 274, 130, 50, fill=PALE, stroke=INK, rx=9))
+    b.append(t(295, 305, "cabeça", 16, 600))
+    b.append(t(200, 350, "fazer é pensar: as duas trabalham juntas", 13.5, fill=GREEN, italic=True))
+    H = round(H_(376, title))
+    return frame(title, H, "".join(b))[0]
+
+
+def l8_sennett_trilogia():
+    title = "A trilogia do Homo faber"
+    livros = [("O artífice", "o fazer"), ("Juntos", "a cooperação"), ("Construir e habitar", "a cidade")]
+    b = []
+    y = 96
+    for i, (nome, tema) in enumerate(livros):
+        b.append(r(60, y, 280, 62, fill=CREAM if i else PALE, stroke=INK, rx=10))
+        b.append(t(200, y + 28, nome, 17, 600))
+        b.append(t(200, y + 48, tema, 13.5, fill=GREEN))
+        if i < 2:
+            b.append(seta(200, y + 64, 200, y + 82, color=INK, sw=2, head=6))
+        y += 86
+    y += 6
+    for ln in ("trilogia do Homo faber · todos publicados", "no Brasil pela Record"):
+        b.append(t(200, y, ln, 13, fill=GREEN, italic=True))
+        y += 19
+    H = round(H_(y + 12, title))
+    return frame(title, H, "".join(b))[0]
+
+
+# ----- Sites pelo mundo -----
+def l8_sites_linguas():
+    title = "Quantidade de sites por língua"
+    dados = [("Inglês · EUA", 18), ("Francês", 11), ("Espanhol", 11), ("Inglês · Reino Unido", 10),
+             ("Português", 10), ("Inglês · Canadá", 3)]
+    b = []
+    y = 104
+    for nome, v in dados:
+        b.append(t(24, y, nome, 14.5, 600, anchor="start"))
+        w = 300 * v / 18
+        b.append(r(24, y + 9, w, 24, fill=GREEN if v == 18 else WOOD, stroke="none", rx=4))
+        b.append(t(24 + w + 8, y + 27, str(v), 14, 600, anchor="start"))
+        y += 62
+    for ln in ("número de sites, revistas e canais", "por língua neste artigo"):
+        b.append(t(24, y, ln, 13, fill=GREEN, anchor="start", italic=True))
+        y += 19
+    H = round(H_(y + 12, title))
+    return frame(title, H, "".join(b))[0]
+
+
+def l8_sites_comecar():
+    title = "Três sites para começar pelos Estados Unidos"
+    sites = [("Lost Art Press", "editora de Schwarz e Hoffman"), ("Mortise & Tenon", "revista de trabalho manual"),
+             ("Wood and Shop", "ferramentas manuais")]
+    b = []
+    y = 96
+    for i, (nome, sub) in enumerate(sites):
+        b.append(r(40, y, 320, 64, fill=CREAM, stroke=INK, rx=10))
+        b.append(c(66, y + 32, 13, fill=GREEN, stroke=BG))
+        b.append(t(66, y + 37, str(i + 1), 13, 700, BG))
+        b.append(t(92, y + 28, nome, 16, 600, anchor="start"))
+        b.append(t(92, y + 48, sub, 13, anchor="start"))
+        y += 76
+    y += 10
+    for ln in ("para quem se interessa por trabalho à mão,", "os três primeiros endereços nos EUA"):
+        b.append(t(200, y, ln, 13, fill=GREEN, italic=True))
+        y += 19
+    H = round(H_(y + 12, title))
+    return frame(title, H, "".join(b))[0]
+
+
+DIAGRAMAS_L8 = {
+    "l8-maloof-linha": l8_maloof_linha,
+    "l8-maloof-balanco": l8_maloof_balanco,
+    "l8-maloof-junta": l8_maloof_junta,
+    "l8-cadeira-etapas": l8_cadeira_etapas,
+    "l8-stopa-linha": l8_stopa_linha,
+    "l8-stopa-episodios": l8_stopa_episodios,
+    "l8-ishitani-explodida": l8_ishitani_explodida,
+    "l8-ishitani-vistas": l8_ishitani_vistas,
+    "l8-ishitani-montagem": l8_ishitani_montagem,
+    "l8-ishitani-forcas": l8_ishitani_forcas,
+    "l8-ishitani-familia": l8_ishitani_familia,
+    "l8-ishitani-corte": l8_ishitani_corte,
+    "l8-engler-estante": l8_engler_estante,
+    "l8-engler-linha": l8_engler_linha,
+    "l8-sennett-partes": l8_sennett_partes,
+    "l8-sennett-arendt": l8_sennett_arendt,
+    "l8-sennett-trilogia": l8_sennett_trilogia,
+    "l8-sites-linguas": l8_sites_linguas,
+    "l8-sites-comecar": l8_sites_comecar,
+}
+
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -1667,6 +2288,7 @@ DIAGRAMAS.update(DIAGRAMAS_L6)
 DIAGRAMAS.update(DIAGRAMAS_FV)
 DIAGRAMAS.update(DIAGRAMAS_TB)
 DIAGRAMAS.update(DIAGRAMAS_L7)
+DIAGRAMAS.update(DIAGRAMAS_L8)
 
 
 if __name__ == "__main__":

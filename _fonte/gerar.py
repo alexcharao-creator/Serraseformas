@@ -173,9 +173,8 @@ def foto_de(a):
     return next((u for u in imgs if not u.lower().endswith(".png")), imgs[0] if imgs else "media/pedra-itaipava.webp")
 # ---- início (estrutura "portal por assunto", dez/2026) ----
 CARTA = [
- "Já procurou como afiar um formão, regular uma plaina ou escolher a lixa certa e só encontrou respostas em inglês, dispersas em vídeos soltos? Pois o melhor da marcenaria repousa em livros, manuais e revistas de outros idiomas.",
- "Para devolver à bancada o tempo gasto garimpando a internet, criei o Serras &amp; Formas, uma biblioteca de guias práticos, projetos, estudos de ferramentas e traduções comentadas, escritos em português e sempre com as fontes.",
- "Sou um entusiasta, com uma pequena oficina na serra de Petrópolis, entre o perfume do cedro e o chiado da plaina. Não sou profissional… mas anoto, com todo o rigor, o que aprendo, para que a sua próxima peça saia melhor.",
+ "Já procurou como afiar um formão, regular uma plaina ou escolher a lixa certa e só encontrou respostas em inglês, dispersas em vídeos soltos? O melhor da marcenaria repousa em livros, manuais e revistas de outros idiomas.",
+ "Por isso criei o Serras &amp; Formas: guias práticos, projetos, estudos de ferramentas e traduções comentadas, em português e sempre com as fontes. Sou um entusiasta com uma pequena oficina na serra de Petrópolis, não um profissional, e anoto com rigor o que aprendo para que a sua próxima peça saia melhor.",
 ]
 MOSAICO = [  # (seção, imagem, resumo curto, estilo extra da imagem)
  ("oficina", "media/oficina-vista-fundo.webp", "Layout, bancada, organização", ""),
@@ -255,9 +254,7 @@ inicio = f"""<section class="portal">
 
 <section class="band seguranca" id="seguranca"><div class="wrap">
 <span class="eyebrow">Antes de começar</span><h2>Segurança em primeiro lugar</h2>
-<p>A lâmina que corta a madeira não distingue a fibra do dedo. Ferramentas afiadas, máquinas de alta rotação e a poeira fina pedem respeito.</p>
-<p>Este site reúne estudos e experiência pessoal: não substitui cursos presenciais, manuais dos fabricantes nem a orientação de profissionais. Cada leitor responde pelos riscos que assume.</p>
-<p>Antes de ligar uma máquina, faça um curso, conheça cada equipamento e use a proteção adequada. A segurança também é parte da arte.</p>
+<p>A lâmina que corta a madeira não distingue a fibra do dedo. Este site não substitui cursos, manuais nem a orientação de profissionais. Antes de ligar uma máquina, faça um curso e use proteção.</p>
 <p class="creditos-inicio">Fotos do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica. Gabarito Veritas Mk.II: Lee Valley Tools.</p>
 </div></section>"""
 

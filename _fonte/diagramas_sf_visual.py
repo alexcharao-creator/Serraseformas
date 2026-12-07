@@ -1485,6 +1485,163 @@ def tb_tambor_flap():
 DIAGRAMAS_TB = {"tb-tambor-flap": tb_tambor_flap}
 
 
+# ---------- Lote 7 (revisão de 7/12/2026): diagramas antigos redesenhados em pé ----------
+def l7_finlandia_linha():
+    return linha_tempo("Marcos do móvel finlandês", [
+        ("1932", "Poltrona Paimio", "Alvar Aalto"),
+        ("1935", "Fundação da Artek", "Alvar e Aino Aalto, Gullichsen e Hahl"),
+        ("1946", "Domus", "Ilmari Tapiovaara"),
+        ("1956", "Mademoiselle", "Ilmari Tapiovaara"),
+        ("1963", "Ball Chair", "Eero Aarnio; apresentada em 1966"),
+        ("1964", "Karuselli", "Yrjö Kukkapuro"),
+        ("1968", "Pastil", "Eero Aarnio"),
+        ("1982", "Experiment", "Yrjö Kukkapuro"),
+        ("2010", "Artek reedita Tapiovaara", "Domus, Mademoiselle e outras")])
+
+
+def l7_suecia_linha():
+    return linha_tempo("Marcos do móvel sueco", [
+        ("1934", "Eva", "Bruno Mathsson"),
+        ("1944", "Pernilla", "Bruno Mathsson"),
+        ("1945", "Swedese", "fundada por Yngve e Jerker Ekström"),
+        ("1956", "Lamino", "Yngve Ekström"),
+        ("1981", "Concrete", "Jonas Bohlin"),
+        ("1999", "Lamino, móvel do século", "escolha dos leitores da Sköna Hem")])
+
+
+def l7_dinamarca_linha():
+    return linha_tempo("Peças-chave do pós-guerra dinamarquês", [
+        ("1944", "Peter's Chair", "Hans J. Wegner"),
+        ("1947", "J39", "Børge Mogensen"),
+        ("1949", "Wishbone", "Hans J. Wegner"),
+        ("1949", "Chieftain", "Finn Juhl"),
+        ("1952", "Formiga", "Arne Jacobsen"),
+        ("1956", "PK22", "Poul Kjærholm"),
+        ("1958", "Ovo e Cisne", "Arne Jacobsen"),
+        ("1958", "Cadeira Espanhola", "Børge Mogensen"),
+        ("1967", "Panton Chair", "Verner Panton; entra em produção")])
+
+
+def l7_krenov_linha():
+    return linha_tempo("Krenov em sete datas", [
+        ("1920", "Nasce em Uelen", "estreito de Bering"),
+        ("1947", "Vai para a Suécia", "onde fica cerca de trinta anos"),
+        ("1957–59", "Escola Malmsten", "Estocolmo"),
+        ("1976", "Primeiro livro", "A Cabinetmaker's Notebook"),
+        ("1981", "Fort Bragg", "College of the Redwoods"),
+        ("2002", "Aposenta-se", "depois de uns vinte anos"),
+        ("2009", "Morre", "em Fort Bragg, aos 88 anos")])
+
+
+def l7_joinery_caminho():
+    title = "O caminho do aprendiz"
+    etapas = [("Bancada e ferramentas", "prancha 4 · S.1"),
+              ("Plainas, uma a uma", "S.2 a S.9"),
+              ("Afiação e formões", "S.10 a S.14"),
+              ("Esquadrejar a peça", "esquadro e aplainamento · S.15 e S.16"),
+              ("Espiga e furo", "S.17"),
+              ("Ângulos e graminho", "meia-esquadria, suta, caixa · S.18 a S.21"),
+              ("Furar e desbastar", "arco de pua, verruma, trado, machadinha"),
+              ("Serras e serrotes", "S.26 a S.30"),
+              ("Régua, compasso e cola", "S.31 a S.35"),
+              ("Molduras e lambris", "máquina de ondular, paredes · S.36 e S.37")]
+    b = []
+    y = 94
+    for i, (nome, sub) in enumerate(etapas):
+        b.append(r(28, y, 344, 46, fill=CREAM if i % 2 == 0 else BG, stroke=INK, rx=9))
+        b.append(c(52, y + 23, 12, fill=GREEN, stroke=BG))
+        b.append(t(52, y + 28, str(i + 1), 13, 700, BG))
+        b.append(t(74, y + 20, nome, 15, 600, anchor="start"))
+        b.append(t(74, y + 38, sub, 12.5, anchor="start"))
+        y += 54
+    y += 14
+    b.append(t(20, y, "a ordem dos temas no texto de Moxon (1678)", 13.5, fill=GREEN, anchor="start", italic=True))
+    H = H_(y + 26, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l7_create_vapor():
+    title = "Curvar no vapor, em três tempos"
+    b = []
+    # 1 · caixa de vapor
+    b.append(r(40, 104, 320, 70, fill=CREAM, stroke=INK, rx=6))
+    b.append(r(62, 132, 276, 14, fill=WOOD, sw=1.5, rx=2))
+    for x in (90, 150, 210, 270, 330):
+        b.append(p(f"M{x} 126 q-6 -6 0 -12 q6 -6 0 -12", stroke=GREEN, sw=1.6))
+    b.append(t(200, 200, "1 · Caixa de vapor", 15, 600))
+    b.append(t(200, 219, "cerca de 1 hora por polegada de espessura", 13, fill=GREEN))
+    b.append(linha_div(240))
+    # 2 · para a forma, rápido: tábua sobre a forma, cinta de aço do lado de fora
+    b.append(p("M60 352 Q200 262 340 352 L340 372 L60 372 Z", fill=CREAM))
+    b.append(p("M60 344 Q200 254 340 344", stroke=WOOD, sw=14, extra=' stroke-linecap="butt"'))
+    b.append(p("M60 335 Q200 245 340 335", stroke=STEEL, sw=4, extra=' stroke-linecap="butt"'))
+    b.append(t(200, 368, "forma", 12.5, fill=GREEN))
+    b.append(t(200, 398, "2 · Para a forma, rápido", 15, 600))
+    b.append(t(200, 417, "cinta de aço do lado de fora:", 13, fill=GREEN))
+    b.append(t(200, 434, "a madeira comprime, não estica", 13, fill=GREEN))
+    b.append(linha_div(455))
+    # 3 · secar presa
+    b.append(p("M60 567 Q200 477 340 567 L340 587 L60 587 Z", fill=CREAM))
+    b.append(p("M60 559 Q200 469 340 559", stroke=WOOD, sw=14, extra=' stroke-linecap="butt"'))
+    for cx, cy in ((110, 524), (200, 505), (290, 524)):
+        b.append(r(cx - 6, cy - 22, 12, 52, fill=RED, stroke=INK, sw=1.5, rx=3))
+    b.append(t(200, 613, "3 · Secar presa", 15, 600))
+    b.append(t(200, 632, "dias na forma, até a curva se fixar", 13, fill=GREEN))
+    H = H_(656, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l7_create_videos():
+    title = "Os vídeos mais vistos"
+    dados = [("Steam curved bench", 9.0), ("Steam curved bench twist", 6.0), ("Unique dovetail bar table", 4.6)]
+    b = []
+    y = 104
+    for nome, v in dados:
+        b.append(t(24, y, nome, 15, 600, anchor="start"))
+        w = 300 * v / 9.0
+        b.append(r(24, y + 10, w, 26, fill=GREEN if v > 5 else WOOD, stroke="none", rx=4))
+        b.append(t(24 + w + 8, y + 29, f"{v:.1f}".replace(".", ",") + " mi", 14, 600, anchor="start"))
+        y += 74
+    for ln in ("visualizações aproximadas em novembro de 2026,", "num canal de 28 vídeos e mais de 46 milhões"):
+        b.append(t(24, y, ln, 13, fill=GREEN, anchor="start", italic=True))
+        y += 19
+    H = H_(y + 14, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l7_create_camadas():
+    title = "Camadas desencontradas"
+    b = []
+    w, h = 64, 22
+    y0 = 108
+    for lin in range(6):
+        off = 0 if lin % 2 == 0 else -w / 2
+        x = 40 + off
+        while x < 360:
+            x1, x2 = max(x, 40), min(x + w, 360)
+            b.append(r(x1, y0 + lin * (h + 2), x2 - x1, h, fill=WOOD if lin % 2 == 0 else CREAM, stroke=INK, sw=1.3, rx=2))
+            x += w
+    yb = y0 + 6 * (h + 2) + 30
+    b.append(t(200, yb, "peças finas sobrepostas em grade,", 15, 600))
+    b.append(t(200, yb + 19, "desencontradas como tijolos", 15, 600))
+    b.append(t(200, yb + 46, "cada camada trava a de baixo:", 13, fill=GREEN))
+    b.append(t(200, yb + 63, "sem parafusos e sem pregos", 13, fill=GREEN))
+    H = H_(yb + 88, title)
+    return frame(title, H, "".join(b))[0]
+
+
+DIAGRAMAS_L7 = {
+    "l7-finlandia-linha": l7_finlandia_linha,
+    "l7-suecia-linha": l7_suecia_linha,
+    "l7-dinamarca-linha": l7_dinamarca_linha,
+    "l7-krenov-linha": l7_krenov_linha,
+    "l7-joinery-caminho": l7_joinery_caminho,
+    "l7-create-vapor": l7_create_vapor,
+    "l7-create-videos": l7_create_videos,
+    "l7-create-camadas": l7_create_camadas,
+}
+
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -1509,6 +1666,7 @@ DIAGRAMAS.update(DIAGRAMAS_L5)
 DIAGRAMAS.update(DIAGRAMAS_L6)
 DIAGRAMAS.update(DIAGRAMAS_FV)
 DIAGRAMAS.update(DIAGRAMAS_TB)
+DIAGRAMAS.update(DIAGRAMAS_L7)
 
 
 if __name__ == "__main__":

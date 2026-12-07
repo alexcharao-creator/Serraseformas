@@ -566,6 +566,494 @@ def d15_lingueta():
     return frame(title, H, "".join(b))[0]
 
 
+
+# ======================================================================
+# Lote 5 (revisão de 6/12/2026): diagramas antigos de Projetos, Traduções
+# e Formação redesenhados em pé. Chaves começam com "l5-".
+# ======================================================================
+
+def linha_tempo(title, itens, nota=None):
+    """Linha do tempo vertical: (ano, nome, lugar), um por linha."""
+    b = []
+    y = 104
+    passo = 56
+    x_l = 112
+    b.append(p(f"M{x_l} {y} L{x_l} {y + passo * (len(itens) - 1)}", stroke=RULE, sw=3))
+    for ano, nome, lugar in itens:
+        b.append(t(x_l - 18, y + 6, ano, 15, 600, GREEN, "end"))
+        b.append(c(x_l, y, 7, fill=GREEN, stroke=BG, sw=2))
+        b.append(t(x_l + 20, y - 1, nome, 16, 600, anchor="start"))
+        b.append(t(x_l + 20, y + 18, lugar, 13.5, anchor="start"))
+        y += passo
+    y -= passo
+    if nota:
+        y += 30
+        for ln in textwrap.wrap(nota, 46):
+            y += 20
+            b.append(t(20, y, ln, 13.5, fill=GREEN, anchor="start", italic=True))
+    H = H_(y + 30, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def caixa_lista(y, titulo, itens, rodape, fill=CREAM):
+    h = 46 + 26 * len(itens) + 30
+    g = r(20, y, 360, h, fill=fill, stroke=RULE, rx=9)
+    g += t(36, y + 30, titulo, 17, 600, anchor="start")
+    yy = y + 58
+    for it in itens:
+        g += c(42, yy - 5, 3.5, fill=GREEN, stroke=GREEN, sw=0)
+        g += t(54, yy, it, 14.5, anchor="start")
+        yy += 26
+    g += t(36, yy + 8, rodape, 13.5, fill=GREEN, anchor="start", italic=True)
+    return g, y + h
+
+
+# ---------------- Pequena mesa ----------------
+def l5_mesa_frente():
+    title = "A mesa vista de frente"
+    s = 5.6  # px por cm
+    x0 = 46
+    yt = 110  # topo do tampo
+    b = []
+    # tampo 50 x 2 cm
+    b.append(r(x0, yt, 50 * s, 2 * s, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    # pernas 4 cm, recuadas 3 cm, até o chão (altura total 58 cm)
+    yb = yt + 58 * s
+    for xl in (x0 + 3 * s, x0 + 43 * s):
+        b.append(r(xl, yt + 2 * s, 4 * s, 56 * s, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    # avental 8 cm entre as pernas
+    b.append(r(x0 + 7 * s, yt + 2 * s, 36 * s, 8 * s, fill=CREAM, stroke=WOOD_LINE, rx=1))
+    # espigas de 25 mm dentro das pernas, tracejadas
+    for xa, xb in ((x0 + 7 * s - 2.5 * s, x0 + 7 * s), (x0 + 43 * s, x0 + 43 * s + 2.5 * s)):
+        b.append(r(xa, yt + 3.5 * s, xb - xa, 5 * s, fill="none", stroke=RED, sw=1.6, rx=0, extra=' stroke-dasharray="4 3"'))
+    # chão
+    b.append(p(f"M30 {yb} L370 {yb}", stroke=RULE, sw=2))
+    # cotas
+    b.append(p(f"M{x0} {yt - 14} L{x0 + 50 * s} {yt - 14}", stroke=GREEN, sw=1.4))
+    b.append(t(x0 + 25 * s, yt - 20, "tampo · 50 cm (40 cm de fundo)", 13.5, 600, GREEN))
+    b.append(p(f"M{x0 + 50 * s + 14} {yt} L{x0 + 50 * s + 14} {yb}", stroke=GREEN, sw=1.4))
+    b.append(t(x0 + 50 * s + 22, (yt + yb) / 2, "58 cm", 13.5, 600, GREEN, "start"))
+    b.append(t(x0 + 25 * s, yt + 2 * s + 28, "avental · 8 cm", 13.5))
+    b.append(t(x0 + 25 * s, yt + 150, "espigas de 25 mm,", 13.5, fill=RED))
+    b.append(t(x0 + 25 * s, yt + 168, "tracejadas, dentro das pernas", 13.5, fill=RED))
+    b.append(t(x0 + 5 * s, yb + 26, "perna · 4 × 4 cm", 13.5, anchor="start"))
+    b.append(t(200, yb + 56, "vista de frente, sem escala exata", 13, fill=GREEN, italic=True))
+    H = H_(yb + 80, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_mesa_diagonais():
+    title = "Diagonais iguais: estrutura no esquadro"
+    b = []
+    y0 = 104 + 24  # título em duas linhas desloca o corpo; o frame já compensa
+    # 1 · no esquadro
+    x1, y1, w, h = 70, 112, 260, 190
+    b.append(r(x1, y1, w, h, fill="none", stroke=WOOD_LINE, sw=10, rx=2))
+    b.append(p(f"M{x1} {y1} L{x1 + w} {y1 + h}", stroke=GREEN, sw=2.2))
+    b.append(p(f"M{x1 + w} {y1} L{x1} {y1 + h}", stroke=GREEN, sw=2.2, extra=' stroke-dasharray="7 5"'))
+    b.append(t(200, y1 + h + 34, "1 · Diagonais iguais = no esquadro", 15, 600))
+    b.append(linha_div(y1 + h + 56))
+    # 2 · fora do esquadro (paralelogramo exagerado)
+    y2 = y1 + h + 80
+    d = 34
+    b.append(p(f"M{x1 + d} {y2} L{x1 + w + d} {y2} L{x1 + w - d} {y2 + h} L{x1 - d} {y2 + h} Z", stroke=WOOD_LINE, sw=10))
+    b.append(p(f"M{x1 + d} {y2} L{x1 + w - d} {y2 + h}", stroke=RED, sw=2.2))
+    b.append(p(f"M{x1 + w + d} {y2} L{x1 - d} {y2 + h}", stroke=RED, sw=2.2, extra=' stroke-dasharray="7 5"'))
+    b.append(t(200, y2 + h + 34, "2 · Diagonais diferentes = fora", 15, 600))
+    b.append(t(200, y2 + h + 54, "do esquadro", 15, 600))
+    b.append(t(200, y2 + h + 80, "vista de cima, distorção exagerada", 13, fill=GREEN, italic=True))
+    H = H_(y2 + h + 104, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_mesa_botao():
+    title = "Botões: o tampo preso e livre"
+    b = []
+    # 1 · corte: avental paralelo à fibra, folga no fundo do canal
+    b.append(t(20, 104, "1 · Avental no sentido da fibra (corte)", 15, 600, anchor="start"))
+    yt = 124
+    b.append(r(20, yt, 360, 28, fill=WOOD, stroke=WOOD_LINE, rx=1))          # tampo
+    b.append(t(30, yt + 19, "tampo", 13, 600, "#3a2a20", "start"))
+    b.append(seta(250, yt + 14, 300, yt + 14, color=BG, sw=2))
+    b.append(seta(250, yt + 14, 200, yt + 14, color=BG, sw=2))
+    xa, wa = 60, 70                                                          # avental
+    b.append(r(xa, yt + 32, wa, 150, fill=CREAM, stroke=WOOD_LINE, rx=1))
+    b.append(t(xa + wa / 2, yt + 206, "avental", 13.5))
+    # canal na face do avental, 10 mm abaixo do topo: 28 de fundo, 18 de altura
+    yc = yt + 32 + 20
+    xfundo = xa + wa - 28
+    b.append(r(xfundo, yc, 28, 18, fill=BG, stroke=WOOD_LINE, sw=1.4, rx=0))
+    # botão: corpo sob o tampo, língua no canal sem tocar o fundo
+    xb = xa + wa + 4
+    yb0 = yt + 28
+    b.append(p(f"M{xb + 110} {yb0} L{xb + 110} {yb0 + 52} L{xb} {yb0 + 52} L{xb} {yc + 14} L{xfundo + 10} {yc + 14} L{xfundo + 10} {yc + 4} L{xb} {yc + 4} L{xb} {yb0} Z", fill=PALE, stroke=INK, sw=1.8))
+    b.append(p(f"M{xb + 70} {yt + 6} L{xb + 70} {yb0 + 48}", stroke=INK, sw=1.6, extra=' stroke-dasharray="3 3"'))
+    b.append(t(xb + 122, yb0 + 22, "botão parafusado", 13.5, anchor="start"))
+    b.append(t(xb + 122, yb0 + 40, "no tampo", 13.5, anchor="start"))
+    # folga: chamada para o vão entre a língua e o fundo
+    b.append(p(f"M{xfundo + 5} {yc + 9} L{xfundo + 5} {yc + 30} L{xa + wa + 14} {yc + 76}", stroke=RED, sw=1.4))
+    b.append(c(xfundo + 5, yc + 9, 2.5, fill=RED, stroke=RED, sw=0))
+    b.append(t(xa + wa + 18, yc + 82, "folga de 2 a 3 mm no fundo", 13.5, 600, RED, "start"))
+    b.append(t(xa + wa + 18, yc + 100, "do canal: o tampo anda para", 13.5, 600, RED, "start"))
+    b.append(t(xa + wa + 18, yc + 118, "dentro e para fora", 13.5, 600, RED, "start"))
+    b.append(linha_div(yt + 230))
+    # 2 · vista do avental atravessado à fibra: o botão desliza ao longo do canal
+    y2 = yt + 260
+    b.append(t(20, y2, "2 · Avental atravessado à fibra (de frente)", 15, 600, anchor="start"))
+    b.append(r(20, y2 + 20, 360, 70, fill=CREAM, stroke=WOOD_LINE, rx=1))
+    b.append(p(f"M30 {y2 + 36} L370 {y2 + 36}", stroke=WOOD_LINE, sw=1.4, extra=' stroke-dasharray="5 4"'))
+    b.append(r(170, y2 + 26, 60, 18, fill=PALE, stroke=INK, sw=1.8, rx=2))
+    b.append(seta(240, y2 + 66, 300, y2 + 66, sw=2))
+    b.append(seta(160, y2 + 66, 100, y2 + 66, sw=2))
+    b.append(t(200, y2 + 122, "o botão desliza ao longo do canal", 15, 600))
+    b.append(t(200, y2 + 142, "e pode ficar encostado no fundo", 15, 600))
+    H = H_(y2 + 168, title)
+    return frame(title, H, "".join(b))[0]
+
+
+# ---------------- Tábuas de corte ----------------
+def l5_tabua_face_topo():
+    title = "Fibra de face e fibra de topo"
+    b = []
+    # 1 · face: fibras deitadas, faca corta de través
+    y = 100
+    b.append(r(40, y, 320, 90, fill=WOOD, stroke=WOOD_LINE, rx=3))
+    for k in range(7):
+        yy = y + 12 + k * 11
+        b.append(p(f"M48 {yy} Q140 {yy - 4} 220 {yy} T352 {yy}", stroke=WOOD_LINE, sw=1.4))
+    b.append(p(f"M190 {y - 30} L200 {y + 40}", stroke=STEEL, sw=7))
+    b.append(t(200, y + 122, "1 · Fibra de face: a faca corta as fibras", 15, 600))
+    b.append(t(200, y + 141, "de través e as marcas ficam", 15, 600))
+    b.append(linha_div(y + 164))
+    # 2 · topo: fibras em pé (anéis e poros), faca entra entre elas
+    y2 = y + 196
+    b.append(r(40, y2, 320, 90, fill=WOOD, stroke=WOOD_LINE, rx=3))
+    for cx in range(60, 350, 26):
+        for cy in range(int(y2 + 14), int(y2 + 86), 20):
+            b.append(c(cx + (10 if (cy // 20) % 2 else 0), cy, 3.2, fill=WOOD_LINE, stroke=WOOD_LINE, sw=0))
+    b.append(p(f"M196 {y2 - 30} L200 {y2 + 30}", stroke=STEEL, sw=7))
+    b.append(t(200, y2 + 122, "2 · Fibra de topo: a faca entra entre", 15, 600))
+    b.append(t(200, y2 + 141, "as fibras, que se fecham depois", 15, 600))
+    H = H_(y2 + 168, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_tabua_estilos():
+    title = "Cinco estilos, vistos de cima"
+    b = []
+    y = 100
+    passo = 92
+    nomes = [("Topo em xadrez", "quadrados de topo alternados"), ("Canaleta", "sulco que segura o caldo"),
+             ("Borda viva e alça", "o contorno natural da tora"), ("Ilusão 3D", "cubos que parecem saltar"),
+             ("Rio de resina", "duas tábuas e um rio no meio")]
+    CLARA = "#d8bb93"; ESCURA = "#8a5a3c"; RESINA = "#9cc3c9"
+    for i, (nome, sub) in enumerate(nomes):
+        x0, w, h = 24, 130, 68
+        if i == 0:
+            b.append(r(x0, y, w, h, fill=CLARA, stroke=WOOD_LINE, rx=4))
+            for gx in range(5):
+                for gy in range(3):
+                    if (gx + gy) % 2:
+                        b.append(r(x0 + gx * 26, y + gy * 22.7, 26, 22.7, fill=ESCURA, stroke="none", sw=0, rx=0))
+            b.append(r(x0, y, w, h, fill="none", stroke=WOOD_LINE, rx=4))
+        elif i == 1:
+            b.append(r(x0, y, w, h, fill=CLARA, stroke=WOOD_LINE, rx=6))
+            b.append(r(x0 + 9, y + 9, w - 18, h - 18, fill="none", stroke=ESCURA, sw=3, rx=8))
+        elif i == 2:
+            b.append(p(f"M{x0} {y + 8} Q{x0 + 40} {y - 4} {x0 + 80} {y + 6} T{x0 + w} {y + 4} L{x0 + w} {y + h} L{x0} {y + h} Z", fill=CLARA, stroke=WOOD_LINE))
+            b.append(p(f"M{x0} {y + 8} Q{x0 + 40} {y - 4} {x0 + 80} {y + 6} T{x0 + w} {y + 4}", stroke=ESCURA, sw=4))
+            b.append(c(x0 + w - 20, y + 36, 7, fill=BG, stroke=WOOD_LINE, sw=1.6))
+        elif i == 3:
+            b.append(r(x0, y, w, h, fill=CLARA, stroke=WOOD_LINE, rx=4))
+            for k in range(3):
+                cx = x0 + 22 + k * 43; cy = y + 34
+                b.append(p(f"M{cx} {cy - 22} L{cx + 19} {cy - 11} L{cx} {cy} L{cx - 19} {cy - 11} Z", fill=PALE, stroke=WOOD_LINE, sw=1))
+                b.append(p(f"M{cx - 19} {cy - 11} L{cx} {cy} L{cx} {cy + 22} L{cx - 19} {cy + 11} Z", fill=ESCURA, stroke=WOOD_LINE, sw=1))
+                b.append(p(f"M{cx + 19} {cy - 11} L{cx} {cy} L{cx} {cy + 22} L{cx + 19} {cy + 11} Z", fill=WOOD, stroke=WOOD_LINE, sw=1))
+        else:
+            b.append(r(x0, y, w, h, fill=CLARA, stroke=WOOD_LINE, rx=4))
+            b.append(p(f"M{x0 + 50} {y} Q{x0 + 76} {y + 20} {x0 + 58} {y + 36} T{x0 + 72} {y + h} L{x0 + 86} {y + h} Q{x0 + 70} {y + 52} {x0 + 84} {y + 36} T{x0 + 70} {y} Z", fill=RESINA, stroke=WOOD_LINE, sw=1.2))
+        b.append(t(176, y + 30, nome, 16, 600, anchor="start"))
+        b.append(t(176, y + 52, sub, 13.5, anchor="start"))
+        y += passo
+    H = H_(y + 4, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_tabua_cuidados():
+    title = "Quatro cuidados com a tábua"
+    b = []
+    itens = [("1", "Lavar à mão", "e nunca deixar de molho"), ("2", "Secar em pé", "para secar por igual dos dois lados"),
+             ("3", "Reaplicar óleo", "sempre que a madeira parecer seca")]
+    y = 92
+    for n, a, s in itens:
+        b.append(r(20, y, 360, 70, fill=CREAM, stroke=RULE, rx=9))
+        b.append(c(48, y + 35, 16, fill=GREEN, stroke=GREEN, sw=0))
+        b.append(t(48, y + 41, n, 17, 600, BG))
+        b.append(t(78, y + 30, a, 17, 600, anchor="start"))
+        b.append(t(78, y + 52, s, 14.5, anchor="start"))
+        y += 84
+    b.append(r(20, y, 360, 70, fill="#f3e2dc", stroke=RED, sw=1.5, rx=9))
+    b.append(c(48, y + 35, 16, fill=RED, stroke=RED, sw=0))
+    b.append(t(48, y + 41, "4", 17, 600, BG))
+    b.append(t(78, y + 30, "Lava-louças, nunca", 17, 600, RED, "start"))
+    b.append(t(78, y + 52, "calor e água demais trincam a madeira", 14.5, anchor="start"))
+    H = H_(y + 96, title)
+    return frame(title, H, "".join(b))[0]
+
+
+# ---------------- Poltrona losango ----------------
+def l5_poltrona_regras():
+    title = "As regras da lateral"
+    b = []
+    # 1 · base x braço
+    y = 104
+    b.append(t(20, y, "1 · A base é o elemento mais longo", 15, 600, anchor="start"))
+    b.append(r(20, y + 16, 300, 18, fill=WOOD, stroke=WOOD_LINE, rx=3))
+    b.append(t(330, y + 30, "60 cm", 14, 600, GREEN, "start"))
+    b.append(t(20, y + 68, "O braço é cerca de 40% mais curto", 15, 600, anchor="start"))
+    b.append(r(20, y + 80, 180, 18, fill=WOOD, stroke=WOOD_LINE, rx=3))
+    b.append(t(210, y + 94, "≈ 36 cm", 14, 600, GREEN, "start"))
+    b.append(linha_div(y + 124))
+    # 2 · ângulos: assento 5° para trás, encosto a 100° (inclinado para trás)
+    y2 = y + 160
+    b.append(t(20, y2, "2 · Assento e encosto (frente à esquerda)", 15, 600, anchor="start"))
+    s = 3.0                # px por cm
+    yc = y2 + 30 + 88 * s  # chão
+    xf = 60                # frente do assento
+    ya = yc - 38 * s       # assento a 38 cm
+    prof = 46 * s
+    a5 = math.radians(5)
+    xr = xf + prof * math.cos(a5); yr = ya + prof * math.sin(a5)
+    a_enc = math.radians(75)   # 180 - 5 - 100: o encosto deita 15° para trás
+    ytop = yc - 88 * s
+    L = (yr - ytop) / math.sin(a_enc)
+    xt = xr + L * math.cos(a_enc)
+    b.append(p(f"M24 {yc} L376 {yc}", stroke=RULE, sw=2))
+    b.append(p(f"M{xf} {ya:.1f} L{xr:.1f} {yr:.1f}", stroke=WOOD_LINE, sw=8))
+    b.append(p(f"M{xr:.1f} {yr:.1f} L{xt:.1f} {ytop:.1f}", stroke=WOOD_LINE, sw=8))
+    rr = 30
+    ax1 = xr - rr * math.cos(a5); ay1 = yr - rr * math.sin(a5)
+    ax2 = xr + rr * math.cos(a_enc); ay2 = yr - rr * math.sin(a_enc)
+    b.append(p(f"M{ax1:.1f} {ay1:.1f} A{rr} {rr} 0 0 1 {ax2:.1f} {ay2:.1f}", stroke=GREEN, sw=1.6))
+    b.append(t(xr - 22, yr - 38, "100°", 14, 600, GREEN, "end"))
+    b.append(t(xf, ya + 30, "assento 5° para trás", 13.5, fill=GREEN, anchor="start"))
+    b.append(t(xt + 8, ytop + 16, "encosto", 13.5, fill=GREEN, anchor="start"))
+    b.append(p(f"M36 {yc} L36 {ya:.1f}", stroke=GREEN, sw=1.2))
+    b.append(t(42, ya - 16, "38 cm", 13.5, 600, GREEN, "start"))
+    b.append(p(f"M366 {yc} L366 {ytop:.1f}", stroke=GREEN, sw=1.2))
+    b.append(t(360, ytop + 16, "88 cm", 13.5, 600, GREEN, "end"))
+    b.append(t(200, yc + 30, "esquema dos ângulos, não a silhueta final", 13, fill=GREEN, italic=True))
+    H = H_(yc + 54, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_poltrona_frente():
+    title = "A poltrona vista de frente"
+    s = 3.8
+    b = []
+    yc = 104 + 88 * s       # chão
+    xm = 200
+    ya = yc - 38 * s
+    yt = yc - 88 * s
+    b.append(p(f"M30 {yc} L370 {yc}", stroke=RULE, sw=2))
+    # encosto 42 cm de largura, de ya até yt (50 cm)
+    b.append(r(xm - 21 * s, yt, 42 * s, 50 * s, fill=CREAM, stroke=WOOD_LINE, rx=10))
+    # assento 62 cm
+    b.append(r(xm - 31 * s, ya - 7 * s, 62 * s, 9 * s, fill=PALE, stroke=WOOD_LINE, rx=6))
+    # pés
+    for xx in (xm - 29 * s, xm + 27 * s):
+        b.append(r(xx, ya + 2 * s, 2 * s, 36 * s - 2 * s, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    b.append(t(xm, yt + 50 * s / 2 + 6, "encosto · 42 cm", 14.5, 600))
+    b.append(t(xm, ya - 1.5 * s, "assento · 62 cm", 14.5, 600))
+    b.append(p(f"M{xm + 21 * s + 14} {yt} L{xm + 21 * s + 14} {ya - 7 * s}", stroke=GREEN, sw=1.2))
+    b.append(t(xm + 21 * s + 20, (yt + ya) / 2, "50 cm", 13.5, 600, GREEN, "start"))
+    b.append(p(f"M24 {yc} L24 {yt}", stroke=GREEN, sw=1.2))
+    b.append(t(30, yt + 14, "88 cm", 13.5, 600, GREEN, "start"))
+    b.append(p(f"M{xm + 31 * s + 14} {yc} L{xm + 31 * s + 14} {ya + 2 * s}", stroke=GREEN, sw=1.2))
+    b.append(t(xm + 31 * s + 20, (yc + ya) / 2, "38 cm", 13.5, 600, GREEN, "start"))
+    b.append(t(200, yc + 30, "vista de frente, proporções aproximadas", 13, fill=GREEN, italic=True))
+    H = H_(yc + 54, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_poltrona_referencias():
+    return linha_tempo("Seis cadeiras de estudo", [
+        ("1928", "LC2", "Le Corbusier, Jeanneret, Perriand"),
+        ("1929", "Barcelona", "Mies van der Rohe"),
+        ("1950", "CH25", "Hans Wegner"),
+        ("c. 1955", "Chandigarh", "Pierre Jeanneret"),
+        ("1956", "Lounge Chair", "Charles e Ray Eames"),
+        ("1971", "Alta", "Oscar Niemeyer")])
+
+
+# ---------------- Um rabo de andorinha por dia ----------------
+def l5_rabo_anatomia():
+    title = "As partes do rabo de andorinha"
+    b = []
+    CLARA = "#d8bb93"; TOPO = "#b98a5e"
+    # 1 · tábua das caudas, de frente: caudas abrem para a ponta; linha de ombro na raiz
+    y = 100
+    b.append(t(20, y, "1 · Tábua das caudas (de frente)", 15, 600, anchor="start"))
+    yb = y + 18          # corpo da tábua
+    yo = yb + 70         # linha de ombro
+    yp = yo + 56         # ponta da tábua (56 = espessura da tábua dos pinos)
+    x0, x1 = 50, 350
+    # corpo
+    caudas = [(118, 150), (232, 264)]  # centros das caudas: largura na raiz e na ponta
+    d = "M{} {} L{} {}".format(x0, yb, x1, yb)
+    contorno = [f"M{x0} {yb}", f"L{x1} {yb}", f"L{x1} {yo}"]
+    # meias-caudas nas pontas foram evitadas: começa e termina em meio pino (espaço)
+    b.append(r(x0, yb, x1 - x0, yo - yb, fill=CLARA, stroke=WOOD_LINE, rx=1))
+    for cx in (130, 270):
+        wr, wp = 22, 40   # meia largura na raiz e na ponta
+        b.append(p(f"M{cx - wr} {yo} L{cx + wr} {yo} L{cx + wp} {yp} L{cx - wp} {yp} Z", fill=CLARA, stroke=WOOD_LINE))
+        b.append(t(cx, yo + 34, "cauda", 13.5, 600, "#3a2a20"))
+    b.append(p(f"M{x0 - 14} {yo} L{x1 + 14} {yo}", stroke=RED, sw=2, extra=' stroke-dasharray="7 5"'))
+    b.append(t(x1 + 14, yo - 8, "linha de ombro", 13.5, 600, RED, "end"))
+    b.append(p(f"M{x1 + 4} {yo} L{x1 + 4} {yp}", stroke=GREEN, sw=1.2))
+    b.append(t(200, yp + 26, "a linha de ombro fica na espessura", 13.5, fill=GREEN))
+    b.append(t(200, yp + 44, "da outra tábua, contada da ponta", 13.5, fill=GREEN))
+    b.append(linha_div(yp + 66))
+    # 2 · junta montada, de frente: caudas (face) e pinos (topo, hachurado)
+    y2 = yp + 98
+    b.append(t(20, y2, "2 · A junta montada (de frente)", 15, 600, anchor="start"))
+    ya = y2 + 18
+    yo2 = ya + 70
+    yp2 = yo2 + 56
+    b.append(r(x0, ya, x1 - x0, yo2 - ya, fill=CLARA, stroke=WOOD_LINE, rx=1))
+    # faixa da tábua dos pinos (topo) entre a linha de ombro e a ponta
+    b.append(r(x0, yo2, x1 - x0, yp2 - yo2, fill=TOPO, stroke=WOOD_LINE, rx=1))
+    for k in range(int(x0) + 6, int(x1), 9):
+        b.append(p(f"M{k} {yo2 + 4} L{k} {yp2 - 4}", stroke="#9a6f48", sw=1))
+    for cx in (130, 270):
+        wr, wp = 22, 40
+        b.append(p(f"M{cx - wr} {yo2} L{cx + wr} {yo2} L{cx + wp} {yp2} L{cx - wp} {yp2} Z", fill=CLARA, stroke=WOOD_LINE))
+        b.append(t(cx, yo2 + 34, "cauda", 13.5, 600, "#3a2a20"))
+    b.append(t(200, yo2 + 34, "pino", 13.5, 600, BG))
+    b.append(t(66, yo2 + 34, "meio", 12, 600, BG, "start"))
+    b.append(t(66, yo2 + 48, "pino", 12, 600, BG, "start"))
+    b.append(t(200, yp2 + 26, "nos pinos aparece o topo da madeira", 13.5, fill=GREEN))
+    b.append(t(200, yp2 + 52, "Serrar além da linha de ombro", 15, 600))
+    b.append(t(200, yp2 + 71, "deixa um risco à vista", 15, 600))
+    H = H_(yp2 + 96, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_rabo_calendario():
+    title = "Trinta juntas, trinta dias"
+    b = []
+    cols, lado, gap = 5, 58, 12
+    x0 = (W - (cols * lado + (cols - 1) * gap)) / 2
+    y0 = 100
+    for i in range(30):
+        cx = x0 + (i % cols) * (lado + gap)
+        cy = y0 + (i // cols) * (lado + gap)
+        b.append(r(cx, cy, lado, lado, fill=CREAM, stroke=RULE, rx=7))
+        # um pequeno rabo de andorinha
+        mx = cx + lado / 2; my = cy + 36
+        b.append(p(f"M{mx - 7} {my - 12} L{mx + 7} {my - 12} L{mx + 12} {my + 6} L{mx - 12} {my + 6} Z", fill=WOOD, stroke=WOOD_LINE, sw=1.2))
+        b.append(t(cx + 9, cy + 17, str(i + 1), 12.5, 600, GREEN, "start"))
+    y = y0 + 6 * (lado + gap) + 14
+    b.append(t(200, y, "Cada junta é datada e guardada", 15, 600))
+    b.append(t(200, y + 20, "no parapeito da janela; na manhã", 15, 600))
+    b.append(t(200, y + 40, "seguinte, ele a examina", 15, 600))
+    b.append(t(200, y + 66, "esquema do método, não um registro real", 13, fill=GREEN, italic=True))
+    H = H_(y + 90, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_rabo_linha():
+    title = "Uma linha que se vê"
+    b = []
+    y = 100
+
+    def corte(yy, grafite):
+        g = r(40, yy, 320, 70, fill=WOOD, stroke=WOOD_LINE, rx=2)
+        g += p(f"M188 {yy} L200 {yy + 26} L212 {yy}", fill=BG, stroke=WOOD_LINE, sw=1.6)
+        if grafite:
+            g += p(f"M194 {yy + 12} L200 {yy + 26} L206 {yy + 12} Z", fill="#3b3b3b", stroke="#3b3b3b", sw=1)
+        return g
+
+    b.append(corte(y + 10, False))
+    b.append(t(200, y + 112, "1 · Risco de faca: sulco fino,", 15, 600))
+    b.append(t(200, y + 131, "difícil de ver", 15, 600))
+    b.append(linha_div(y + 154))
+    y2 = y + 176
+    b.append(corte(y2 + 10, True))
+    b.append(t(200, y2 + 112, "2 · Lapiseira e depois borracha:", 15, 600))
+    b.append(t(200, y2 + 131, "o grafite fica só dentro do sulco", 15, 600))
+    b.append(t(200, y2 + 158, "corte ampliado, sem escala", 13, fill=GREEN, italic=True))
+    H = H_(y2 + 182, title)
+    return frame(title, H, "".join(b))[0]
+
+
+# ---------------- Feiras ----------------
+def l5_feiras_dois_mundos():
+    title = "Dois mundos de feiras"
+    b = []
+    g1, yfim = caixa_lista(92, "Hobbistas e ateliês", ["MEGA Feira de Hobbismo · SP", "Na.Serra · Petrópolis",
+                                                          "Tornearia e Arte em Madeira · Pomerode", "Mega Artesanal · SP"],
+                           "comunidade, ferramentas manuais, conversa")
+    b.append(g1)
+    g2, yfim2 = caixa_lista(yfim + 18, "Indústria moveleira", ["ForMóbile · SP", "FIMMA Brasil · Bento Gonçalves",
+                                                                 "Movelsul · Bento Gonçalves"],
+                            "máquinas, chapas, ferragens", fill="#e7eee6")
+    b.append(g2)
+    H = H_(yfim2 + 24, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l5_feiras_proximas():
+    return linha_tempo("As próximas datas confirmadas", [
+        ("jul/2027", "Mega Artesanal", "São Paulo, 3 a 7 de julho"),
+        ("ago/2027", "FIMMA Brasil", "Bento Gonçalves, 9 a 12 de agosto"),
+        ("jul/2028", "ForMóbile", "São Paulo, 4 a 7 de julho")],
+        nota="MEGA Feira, Na.Serra e Movelsul: próximas edições a confirmar.")
+
+
+# ---------------- Escolas ----------------
+def l5_canada_linha():
+    return linha_tempo("Quatro décadas de escolas no Canadá", [
+        ("1965", "ENME", "Victoriaville e Montreal, Quebec"),
+        ("anos 1970", "Sheridan", "Oakville, Ontário"),
+        ("fim dos 70", "Selkirk", "Nelson, Colúmbia Britânica"),
+        ("1986", "Compagnons du Devoir", "Montreal, Quebec"),
+        ("c. 1988", "Camosun", "Victoria, Colúmbia Britânica"),
+        ("2001", "Rosewood Studio", "Almonte, hoje Perth, Ontário"),
+        ("2004–05", "Inside Passage", "Roberts Creek, Colúmbia Britânica")])
+
+
+def l5_uk_linha():
+    return linha_tempo("Mais de um século de escolas", [
+        ("1893", "Building Crafts College", "Londres"),
+        ("1971", "West Dean", "Sussex"),
+        ("1977", "Parnham", "Dorset (até 2000)"),
+        ("1985", "Chippendale", "Escócia"),
+        ("1995", "Rowden", "Devon"),
+        ("2006", "Waters & Acland", "Cúmbria"),
+        ("2011", "Robinson House", "East Sussex")])
+
+
+DIAGRAMAS_L5 = {
+    "l5-mesa-frente": l5_mesa_frente,
+    "l5-mesa-diagonais": l5_mesa_diagonais,
+    "l5-mesa-botao": l5_mesa_botao,
+    "l5-tabua-face-topo": l5_tabua_face_topo,
+    "l5-tabua-estilos": l5_tabua_estilos,
+    "l5-tabua-cuidados": l5_tabua_cuidados,
+    "l5-poltrona-regras": l5_poltrona_regras,
+    "l5-poltrona-frente": l5_poltrona_frente,
+    "l5-poltrona-referencias": l5_poltrona_referencias,
+    "l5-rabo-anatomia": l5_rabo_anatomia,
+    "l5-rabo-calendario": l5_rabo_calendario,
+    "l5-rabo-linha": l5_rabo_linha,
+    "l5-feiras-dois-mundos": l5_feiras_dois_mundos,
+    "l5-feiras-proximas": l5_feiras_proximas,
+    "l5-canada-linha": l5_canada_linha,
+    "l5-uk-linha": l5_uk_linha,
+}
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -586,6 +1074,7 @@ DIAGRAMAS = {
     "17-formao-perfil": d17_formao,
     "15-lingueta-enxerto": d15_lingueta,
 }
+DIAGRAMAS.update(DIAGRAMAS_L5)
 
 
 if __name__ == "__main__":

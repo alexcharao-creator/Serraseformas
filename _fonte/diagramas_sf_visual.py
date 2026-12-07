@@ -1433,7 +1433,7 @@ DIAGRAMAS_FV = {
 
 
 def tb_tambor_flap():
-    title = "Tambor de lixar ou roda flap"
+    title = "Tambor de lixar ou disco de flap"
     b = []
     BOR = "#3a3a35"; LIXA = "#b5654a"; LIXA_L = "#8c4532"
     # 1 · tambor
@@ -1459,7 +1459,7 @@ def tb_tambor_flap():
     b.append(t(cx, 354, "engorda, prendendo a capa", 12.5))
     b.append(linha_div(378))
     # 2 · roda flap
-    b.append(t(20, 412, "2 · Roda flap (roda de lixa com haste)", 16, 600, anchor="start"))
+    b.append(t(20, 412, "2 · Disco de flap (roda flap)", 16, 600, anchor="start"))
     cx2 = 110
     b.append(p(f"M{cx2} 430 L{cx2} 470", stroke=STEEL, sw=7))
     b.append(fv_roda(cx2 - 45, 470, 90, 56))
@@ -1474,10 +1474,10 @@ def tb_tambor_flap():
     b.append(t(cx3, 566, "de cima", 12, fill=GREEN, italic=True))
     b.append(t(20, 598, "Lâminas de lixa coladas num miolo, peça", 13, anchor="start"))
     b.append(t(20, 616, "única: o grão vem de fábrica e, gasta,", 13, anchor="start"))
-    b.append(t(20, 634, "troca-se a roda inteira.", 13, anchor="start"))
+    b.append(t(20, 634, "troca-se o disco inteiro.", 13, anchor="start"))
     b.append(linha_div(656))
     b.append(t(20, 686, "Tambor: rígido, segue o risco da curva.", 13.5, 600, anchor="start"))
-    b.append(t(20, 708, "Roda flap: macia, alisa sem corrigir a forma.", 13.5, 600, anchor="start"))
+    b.append(t(20, 708, "Disco de flap: macio, alisa sem corrigir a forma.", 13.5, 600, anchor="start"))
     H = H_(730, title)
     return frame(title, H, "".join(b))[0]
 

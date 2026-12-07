@@ -1054,6 +1054,217 @@ DIAGRAMAS_L5 = {
     "l5-uk-linha": l5_uk_linha,
 }
 
+# ---------- Lote 6 (revisão de 7/12/2026): diagramas antigos redesenhados em pé ----------
+TECA = "#b98552"; JACA = "#5a3424"
+
+
+def l6_espanha_linha():
+    return linha_tempo("Da escola de 1871 às de hoje", [
+        ("1871", "Artes e Ofícios", "decreto em Madri"),
+        ("1879", "Bilbao", "o modelo se espalha"),
+        ("1929", "Escola Massana", "Barcelona"),
+        ("1993", "Encinas Reales", "Andaluzia, formação para a indústria"),
+        ("2014", "Carpintería de lo Blanco", "Narros del Castillo, Ávila"),
+        ("2015", "Título superior", "Ebanistería Artística")])
+
+
+def l6_smile_linha():
+    return linha_tempo("Johannes Andersen em quatro datas", [
+        ("1903", "Nasce em Aarhus", "Dinamarca"),
+        ("anos 1930", "Oficina própria", "depois de anos em outras oficinas"),
+        ("c. 1957", "A mesa Smile", "modelo 206, CFC Silkeborg"),
+        ("1991", "Morre", "fechou a oficina depois dos 80")])
+
+
+def l6_brasil_linha():
+    return linha_tempo("Momentos do móvel moderno brasileiro", [
+        ("1942", "Poltrona Leve", "Joaquim Tenreiro"),
+        ("c. 1948", "Móveis Artísticos Z", "Zanine Caldas"),
+        ("1951", "Bowl", "Lina Bo Bardi"),
+        ("1957", "Poltrona Mole", "Sergio Rodrigues"),
+        ("1959", "Poltrona Dinamarquesa", "Jorge Zalszupin"),
+        ("c. 1970", "Móveis Denúncia", "Zanine Caldas"),
+        ("2008", "Prêmio do MCB", "Mendes-Hirth, cadeira Santos-Dumont"),
+        ("2011", "Studio Zanini", "Zanini de Zanine")])
+
+
+def l6_lanoba_caminho():
+    title = "O caminho de um móvel"
+    etapas = [("Dinamarca", "caça ao tesouro"),
+              ("Contêiner", "250 a 300 peças atravessam o Atlântico"),
+              ("Galpão", "Jersey City"),
+              ("Restauro", "peça a peça"),
+              ("Nova casa", "venda")]
+    b = []
+    y = 96
+    for i, (nome, sub) in enumerate(etapas):
+        b.append(r(40, y, 320, 58, fill=CREAM if i % 2 == 0 else BG, stroke=INK, rx=10))
+        b.append(c(66, y + 29, 13, fill=GREEN, stroke=BG))
+        b.append(t(66, y + 34, str(i + 1), 14, 700, BG))
+        b.append(t(92, y + 25, nome, 16, 600, anchor="start"))
+        b.append(t(92, y + 45, sub, 13, anchor="start"))
+        if i < len(etapas) - 1:
+            b.append(seta(200, y + 60, 200, y + 82, color=GREEN))
+        y += 84
+    H = H_(y + 10, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l6_lanoba_madeiras():
+    title = "De cada 20 peças, 19 são de teca"
+    b = [t(200, 98, "madeira das peças que a Lanoba recebe, segundo Lars", 13, fill=GREEN, italic=True)]
+    s, g, x0, y0 = 56, 8, 44, 118
+    for k in range(20):
+        col, lin = k % 5, k // 5
+        cor = JACA if k == 19 else TECA
+        b.append(r(x0 + col * (s + g), y0 + lin * (s + g), s, s, fill=cor, stroke=INK, sw=1.5, rx=4))
+    y = y0 + 4 * (s + g) + 18
+    b.append(r(44, y, 22, 22, fill=TECA, stroke=INK, sw=1.5, rx=3))
+    b.append(t(76, y + 16, "teca: cerca de 95%", 15, anchor="start"))
+    b.append(r(44, y + 34, 22, 22, fill=JACA, stroke=INK, sw=1.5, rx=3))
+    b.append(t(76, y + 50, "jacarandá: cerca de 5%", 15, anchor="start"))
+    H = H_(y + 80, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l6_smile_bolso():
+    title = "Prateleira embaixo ou bolso no tampo"
+    b = []
+    # 1 · prateleira comum (vista de frente)
+    b.append(t(20, 100, "1 · Prateleira comum", 16, 600, anchor="start"))
+    b.append(r(60, 120, 280, 16, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    b.append(r(74, 136, 10, 104, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    b.append(r(316, 136, 10, 104, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    b.append(r(84, 196, 232, 10, fill=PALE, stroke=WOOD_LINE, rx=1))
+    b.append(t(200, 188, "uma tábua reta sob o tampo", 13.5))
+    b.append(linha_div(266))
+    # 2 · a Smile, em corte (frente à esquerda)
+    b.append(t(20, 300, "2 · A Smile: corte do tampo", 16, 600, anchor="start"))
+    yt = 384
+    b.append(r(150, yt, 200, 16, fill=WOOD, stroke=WOOD_LINE, rx=1))           # tampo
+    # bolso: borda da frente (lábio) e fundo curvo até o tampo
+    b.append(p(f"M60 {yt} L104 {yt} L104 {yt+10} Q100 {yt+52} 150 {yt+56} L150 {yt+16} L162 {yt+16} "
+               f"L162 {yt+68} Q86 {yt+66} 60 {yt+16} Z", fill=WOOD, stroke=WOOD_LINE, sw=2))
+    b.append(r(150, yt, 200, 16, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    b.append(seta(127, yt - 30, 127, yt - 4, color=RED))
+    b.append(t(116, yt - 38, "a fenda, aberta por cima", 13.5, 600, RED, anchor="start"))
+    b.append(t(130, yt + 112, "bolso para revistas", 13.5, anchor="middle"))
+    b.append(seta(130, yt + 98, 128, yt + 46, color=GREEN, sw=2))
+    b.append(t(60, yt + 136, "frente", 12.5, fill=GREEN, anchor="start", italic=True))
+    b.append(t(340, yt + 136, "fundo", 12.5, fill=GREEN, anchor="end", italic=True))
+    b.append(t(20, yt + 168, "Esquema do princípio: o espaço fica no tampo,", 13.5, anchor="start"))
+    b.append(t(20, yt + 188, "junto à borda da frente, e não embaixo.", 13.5, anchor="start"))
+    H = H_(yt + 210, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def l6_roubo_bancada():
+    title = "A bancada da prancha 11"
+    b = []
+    # vista de frente
+    b.append(t(20, 100, "De frente", 16, 600, anchor="start"))
+    yt, ht = 140, 30
+    b.append(r(30, yt, 340, ht, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    for xl in (48, 318):
+        b.append(r(xl, yt + ht, 34, 150, fill=WOOD, stroke=WOOD_LINE, rx=1))
+        b.append(r(xl + 8, yt, 18, ht, fill="#d8bb93", stroke=WOOD_LINE, sw=1.5, rx=0))  # espiga passante
+    b.append(r(82, yt + 128, 236, 14, fill=PALE, stroke=WOOD_LINE, rx=1))      # travessa baixa
+    # batente com dentes (crochet) na ponta esquerda
+    b.append(p(f"M38 {yt} L38 {yt-12} L44 {yt-16} L46 {yt-12} L50 {yt-16} L52 {yt-12} L56 {yt-16} L58 {yt} Z",
+               fill=STEEL, stroke=INK, sw=1.5))
+    # grampo (valet): braço sobre o tampo, haste no furo (tracejada)
+    xv = 292
+    b.append(p(f"M{xv} {yt+ht+30} L{xv} {yt}", stroke=INK, sw=4, extra=' stroke-dasharray="5 4"'))
+    b.append(p(f"M{xv} {yt} L{xv} {yt-18} Q{xv-4} {yt-30} {xv-30} {yt-26} L{xv-62} {yt-12} L{xv-66} {yt-4}",
+               stroke=INK, sw=4))
+    b.append(r(196, yt - 8, 70, 8, fill=PALE, stroke=WOOD_LINE, sw=1.5, rx=0))  # peça sob o grampo
+    b.append(t(160, yt + 20, "tampo grosso", 13.5, 600))
+    b.append(t(20, 124, "batente com dentes", 12.5, anchor="start"))
+    b.append(t(282, yt + ht + 22, "grampo: a haste", 12.5, anchor="end"))
+    b.append(t(282, yt + ht + 38, "entra no furo do tampo", 12.5, anchor="end"))
+    b.append(t(200, yt + 160, "travessa baixa", 12.5))
+    b.append(t(200, yt + 196, "espiga das pernas atravessa o tampo", 12.5, fill=GREEN, italic=True))
+    b.append(linha_div(yt + 214))
+    # vista de lado
+    y2 = yt + 248
+    b.append(t(20, y2, "De lado", 16, 600, anchor="start"))
+    ys = y2 + 40
+    b.append(r(110, ys, 190, ht, fill=WOOD, stroke=WOOD_LINE, rx=1))
+    b.append(r(110, ys + ht, 34, 150, fill=WOOD, stroke=WOOD_LINE, rx=1))      # perna da frente, rente
+    b.append(r(250, ys + ht, 34, 150, fill=WOOD, stroke=WOOD_LINE, rx=1))      # perna de trás
+    b.append(r(144, ys + ht + 128, 106, 14, fill=PALE, stroke=WOOD_LINE, rx=1))
+    b.append(p(f"M110 {ys-14} L110 {ys+ht+170}", stroke=RED, sw=1.5, extra=' stroke-dasharray="4 4"'))
+    b.append(t(104, ys + 6, "frente", 12.5, fill=RED, anchor="end"))
+    b.append(t(20, ys + ht + 196, "A perna da frente fica rente à borda do tampo:", 13.5, anchor="start"))
+    b.append(t(20, ys + ht + 216, "uma tábua comprida se prende contra ela.", 13.5, anchor="start"))
+    H = H_(ys + ht + 240, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def volante(cx, cy, rr=20):
+    g = c(cx, cy, rr, fill="none", stroke=RED, sw=5)
+    for dx, dy in ((rr, 0), (-rr, 0), (0, rr), (0, -rr)):
+        g += p(f"M{cx} {cy} L{cx+dx*0.9:g} {cy+dy*0.9:g}", stroke=RED, sw=2.5)
+    return g + c(cx, cy, 5, fill=INK, stroke=INK, sw=1)
+
+
+def l6_moxon_morsa():
+    title = "Como é uma morsa Moxon"
+    b = []
+    b.append(t(20, 100, "De frente", 16, 600, anchor="start"))
+    yb = 300
+    b.append(r(20, yb, 360, 16, fill=CREAM, stroke=RULE, rx=1))
+    b.append(t(372, yb + 34, "tampo da bancada", 12.5, anchor="end"))
+    b.append(r(150, 130, 100, yb - 130, fill=BG, stroke=WOOD_LINE, sw=1.5, rx=0,
+               extra=' stroke-dasharray="5 4"'))                              # peça (parte escondida)
+    b.append(r(150, 130, 100, 100, fill=PALE, stroke=WOOD_LINE, sw=2, rx=0))   # peça visível
+    b.append(t(200, 176, "peça presa,", 13.5, 600))
+    b.append(t(200, 194, "mais alta", 13.5, 600))
+    b.append(t(200, 212, "que o tampo", 13.5, 600))
+    b.append(r(40, 230, 320, 70, fill=WOOD, stroke=WOOD_LINE, rx=1))           # régua da frente
+    b.append(volante(78, 265)); b.append(volante(322, 265))
+    b.append(t(200, 272, "régua da frente", 13.5))
+    b.append(t(20, 130, "volantes na face", 12.5, anchor="start"))
+    b.append(t(20, 146, "da régua da frente", 12.5, anchor="start"))
+    b.append(seta(60, 154, 74, 238, color=GREEN, sw=2))
+    b.append(linha_div(340))
+    # de lado (frente à esquerda)
+    b.append(t(20, 376, "De lado", 16, 600, anchor="start"))
+    yb2 = 540
+    b.append(r(150, yb2, 230, 16, fill=CREAM, stroke=RULE, rx=1))
+    b.append(p("M128 505 L250 505", stroke=INK, sw=5))                         # fuso horizontal
+    b.append(r(172, 470, 26, 70, fill=WOOD, stroke=WOOD_LINE, rx=1))           # régua da frente
+    b.append(r(224, 470, 26, 70, fill=WOOD, stroke=WOOD_LINE, rx=1))           # régua de trás
+    b.append(r(250, 526, 40, 14, fill=WOOD, stroke=WOOD_LINE, rx=1))           # pé da régua de trás
+    b.append(r(198, 410, 26, 130, fill=PALE, stroke=WOOD_LINE, rx=0))          # peça entre as réguas
+    b.append(p("M172 505 L250 505", stroke=INK, sw=2, extra=' stroke-dasharray="5 4"'))
+    b.append(r(120, 480, 10, 50, fill=RED, stroke=INK, sw=1.5, rx=2))          # volante de perfil
+    # grampo em C prendendo o pé da régua de trás à bancada
+    b.append(p("M262 518 L300 518 L300 572 L262 572", stroke=INK, sw=3))
+    b.append(p("M270 518 L270 524 M270 566 L270 572", stroke=INK, sw=4))
+    b.append(t(124, 466, "volante", 12.5, anchor="middle"))
+    b.append(t(150, 600, "fuso: atravessa as duas réguas", 12.5, anchor="start"))
+    b.append(seta(176, 588, 160, 510, color=GREEN, sw=2))
+    b.append(t(372, 444, "régua de trás,", 12.5, anchor="end"))
+    b.append(t(372, 460, "presa à bancada", 12.5, anchor="end"))
+    b.append(t(372, 476, "com grampos", 12.5, anchor="end"))
+    b.append(t(211, 400, "peça", 12.5, 600))
+    H = H_(624, title)
+    return frame(title, H, "".join(b))[0]
+
+
+DIAGRAMAS_L6 = {
+    "l6-espanha-linha": l6_espanha_linha,
+    "l6-smile-linha": l6_smile_linha,
+    "l6-smile-bolso": l6_smile_bolso,
+    "l6-lanoba-caminho": l6_lanoba_caminho,
+    "l6-lanoba-madeiras": l6_lanoba_madeiras,
+    "l6-roubo-bancada": l6_roubo_bancada,
+    "l6-moxon-morsa": l6_moxon_morsa,
+    "l6-brasil-linha": l6_brasil_linha,
+}
+
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -1075,6 +1286,7 @@ DIAGRAMAS = {
     "15-lingueta-enxerto": d15_lingueta,
 }
 DIAGRAMAS.update(DIAGRAMAS_L5)
+DIAGRAMAS.update(DIAGRAMAS_L6)
 
 
 if __name__ == "__main__":

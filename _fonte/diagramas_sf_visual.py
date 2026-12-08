@@ -2263,6 +2263,415 @@ DIAGRAMAS_L8 = {
 }
 
 
+# ---------- Madeiras (7/12/2026): "Como escolher madeira" (md-) e
+# "Como secar e armazenar madeira" (ma-). Em pé, 400 px, uma etapa por linha.
+AGUA = "#5c7f8f"; SOL = "#d9ad52"; CASCA = "#7d6045"
+
+
+def md_veios(x, y, w, h):
+    """Dois veios longos dentro de uma tábua vista de lado ou de cima."""
+    return (p(f"M{x+6} {y+h*0.38:.1f} Q{x+w*0.45:.1f} {y+h*0.12:.1f} {x+w-6} {y+h*0.45:.1f}", stroke=WOOD_LINE, sw=1) +
+            p(f"M{x+6} {y+h*0.72:.1f} Q{x+w*0.6:.1f} {y+h*0.95:.1f} {x+w-6} {y+h*0.66:.1f}", stroke=WOOD_LINE, sw=1))
+
+
+def md_tabua(x, y, w, h=14, fill=WOOD):
+    return r(x, y, w, h, fill=fill, stroke=WOOD_LINE, sw=1.5, rx=1) + md_veios(x, y, w, h)
+
+
+def md_equilibrio():
+    title = "Umidade de equilíbrio a cerca de 21 °C"
+    b = []
+    b.append(t(20, 100, "1 · A madeira acompanha o ar", 16, 600, anchor="start"))
+    X0, X1, Y0, K = 64, 372, 380, 10.6
+
+    def xr(rh):
+        return X0 + (rh - 10) / 80 * (X1 - X0)
+
+    def ym(mc):
+        return Y0 - mc * K
+    top = ym(22)
+    b.append(r(xr(70), top, xr(90) - xr(70), Y0 - top, fill=PALE, stroke="none", sw=0, rx=0, extra=' opacity=".6"'))
+    b.append(t((xr(70) + xr(90)) / 2, ym(3.2), "ar úmido", 11.5, 600, "#8a6a2a"))
+    b.append(t((xr(70) + xr(90)) / 2, ym(1.9), "da serra", 11.5, 600, "#8a6a2a"))
+    for v in (0, 5, 10, 15, 20):
+        b.append(p(f"M{X0} {ym(v):.1f} L{X1} {ym(v):.1f}", stroke=RULE, sw=1))
+        b.append(t(X0 - 8, ym(v) + 4, f"{v}%", 11.5, fill=INK, anchor="end"))
+    for rh in (10, 30, 50, 70, 90):
+        b.append(t(xr(rh), Y0 + 18, f"{rh}%", 11.5))
+    b.append(p(f"M{X0} {Y0} L{X1} {Y0}", stroke=INK, sw=1.5))
+    pts = [(10, 2.5), (20, 4.5), (30, 6.2), (40, 7.7), (50, 9.2), (60, 11.0), (70, 13.1), (80, 16.0), (90, 20.5)]
+    b.append(p("M" + " L".join(f"{xr(a):.1f} {ym(m):.1f}" for a, m in pts), stroke=GREEN, sw=3))
+    for a, m in pts:
+        b.append(c(xr(a), ym(m), 3.5, fill=GREEN, stroke=GREEN, sw=1))
+    b.append(t(xr(50) - 4, ym(9.2) - 12, "9%", 13, 600, GREEN))
+    b.append(t(xr(80) - 16, ym(16) - 8, "16%", 13, 600, GREEN))
+    b.append(t(20, 132, "madeira (%)", 12, 600, anchor="start"))
+    b.append(t((X0 + X1) / 2, Y0 + 40, "umidade relativa do ar (%)", 12.5, 600))
+    b.append(linha_div(446))
+    b.append(t(20, 480, "2 · Dois exemplos", 16, 600, anchor="start"))
+    for i, (ar, mad) in enumerate((("ar a 50%", "madeira perto de 9%"), ("ar a 80%", "madeira perto de 16%"))):
+        y = 514 + i * 34
+        b.append(t(20, y, ar, 14, 600, anchor="start"))
+        b.append(seta(104, y - 5, 146, y - 5, color=GREEN, sw=2.5, head=7))
+        b.append(t(158, y, mad, 14, fill=GREEN, anchor="start"))
+    b.append(t(20, 590, "Valores do Wood Handbook (Serviço Florestal dos EUA).", 11.5, fill=GREEN, anchor="start", italic=True))
+    H = H_(612, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def md_cortes():
+    title = "Tangencial e radial: o que o topo revela"
+    b = []
+    b.append(t(20, 100, "1 · Duas tábuas da mesma tora", 16, 600, anchor="start"))
+    cx, cy = 200, 226
+    b.append(c(cx, cy, 102, fill=CASCA, stroke=INK, sw=2))
+    b.append(c(cx, cy, 95, fill=CREAM, stroke=WOOD_LINE, sw=1.5))
+    for rr in (20, 40, 59, 78):
+        b.append(c(cx, cy, rr, fill="none", stroke=WOOD_LINE, sw=1.4))
+    b.append(c(cx, cy, 3.5, fill=WOOD_LINE, stroke=WOOD_LINE, sw=1))
+    b.append(r(142, 144, 116, 20, fill=PALE, stroke=INK, sw=2, rx=1, extra=' fill-opacity=".92"'))
+    b.append(r(190, 240, 20, 78, fill=PALE, stroke=INK, sw=2, rx=1, extra=' fill-opacity=".92"'))
+    b.append(p("M96 154 L142 154", stroke=INK, sw=1.2))
+    b.append(t(92, 158, "tangencial", 13, 600, anchor="end"))
+    b.append(p("M210 300 L308 300", stroke=INK, sw=1.2))
+    b.append(t(312, 304, "radial", 13, 600, anchor="start"))
+    b.append(t(cx + 10, cy - 6, "medula", 11, fill=INK, anchor="start", italic=True))
+    b.append(t(20, 356, "deitadas, vistas pelo topo:", 12.5, fill=GREEN, anchor="start", italic=True))
+    b.append(r(30, 368, 150, 28, fill=PALE, stroke=INK, sw=1.8, rx=1))
+    for dy in (0, 9):
+        b.append(p(f"M36 {393 - dy} Q105 {370 - dy} 174 {393 - dy}", stroke=WOOD_LINE, sw=1.3))
+    b.append(r(220, 368, 150, 28, fill=PALE, stroke=INK, sw=1.8, rx=1))
+    for xx in range(236, 370, 20):
+        b.append(p(f"M{xx} 371 L{xx - 3} 393", stroke=WOOD_LINE, sw=1.3))
+    b.append(t(105, 418, "anéis deitados", 13, 600))
+    b.append(t(295, 418, "anéis de pé", 13, 600))
+    b.append(linha_div(440))
+    b.append(t(20, 474, "2 · Quanto a madeira encolhe", 16, 600, anchor="start"))
+    for i, (nome, val, w, cor) in enumerate((("tangencial (ao longo dos anéis)", "≈ 8%", 300, "#a8802f"),
+                                             ("radial (do centro para fora)", "≈ 4%", 150, GREEN),
+                                             ("no comprimento", "0,1 a 0,2%", 4, INK))):
+        y = 502 + i * 44
+        b.append(t(20, y, nome, 13, anchor="start"))
+        b.append(t(380, y, val, 13, 600, cor, anchor="end"))
+        b.append(r(20, y + 8, w, 12, fill=cor, stroke="none", sw=0, rx=2))
+    b.append(t(20, 640, "médias típicas, da madeira verde até seca", 12, fill=GREEN, anchor="start", italic=True))
+    b.append(linha_div(662))
+    b.append(t(20, 696, "3 · Por que a tangencial encanoa", 16, 600, anchor="start"))
+    b.append(t(100, 724, "antes", 12.5, 600))
+    b.append(t(300, 724, "depois de secar", 12.5, 600))
+    b.append(t(100, 740, "casca em cima", 11.5, fill=GREEN, italic=True))
+    b.append(t(300, 740, "casca em cima", 11.5, fill=GREEN, italic=True))
+    b.append(r(30, 752, 140, 28, fill=PALE, stroke=INK, sw=1.8, rx=1))
+    for dy in (0, 9):
+        b.append(p(f"M36 {777 - dy} Q100 {756 - dy} 164 {777 - dy}", stroke=WOOD_LINE, sw=1.3))
+    b.append(seta(180, 768, 218, 768, color=GREEN, sw=2.5, head=7))
+    b.append(p("M230 752 Q300 772 370 752 L370 780 Q300 800 230 780 Z", fill=PALE, stroke=INK, sw=1.8))
+    b.append(t(200, 826, "a face do lado da casca encolhe mais", 13, 600, GREEN))
+    b.append(t(200, 844, "e fica côncava", 13, fill=GREEN))
+    H = H_(866, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def md_empenos():
+    title = "Os quatro empenos"
+    b = []
+    rows = (("Encanoamento", "cup", "empeno na largura", "visto pelo topo"),
+            ("Arqueamento", "bow", "ao longo da face", "visto pela borda"),
+            ("Encurvamento", "crook", "ao longo da borda", "visto pela face"),
+            ("Torção", "twist", "em hélice: os cantos", "réguas de torção"))
+    for i, (nome, en, desc, vista) in enumerate(rows):
+        y = 78 + i * 128
+        if i == 0:
+            b.append(p(f"M40 {y+34} Q120 {y+66} 200 {y+34} L200 {y+54} Q120 {y+86} 40 {y+54} Z", fill=WOOD, stroke=WOOD_LINE))
+            for dy in (0, 8):
+                b.append(p(f"M70 {y+60-dy} Q120 {y+70-dy} 170 {y+60-dy}", stroke=WOOD_LINE, sw=1))
+        elif i == 1:
+            b.append(p(f"M24 {y+80} L216 {y+80}", stroke=RULE, sw=1.5, extra=' stroke-dasharray="5 4"'))
+            b.append(p(f"M24 {y+66} Q120 {y+26} 216 {y+66} L216 {y+78} Q120 {y+38} 24 {y+78} Z", fill=WOOD, stroke=WOOD_LINE))
+        elif i == 2:
+            b.append(p(f"M24 {y+30} L216 {y+30}", stroke=RULE, sw=1.5, extra=' stroke-dasharray="5 4"'))
+            b.append(p(f"M24 {y+30} Q120 {y+62} 216 {y+30} L216 {y+64} Q120 {y+96} 24 {y+64} Z", fill=WOOD, stroke=WOOD_LINE))
+            b.append(p(f"M34 {y+44} Q120 {y+74} 206 {y+44}", stroke=WOOD_LINE, sw=1))
+            b.append(p(f"M34 {y+54} Q120 {y+84} 206 {y+54}", stroke=WOOD_LINE, sw=1))
+        else:
+            b.append(p(f"M50 {y+84} L190 {y+84} L168 {y+44} L82 {y+36} Z", fill=WOOD, stroke=WOOD_LINE))
+            b.append(p(f"M62 {y+40} L188 {y+40}", stroke=GREEN, sw=1.5, extra=' stroke-dasharray="5 4"'))
+            b.append(p(f"M30 {y+84} L210 {y+84}", stroke=GREEN, sw=4))
+            b.append(p(f"M62 {y+38} L188 {y+46}", stroke=RED, sw=4))
+        b.append(t(120, y + 112, vista, 11.5, fill=GREEN, italic=True))
+        b.append(t(236, y + 44, nome, 15.5, 600, anchor="start"))
+        b.append(t(236, y + 64, "em inglês, " + en, 12.5, fill=GREEN, anchor="start", italic=True))
+        b.append(t(236, y + 84, desc, 12.5, anchor="start"))
+        if i == 3:
+            b.append(t(236, y + 102, "saem do plano", 12.5, anchor="start"))
+        if i < 3:
+            b.append(linha_div(y + 124))
+    H = H_(598, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def md_medir():
+    title = "Onde medir a umidade"
+    b = []
+    b.append(t(20, 100, "1 · Longe das pontas", 16, 600, anchor="start"))
+    b.append(r(20, 124, 360, 64, fill=WOOD, stroke=WOOD_LINE, sw=1.5, rx=1))
+    b.append(md_veios(20, 124, 360, 64))
+    for x0 in (20, 324):
+        b.append(r(x0, 124, 56, 64, fill=RED, stroke="none", sw=0, rx=1, extra=' opacity=".28"'))
+    for xx in (140, 200, 260):
+        b.append(c(xx, 156, 10, fill=GREEN, stroke="#ffffff", sw=2))
+        b.append(p(f"M{xx-5} 156 l4 4 l7 -8", stroke="#ffffff", sw=2))
+    b.append(t(48, 208, "ponta", 12, 600, RED))
+    b.append(t(352, 208, "ponta", 12, 600, RED))
+    b.append(t(200, 232, "pelo menos 30 cm da ponta,", 13, 600, GREEN))
+    b.append(t(200, 250, "no meio da largura", 13, fill=GREEN))
+    b.append(linha_div(272))
+    b.append(t(20, 306, "2 · Peça grossa: fora e dentro", 16, 600, anchor="start"))
+    b.append(r(90, 334, 220, 80, fill=PALE, stroke=WOOD_LINE, sw=1.5, rx=1))
+    b.append(r(112, 354, 176, 40, fill=AGUA, stroke="none", sw=0, rx=12, extra=' opacity=".35"'))
+    b.append(t(200, 348, "superfície seca", 11, fill="#8a6a2a"))
+    b.append(t(200, 379, "miolo úmido", 12, 600, AGUA))
+    for xx in (118, 132):
+        b.append(p(f"M{xx} 318 L{xx} 346", stroke=INK, sw=3))
+    for xx in (266, 280):
+        b.append(p(f"M{xx} 314 L{xx} 336", stroke=STEEL, sw=6))
+        b.append(p(f"M{xx} 318 L{xx} 374", stroke=INK, sw=2.5))
+    b.append(t(110, 436, "pinos curtos:", 12.5, 600))
+    b.append(t(110, 452, "leem a superfície", 12.5))
+    b.append(t(290, 436, "eletrodos longos:", 12.5, 600))
+    b.append(t(290, 452, "chegam ao miolo", 12.5))
+    b.append(linha_div(474))
+    b.append(t(20, 508, "3 · Várias leituras", 16, 600, anchor="start"))
+    for x0 in (20, 150, 280):
+        b.append(r(x0, 528, 100, 26, fill=WOOD, stroke=WOOD_LINE, sw=1.5, rx=1))
+        for dx in (34, 66):
+            b.append(c(x0 + dx, 541, 6, fill=GREEN, stroke="#ffffff", sw=1.5))
+    b.append(t(200, 584, "várias pranchas, vários pontos:", 13, 600, GREEN))
+    b.append(t(200, 602, "uma leitura só não diz como está o lote", 13, fill=GREEN))
+    b.append(t(200, 632, "perto de 30% ou acima, a leitura perde a precisão", 12.5, fill=RED, italic=True))
+    H = H_(654, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def ma_pilha():
+    title = "Uma pilha que respira"
+    b = []
+    b.append(t(20, 100, "1 · Vista de lado", 16, 600, anchor="start"))
+    b.append(p("M24 146 L200 124 L376 146 L376 154 L200 132 L24 154 Z", fill=GREEN, stroke=INK, sw=1.5))
+    b.append(t(380, 120, "cobertura", 12, 600, GREEN, anchor="end"))
+    xs = (34, 140, 246, 352)
+    camadas = (172, 196, 220, 244, 268)
+    for xx in xs:
+        b.append(p(f"M{xx+7} 166 L{xx+7} 322", stroke=GREEN, sw=1, extra=' stroke-dasharray="4 4"'))
+    for k, yb in enumerate(camadas):
+        b.append(md_tabua(34, yb, 332, 14))
+        if k < 4:
+            for xx in xs:
+                b.append(r(xx, yb + 14, 14, 10, fill=INK, stroke=INK, sw=1, rx=1))
+            b.append(seta(4, yb + 19, 28, yb + 19, color=AGUA, sw=2, head=6))
+            b.append(seta(372, yb + 19, 396, yb + 19, color=AGUA, sw=2, head=6))
+    for xx in xs:
+        b.append(r(xx - 5, 282, 24, 40, fill=STEEL, stroke=INK, sw=1.5, rx=2))
+    b.append(seta(60, 304, 120, 304, color=AGUA, sw=2, head=6))
+    b.append(p("M16 322 L384 322", stroke=INK, sw=2))
+    b.append(t(200, 346, "tabiques na mesma vertical dos apoios:", 12.5, 600, GREEN))
+    b.append(t(200, 364, "o ar atravessa as camadas e o peso desce reto", 12.5))
+    b.append(linha_div(386))
+    b.append(t(20, 420, "2 · Medidas de referência", 16, 600, anchor="start"))
+    itens = (("ao ar livre", "pelo menos 30 cm de vão sob a pilha"),
+             ("na oficina", "apoios de 10 a 15 cm, piso seco"),
+             ("tabiques", "20 a 25 mm de espessura"),
+             ("espaçamento", "30 a 60 cm; tábua fina, mais perto"),
+             ("cobertura", "uns 15 cm acima da última camada"),
+             ("parede", "longe, para o ar e a inspeção"))
+    for i, (k, v) in enumerate(itens):
+        y = 452 + i * 26
+        b.append(t(20, y, k, 13, 600, GREEN, anchor="start"))
+        b.append(t(126, y, v, 13, anchor="start"))
+    H = H_(612, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def ma_tabiques():
+    title = "Tabiques alinhados ou desencontrados"
+    b = []
+    xs = (36, 193, 350)
+
+    def apoios(y):
+        g = ""
+        for xx in xs:
+            g += r(xx - 5, y, 24, 24, fill=STEEL, stroke=INK, sw=1.5, rx=2)
+        return g + p(f"M16 {y+24} L384 {y+24}", stroke=INK, sw=2)
+    # 1 · alinhados
+    b.append(t(20, 100, "1 · Alinhados: o peso desce reto", 16, 600, anchor="start"))
+    y0 = 124
+    for xx in xs:
+        b.append(p(f"M{xx+7} {y0-6} L{xx+7} {y0+80}", stroke=GREEN, sw=1, extra=' stroke-dasharray="4 4"'))
+    for k in range(3):
+        yb = y0 + k * 22
+        b.append(md_tabua(26, yb, 348, 12))
+        if k < 2:
+            for xx in xs:
+                b.append(r(xx, yb + 12, 14, 10, fill=INK, stroke=INK, sw=1, rx=1))
+    b.append(apoios(y0 + 56))
+    b.append(t(200, y0 + 112, "cada tabique em cima de um apoio", 13, 600, GREEN))
+    b.append(linha_div(y0 + 134))
+    # 2 · desencontrados
+    b.append(t(20, 300, "2 · Desencontrados: a tábua cede", 16, 600, anchor="start"))
+    y0 = 324
+    b.append(md_tabua(26, y0 + 44, 348, 12))
+    for xx in xs:
+        b.append(r(xx, y0 + 34, 14, 10, fill=INK, stroke=INK, sw=1, rx=1))
+    yt = y0 + 22
+    b.append(p(f"M26 {yt} L43 {yt} Q114 {yt+14} 200 {yt} Q271 {yt+14} 357 {yt} L374 {yt} L374 {yt+12} L357 {yt+12} "
+               f"Q271 {yt+26} 200 {yt+12} Q114 {yt+26} 43 {yt+12} L26 {yt+12} Z", fill=WOOD, stroke=WOOD_LINE, sw=1.5))
+    for xx in (112, 270):
+        b.append(r(xx, yt - 3, 14, 10, fill=INK, stroke=INK, sw=1, rx=1))
+        b.append(seta(xx + 7, y0 - 13, xx + 7, y0 - 1, color=RED, sw=2.5, head=6))
+    b.append(p(f"M26 {y0-3} Q60 {y0+3} 112 {y0+4} L284 {y0+4} Q340 {y0+3} 374 {y0-3} L374 {y0+9} Q340 {y0+15} 284 {y0+16} "
+               f"L112 {y0+16} Q60 {y0+15} 26 {y0+9} Z", fill=WOOD, stroke=WOOD_LINE, sw=1.5))
+    b.append(apoios(y0 + 56))
+    b.append(t(200, y0 + 112, "fora da vertical dos apoios, o peso", 13, 600, RED))
+    b.append(t(200, y0 + 130, "faz a tábua ceder e secar torta", 13, fill=RED))
+    b.append(linha_div(y0 + 150))
+    # 3 · o tabique certo
+    b.append(t(20, 510, "3 · O tabique certo", 16, 600, anchor="start"))
+    b.append(r(66, 542, 40, 26, fill=CREAM, stroke=INK, sw=1.8, rx=1))
+    b.append(p("M54 542 L54 568", stroke=GREEN, sw=2) + p("M48 542 L60 542", stroke=GREEN, sw=2) + p("M48 568 L60 568", stroke=GREEN, sw=2))
+    b.append(t(46, 552, "20 a", 11.5, 600, GREEN, anchor="end"))
+    b.append(t(46, 566, "25 mm", 11.5, 600, GREEN, anchor="end"))
+    b.append(t(86, 590, "mais largo", 12, fill=INK))
+    b.append(t(86, 605, "que alto", 12, fill=INK))
+    b.append(md_tabua(170, 546, 200, 12))
+    for xx in (170, 262, 356):
+        b.append(r(xx, 558, 14, 10, fill=INK, stroke=INK, sw=1, rx=1))
+    b.append(t(270, 590, "um tabique rente", 12, fill=INK))
+    b.append(t(270, 605, "a cada ponta", 12, fill=INK))
+    b.append(t(200, 636, "secos e todos da mesma espessura", 13, 600, GREEN))
+    H = H_(658, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def ma_agentes():
+    title = "Vento, sol, chuva e umidade do ar"
+    b = []
+    textos = (("Vento", "renova o ar junto às faces;", "rajada forte racha a madeira verde"),
+              ("Sol", "aquece uma face só;", "a secagem desigual abre fendas"),
+              ("Chuva", "molha, mancha e traz fungo;", "lona cobre, não embrulha"),
+              ("Umidade do ar", "freia a secagem natural;", "meça com um termo-higrômetro"))
+    for i, (nome, l1, l2) in enumerate(textos):
+        y = 92 + i * 116
+        if i == 0:
+            for dy in (26, 44, 62):
+                b.append(seta(26, y + dy, 92, y + dy, color=AGUA, sw=2.5, head=7))
+        elif i == 1:
+            b.append(c(60, y + 44, 16, fill=SOL, stroke="#b68c37", sw=1.5))
+            for k in range(8):
+                a = math.radians(k * 45)
+                b.append(p(f"M{60+21*math.cos(a):.1f} {y+44+21*math.sin(a):.1f} L{60+29*math.cos(a):.1f} {y+44+29*math.sin(a):.1f}",
+                           stroke="#b68c37", sw=2))
+        elif i == 2:
+            for k in range(5):
+                xx = 30 + k * 14
+                b.append(p(f"M{xx+8} {y+22} L{xx} {y+66}", stroke=AGUA, sw=2))
+        else:
+            b.append(r(24, y + 26, 72, 38, fill="#e0e9e1", stroke=GREEN, sw=1.8, rx=4))
+            b.append(t(60, y + 51, "80%", 15, 600, GREEN))
+        b.append(t(118, y + 30, nome, 15.5, 600, anchor="start"))
+        b.append(t(118, y + 52, l1, 13, anchor="start"))
+        b.append(t(118, y + 70, l2, 13, fill=GREEN if i in (2, 3) else RED, anchor="start"))
+        if i < 3:
+            b.append(linha_div(y + 100))
+    H = H_(560, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def ma_topo_tabua(y, selado):
+    g = p(f"M30 {y+20} L300 {y+20} L300 {y+50} L30 {y+50} Z", fill=WOOD, stroke=WOOD_LINE, sw=1.5)
+    g += md_veios(30, y + 20, 270, 30)
+    g += p(f"M30 {y+20} L60 {y} L330 {y} L300 {y+20} Z", fill=PALE, stroke=WOOD_LINE, sw=1.5)
+    g += p(f"M300 {y+20} L330 {y} L330 {y+30} L300 {y+50} Z", fill=GREEN if selado else CREAM, stroke=WOOD_LINE, sw=1.5)
+    if not selado:
+        g += p(f"M306 {y+38} Q315 {y+30} 324 {y+26}", stroke=WOOD_LINE, sw=1)
+        g += p(f"M306 {y+28} Q315 {y+20} 324 {y+16}", stroke=WOOD_LINE, sw=1)
+        for (x1, y1, x2, y2, x3, y3) in ((318, y + 6, 296, y + 8, 278, y + 6), (312, y + 13, 288, y + 15, 272, y + 13)):
+            g += p(f"M{x1} {y1} L{x2} {y2} L{x3} {y3}", stroke=RED, sw=1.8)
+        g += p(f"M316 {y+24} L308 {y+36}", stroke=RED, sw=1.8)
+    return g
+
+
+def ma_topos():
+    title = "Por que selar os topos"
+    b = []
+    b.append(t(20, 100, "1 · Topo aberto", 16, 600, anchor="start"))
+    b.append(ma_topo_tabua(132, False))
+    for dy in (6, 22, 38):
+        b.append(seta(340, 132 + dy, 378, 132 + dy, color=AGUA, sw=2.2, head=6))
+    b.append(t(200, 216, "a água foge pelo topo muito mais depressa", 13, 600, RED))
+    b.append(t(200, 234, "que pelas faces, e as pontas racham", 13, fill=RED))
+    b.append(linha_div(256))
+    b.append(t(20, 290, "2 · Topo selado", 16, 600, anchor="start"))
+    b.append(ma_topo_tabua(330, True))
+    for xx in (110, 180, 250):
+        b.append(seta(xx, 324, xx, 306, color=AGUA, sw=2, head=5))
+    b.append(t(352, 346, "selador", 12, 600, GREEN, anchor="start"))
+    b.append(t(200, 414, "selado logo depois do corte, o topo seca", 13, 600, GREEN))
+    b.append(t(200, 432, "no ritmo do resto da prancha", 13, fill=GREEN))
+    H = H_(456, title)
+    return frame(title, H, "".join(b))[0]
+
+
+def ma_leituras():
+    title = "Acompanhe a tendência, não o calendário"
+    b = []
+    b.append(t(20, 100, "1 · Um exemplo de leituras", 16, 600, anchor="start"))
+
+    def yv(v):
+        return 300 - (v - 10) * 16
+    for v in (10, 15, 20):
+        b.append(p(f"M56 {yv(v)} L380 {yv(v)}", stroke=RULE, sw=1))
+        b.append(t(50, yv(v) + 4, f"{v}%", 11.5, anchor="end"))
+    b.append(p(f"M56 {yv(12)} L380 {yv(12)}", stroke=GREEN, sw=1.5, extra=' stroke-dasharray="6 5"'))
+    b.append(t(378, yv(12) + 18, "estável", 12, 600, GREEN, anchor="end"))
+    xs = (80, 150, 220, 290, 360)
+    vals = (18, 15, 13, 12, 12)
+    nomes = ("chegada", "1ª sem.", "2ª sem.", "3ª sem.", "4ª sem.")
+    b.append(p("M" + " L".join(f"{x} {yv(v)}" for x, v in zip(xs, vals)), stroke=GREEN, sw=3))
+    for x, v, n in zip(xs, vals, nomes):
+        b.append(c(x, yv(v), 4.5, fill=GREEN, stroke=GREEN, sw=1))
+        b.append(t(x, yv(v) - 12, f"{v}%", 12.5, 600, GREEN))
+        b.append(t(x, 320, n, 11.5))
+    b.append(p("M56 300 L380 300", stroke=INK, sw=1.5))
+    b.append(t(200, 348, "exemplo ilustrativo, não é uma curva de secagem", 12, fill=GREEN, italic=True))
+    b.append(linha_div(370))
+    b.append(t(20, 404, "2 · A rotina", 16, 600, anchor="start"))
+    passos = ("meça na chegada, em várias pranchas",
+              "repita a cada semana, nos mesmos pontos",
+              "leituras estáveis e perto do destino",
+              "aplaine, espere 1 ou 2 dias, corte na medida")
+    for i, s in enumerate(passos):
+        y = 424 + i * 52
+        b.append(r(20, y, 360, 34, fill=CREAM, stroke=RULE, sw=1.2, rx=4))
+        b.append(t(36, y + 22, f"{i+1}.  {s}", 13.5, 600 if i == 3 else 400, anchor="start"))
+        if i < 3:
+            b.append(seta(200, y + 36, 200, y + 50, color=GREEN, sw=2, head=5))
+    H = H_(642, title)
+    return frame(title, H, "".join(b))[0]
+
+
+DIAGRAMAS_MD = {
+    "md-equilibrio": md_equilibrio,
+    "md-cortes": md_cortes,
+    "md-empenos": md_empenos,
+    "md-medir": md_medir,
+    "ma-pilha": ma_pilha,
+    "ma-tabiques": ma_tabiques,
+    "ma-agentes": ma_agentes,
+    "ma-topos": ma_topos,
+    "ma-leituras": ma_leituras,
+}
+
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -2289,6 +2698,7 @@ DIAGRAMAS.update(DIAGRAMAS_FV)
 DIAGRAMAS.update(DIAGRAMAS_TB)
 DIAGRAMAS.update(DIAGRAMAS_L7)
 DIAGRAMAS.update(DIAGRAMAS_L8)
+DIAGRAMAS.update(DIAGRAMAS_MD)
 
 
 if __name__ == "__main__":

@@ -72,13 +72,13 @@
    {
     "n": "Silmar Rodrigues — plainas artesanais",
     "tipo": "Fabricante",
-    "d": "Artesão de Puxinanã (PB) que faz plainas de madeira, como block, mini block e equivalentes às nº 3 e nº 4 em jatobá, além de brunidores, martelos de ajuste e facas de marcação.",
+    "d": "Artesão de Puxinanã (PB) que faz plainas de madeira, como a de topo, a mini de topo e as equivalentes às nº 3 e nº 4, em jatobá, além de brunidores, martelos de ajuste e facas de marcação.",
     "u": "fabricantes.html#brasil"
    },
    {
     "n": "RMW Tools — Ricardo Morcegão Woodworking",
     "tipo": "Fabricante",
-    "d": "Ferramentas artesanais vendidas por Ricardo Morcegão (SP): plainas nº 3, nº 4, nº 5 e low angle, block, shoulder e router plane, graminho de roda, morsas e as plainas de Silmar Rodrigues.",
+    "d": "Ferramentas artesanais vendidas por Ricardo Morcegão (SP): plainas nº 3, nº 4, nº 5 e de baixo ângulo, plaina de topo, guilherme e plaina de fundo, graminho de roda, morsas e as plainas de Silmar Rodrigues.",
     "u": "https://www.rmwtools.com.br"
    },
    {
@@ -96,7 +96,7 @@
    {
     "n": "Lost Art Press",
     "tipo": "Editora",
-    "d": "Christopher Schwarz e equipe resgatam livros clássicos de marcenaria manual. O blog tem mais de 5 mil artigos pesquisáveis.",
+    "d": "Christopher Schwarz e equipe resgatam livros clássicos de marcenaria manual. O blog tem milhares de artigos pesquisáveis.",
     "u": "https://lostartpress.com"
    },
    {
@@ -132,7 +132,7 @@
    {
     "n": "Alex Snodgrass — Band Saw Clinic (Carter Products)",
     "tipo": "Canal",
-    "d": "A aula mais citada sobre regulagem de serra de fita.",
+    "d": "Uma aula muito citada sobre regulagem de serra de fita.",
     "yt": "Alex Snodgrass band saw clinic"
    },
    {
@@ -161,7 +161,7 @@
    },
    {
     "n": "Lie-Nielsen Toolworks",
-    "tipo": "Loja",
+    "tipo": "Fabricante",
     "d": "Fabricante de plainas e formões de alta precisão, com vídeos de uso e afiação.",
     "u": "https://www.lie-nielsen.com"
    },
@@ -180,7 +180,7 @@
    {
     "n": "Paul Sellers",
     "tipo": "Canal",
-    "d": "O canal definitivo de marcenaria manual: espiga e furo, rabo de andorinha, plaina e afiação, com didática paciente.",
+    "d": "Um dos canais mais completos de marcenaria manual: espiga e furo, rabo de andorinha, plaina e afiação, com didática paciente.",
     "yt": "Paul Sellers"
    },
    {
@@ -282,7 +282,7 @@
    {
     "n": "Tom Fidgen — The Unplugged Woodshop",
     "tipo": "Canal",
-    "d": "Autor e professor dedicado só às ferramentas manuais; fundou a primeira escola canadense de marcenaria exclusivamente manual.",
+    "d": "Autor e professor dedicado só às ferramentas manuais; fundou a The Unplugged Woodshop, que se apresenta como a primeira escola canadense de marcenaria só com ferramentas manuais.",
     "u": "https://www.youtube.com/channel/UCaWR_UvszqJ0xIJYXcep3_w"
    },
    {
@@ -414,7 +414,7 @@
    {
     "n": "Legno Lab",
     "tipo": "Canal",
-    "d": "Canal de formação e cultura da madeira da Legno Lab, a única revista italiana inteiramente dedicada à marcenaria.",
+    "d": "Canal de formação e cultura da madeira da Legno Lab, revista italiana para quem trabalha a madeira, criada em 2008.",
     "u": "https://www.youtube.com/channel/UC7npacUliv3KMER0uwvci1A"
    },
    {

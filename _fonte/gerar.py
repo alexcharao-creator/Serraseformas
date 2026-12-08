@@ -21,12 +21,12 @@ SECOES = [
  ("afiacao","Afiação","Pedras, ângulos e métodos para um fio que entra na fibra sem esforço."),
  ("ferramentas","Ferramentas manuais","Uma a uma: anatomia, escolha, uso e cuidado de cada ferramenta."),
  ("maquinas","Máquinas","Regulagem, manutenção e segurança das máquinas estacionárias."),
- ("encaixes","Técnicas e encaixes","Espiga e furo, rabo de andorinha, sashimono e outras uniões."),
+ ("encaixes","Técnicas e encaixes","Espiga e furo, exercícios de plaina, curvas na tupia e os cuidados de cada encaixe."),
  ("madeiras","Madeiras","Espécies brasileiras e estrangeiras, com nome científico, secagem e madeira de demolição."),
  ("acabamento","Acabamento","Lixas, óleos, ceras e vernizes: quando a madeira revela o seu desenho."),
  ("oficina","Oficina","Bancadas, gabaritos, acessórios e máquinas feitas em casa."),
  ("projetos","Projetos","Peças construídas e projetos em andamento, com medidas."),
- ("traducoes","Traduções","Artigos clássicos e atuais vertidos do inglês para o português."),
+ ("traducoes","Traduções","Textos clássicos e atuais de outras línguas, resumidos e comentados em português."),
  ("formacao","Formação","Escolas e cursos presenciais, no Brasil e no exterior: onde ir para ter aula."),
  ("historia","História","A origem das ferramentas, dos fabricantes e dos ofícios: séculos de bancada."),
  ("glossario","Glossário","Vocabulário da marcenaria em português e inglês."),
@@ -41,6 +41,7 @@ def minutos(a): return max(1, round(len(sem_tags(a["corpo"]).split()) / 200))
 def data_br(s): y, m, dd = map(int, s.split("-")); return f"{dd} de {MESES[m-1]} de {y}"
 def plural(n, s, p): return f"{n} {s if n == 1 else p}"
 def conta(sid): return sum(1 for a in A if a["secao"] == sid) + (1 if sid == "formacao" else 0)
+def conta_art(sid): return sum(1 for a in A if a["secao"] == sid)
 def pag_artigo(a): return f"artigo-{a['slug']}.html"
 def pag_secao(sid): return f"secao-{sid}.html"
 def norm(s): return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower()
@@ -103,7 +104,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 <main id="app">
 {corpo}
 </main>
-<footer><div class="wrap"><div class="rod"><img src="media/logo-96.png" alt="Logotipo Serras &amp; Formas" width="64" height="64"><div><b>Serras &amp; Formas</b><small>Marcenaria • Projetos • Técnicas · Petrópolis, Serra Fluminense</small><small>Um projeto pessoal de compartilhamento de conhecimento, por</small>{ASSINATURA}</div></div><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span></div></footer>
+<footer><div class="wrap"><div class="rod"><img src="media/logo-96.png" alt="Logotipo Serras &amp; Formas" width="64" height="64"><div><b>Serras &amp; Formas</b><small>Marcenaria · Projetos · Técnicas · Petrópolis, Serra Fluminense</small><small>Um projeto pessoal de compartilhamento de conhecimento, por</small>{ASSINATURA}</div></div><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span></div></footer>
 </body>
 </html>
 """
@@ -173,14 +174,14 @@ def foto_de(a):
     return next((u for u in imgs if not u.lower().endswith(".png")), imgs[0] if imgs else "media/pedra-itaipava.webp")
 # ---- início (estrutura "portal por assunto", dez/2026) ----
 CARTA = [
- "Já procurou como afiar um formão, regular uma plaina ou escolher a lixa certa e só encontrou respostas em inglês, dispersas em vídeos soltos? O melhor da marcenaria repousa em livros, manuais e revistas de outros idiomas.",
- "Por isso criei o Serras &amp; Formas: guias práticos, projetos, estudos de ferramentas e traduções comentadas, em português e sempre com as fontes. Sou um entusiasta com uma pequena oficina na serra de Petrópolis, não um profissional, e anoto com rigor o que aprendo para que a sua próxima peça saia melhor.",
+ "Já procurou como afiar um formão, regular uma plaina ou escolher a lixa certa e só encontrou respostas em inglês, dispersas em vídeos soltos? Boa parte do melhor da marcenaria está em livros, manuais e revistas de outras línguas.",
+ "Por isso criei o Serras &amp; Formas: guias práticos, projetos, estudos de ferramentas e resumos comentados de textos de outras línguas, em português e sempre com as fontes. Sou um entusiasta com uma pequena oficina na serra de Petrópolis, não um profissional, e anoto com rigor o que aprendo para que a sua próxima peça saia melhor.",
 ]
 MOSAICO = [  # (seção, imagem, resumo curto, estilo extra da imagem)
  ("oficina", "media/oficina-vista-fundo.webp", "Layout, bancada, organização", ""),
  ("ferramentas", "media/plaina-stanley-morito.webp", "Plainas, formões, graminhos", "object-position:center 40%"),
- ("maquinas", "media/guias-serra-frente.jpg", "Serra de fita, regulagens", ""),
- ("encaixes", "media/cunhas-espiga-passante.webp", "Espiga, furo, rabo de andorinha", "object-position:center 55%"),
+ ("maquinas", "media/serra-de-fita-harvey-frente.webp", "Serra de fita, regulagens", ""),
+ ("encaixes", "media/sf-tupia-fresas-gabarito.webp", "Espiga e furo, plaina, curvas", ""),
  ("madeiras", "media/madeiras-secao-tronco.svg", "Escolher, secar, armazenar", "object-fit:contain;object-position:center 18%;background:#1b4136"),
  ("afiacao", "media/gabarito-veritas-mk2.webp", "Pedras, ângulos e escolas", ""),
  ("acabamento", "media/maquete-graos-lixa.webp", "Lixas, óleos e sequências", ""),
@@ -188,14 +189,14 @@ MOSAICO = [  # (seção, imagem, resumo curto, estilo extra da imagem)
 ]
 LER = ["mestres", "historia", "formacao", "traducoes", "glossario"]
 LER_DESC = {"mestres": "Perfis de marceneiros, autores e livros", "historia": "Design, ferramentas e tradições",
-            "formacao": "Escolas presenciais no Brasil e no mundo", "traducoes": "Textos clássicos em português",
+            "formacao": "Escolas presenciais no Brasil e no mundo", "traducoes": "Textos clássicos resumidos e comentados",
             "glossario": "Vocabulário português–inglês"}
 def tile(sid, img, res, est, grande=False):
     n = conta(sid)
-    return (f'<a href="{pag_secao(sid)}"{" class=\"grande\"" if grande else ""}><img src="{img}" alt="{e(SEC[sid][1])}: {e(res)}" loading="eager"{f" style=\"{est}\"" if est else ""}>'
+    return (f'<a href="{pag_secao(sid)}"{" class=\"grande\"" if grande else ""}><img src="{img}" alt="" loading="eager"{f" style=\"{est}\"" if est else ""}>'
             f'<div><h3>{SEC[sid][1]}</h3><span>{plural(n, "artigo", "artigos")} · {res}</span></div></a>')
 mosaico = "".join(tile(*m, grande=(i == 0)) for i, m in enumerate(MOSAICO))
-mosaico += ('<a href="biblioteca.html" class="todos"><img src="media/estojo-formoes-narex.webp" alt="Estojo com jogo de formões" style="object-position:left 40%">'
+mosaico += ('<a href="biblioteca.html" class="todos"><img src="media/jogo-de-formoes.svg" alt="Desenho de um jogo de formões, de 6 a 32 mm" style="object-fit:contain;background:#c9a35c">'
             f'<div><h3>Todos os {len(SECOES)} assuntos →</h3><span>Biblioteca completa</span></div></a>')
 def cartao_artigo(a, resumo=True):
     p = f"<p>{e(a['resumo'][:130].rsplit(' ', 1)[0])}…</p>" if resumo and len(a["resumo"]) > 130 else (f"<p>{e(a['resumo'])}</p>" if resumo else "")
@@ -210,10 +211,10 @@ escolas_li = "".join(f'<li><a href="{e(x["u"]) if x["u"] else "escolas.html"}"{"
 inicio = f"""<section class="portal">
  <div class="esq"><span class="eyebrow">Biblioteca de marcenaria em português</span>
   <h1>Do tronco à peça fina: aprenda a técnica, escolha o assunto.</h1>
-  <p class="sub">Guias, ferramentas, encaixes, madeiras e os grandes mestres, escritos numa pequena oficina na serra de Petrópolis, sempre com as fontes.</p>
+  <p class="sub">Guias sobre ferramentas, encaixes, madeiras e os grandes mestres, escritos numa pequena oficina na serra de Petrópolis, sempre com as fontes.</p>
   <form class="busca" role="search" action="biblioteca.html" method="get"><svg aria-hidden="true"><use href="#lupa"/></svg><label class="sr" for="q-inicio">Buscar no acervo</label><input id="q-inicio" name="q" type="search" placeholder="O que você quer aprender? Afiação, plaina, encaixe…" autocomplete="off"></form>
   <figure class="mestre"><img src="media/morito-curso-capa.jpg" alt="O autor com o mestre Morito Ebine" width="901" height="901">
-   <figcaption><p><b>Com o mestre Morito Ebine</b>, no curso da mini cadeira. Aqui eu registro o que aprendo com quem ensina de verdade.</p>
+   <figcaption><p><b>Com o mestre Morito Ebine</b>, no curso da mini cadeira. Aqui eu registro o que aprendo com os mestres.</p>
    <div class="nums"><div><b>{len(A)}</b><span>artigos</span></div><div><b>{len(SECOES)}</b><span>assuntos</span></div><div><b>{len(ESCOLAS)}</b><span>escolas no Brasil</span></div></div></figcaption></figure>
  </div>
  <nav class="mosaico" aria-label="Assuntos">{mosaico}</nav>
@@ -226,7 +227,7 @@ inicio = f"""<section class="portal">
 
 <section class="faixa-inicio" style="padding-top:0"><div class="wrap">
  <div class="tb"><div><span class="eyebrow">Para ler e aprender</span><h2>Além da bancada</h2></div><a href="referencias.html">Referências: canais, sites e livros →</a></div>
- <div class="ler">{"".join(f'<a href="{pag_secao(s)}"><b>{plural(conta(s), "artigo", "artigos")}</b><h3>{SEC[s][1]}</h3><p>{LER_DESC[s]}</p></a>' for s in LER)}</div>
+ <div class="ler">{"".join(f'<a href="{pag_secao(s)}"><b>{plural(conta_art(s), "artigo", "artigos")}</b><h3>{SEC[s][1]}</h3><p>{LER_DESC[s]}</p></a>' for s in LER)}</div>
 </div></section>
 
 <section class="carta-serra" id="sobre"><div class="wrap">
@@ -255,7 +256,7 @@ inicio = f"""<section class="portal">
 <section class="band seguranca" id="seguranca"><div class="wrap">
 <span class="eyebrow">Antes de começar</span><h2>Segurança em primeiro lugar</h2>
 <p>A lâmina que corta a madeira não distingue a fibra do dedo. Este site não substitui cursos, manuais nem a orientação de profissionais. Antes de ligar uma máquina, faça um curso e use proteção.</p>
-<p class="creditos-inicio">Fotos do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica. Gabarito Veritas Mk.II: Lee Valley Tools.</p>
+<p class="creditos-inicio">Fotos do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica. Gabarito Veritas Mk.II: Lee Valley Tools. Tábuas empilhadas: Shixart1985, CC BY 2.0.</p>
 </div></section>"""
 
 LD_SITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "Serras & Formas", "url": DOM.rstrip("/") + "/", "inLanguage": "pt-BR",
@@ -301,7 +302,7 @@ for sid, nome, desc in SECOES:
     corpo = f'<div class="wrap"><div class="cabeca"><div class="trilha"><a href="biblioteca.html">Biblioteca</a> / Seção</div><h1>{nome}</h1><p>{desc}</p></div>'
     extra = ""
     if sid == "formacao":
-        extra = f'<li data-s="formacao"><a href="escolas.html"><h3>Escolas de marcenaria no Brasil</h3><p>Mestres e escolas brasileiras com cursos presenciais: {len(ESCOLAS)} endereços, de Cruzeiro (SP) a Nova Friburgo (RJ) e Campo Alegre (SC). Lista completa, separada por estado.</p><span class="meta"><b>Formação</b>Lista por estado</span></a></li>'
+        extra = f'<li data-s="formacao"><a href="escolas.html"><h3>Escolas de marcenaria no Brasil</h3><p>Mestres e escolas brasileiras com cursos presenciais: {len(ESCOLAS)} endereços, de Porto Alegre (RS) a Nova Friburgo (RJ). Lista completa, separada por estado.</p><span class="meta"><b>Formação</b>Lista por estado</span></a></li>'
     corpo += (f'<p class="contagem">{plural(len(lista) + (1 if extra else 0),"item","itens") if extra else plural(len(lista),"artigo","artigos")}</p><ul class="lista">{extra}{"".join(item_lista(a) for a in lista)}</ul>' if lista
               else '<div class="vazio">Esta seção ainda não tem artigos. Os primeiros chegam em breve.</div>') + "</div>"
     lds = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -386,7 +387,7 @@ def onde2(it):
     u = it.get("u") or ""
     return "Neste site" if u and not u.startswith("http") else onde(it)
 total = sum(len(p["itens"]) for p in R)
-refs = f'<div class="wrap"><div class="cabeca"><h1>Referências</h1><p>{total} canais, sites, cursos online, livros, revistas e lojas de {len(R)} países, comentados em português. Aqui está o que se aprende pela tela ou pelo papel, à espera da bancada. Para ter aula presencial, veja <a href="escolas.html">Escolas e cursos</a>. Uma seleção maior de sites, por língua, está em <a href="artigo-sites-de-marcenaria-pelo-mundo.html">Sites de marcenaria pelo mundo</a>.</p></div>'
+refs = f'<div class="wrap"><div class="cabeca"><h1>Referências</h1><p>{total} canais, sites, cursos online, livros, revistas e lojas de mais de dez países, comentados em português. Aqui está o que se aprende pela tela ou pelo papel, à espera da bancada. Para ter aula presencial, veja <a href="escolas.html">Escolas e cursos</a>. Uma seleção maior de sites, por língua, está em <a href="artigo-sites-de-marcenaria-pelo-mundo.html">Sites de marcenaria pelo mundo</a>.</p></div>'
 refs += '<div class="paises claro" style="margin-bottom:12px">' + "".join(f'<a href="#{cid}">{cn}</a>' for cid, cn, _, tps in CATS if any(it["tipo"] in tps for p in R for it in p["itens"])) + "</div>"
 for cid, cn, cd, tps in CATS:
     grupos = [(p, [it for it in p["itens"] if it["tipo"] in tps]) for p in R]
@@ -438,7 +439,7 @@ fab = f"""<div class="wrap"><div class="cabeca"><h1>Fabricantes e lojas de marce
 <p>Por trás de cada boa ferramenta há uma mão que temperou o aço, afiou o fio e ajustou a sola. Este guia reúne {nf} marcas de {len(FAB)} países: do artesão paraibano que faz uma plaina por vez às fábricas que abastecem o mundo, das serras de fita de ferro fundido aos serrotes japoneses de puxar.</p></div>
 <div class="guia-fab">
 <p>A marcenaria brasileira sempre conviveu com dois mundos. De um lado, as ferramentas de loja de ferragens, fáceis de achar e às vezes boas. Do outro, as marcas que a gente só conhecia por revista estrangeira e que hoje chegam por importação. Entre os dois, há uma história nacional que vale lembrar: a Invicta, de Limeira, já foi a maior fabricante de máquinas para madeira da América do Sul, e suas serras de fita de ferro fundido ainda trabalham em muita marcenaria do interior.</p>
-<p><strong>Como ler este guia.</strong> As marcas estão separadas por país e, dentro de cada país, por tipo: <em>grandes fabricantes</em> de ferramentas elétricas e de uso geral; <em>ferramentas manuais finas</em> (plainas, formões, serrotes, instrumentos de marcação e pedras de afiar); <em>artesãos</em>; <em>máquinas e serras de fita</em>; <em>chaves e ferramentas de aperto</em>; <em>marcas históricas</em>, que já não existem ou mudaram de dono mas seguem vivas no mercado de usados; e <em>lojas</em>. Cada cartão leva ao site oficial quando há um.</p>
+<p><strong>Como ler este guia.</strong> As marcas estão separadas por país e, dentro de cada país, por tipo: <em>grandes fabricantes</em> de ferramentas elétricas e de uso geral; <em>ferramentas manuais finas</em> (plainas, formões, serrotes, instrumentos de marcação e pedras de afiar); <em>artesãos</em>; <em>máquinas e serras de fita</em>; <em>ferramentas de corte para máquinas</em> (discos, fresas e facas); <em>chaves e ferramentas de aperto</em>; <em>marcas históricas</em>, que já não existem ou mudaram de dono mas seguem vivas no mercado de usados; e <em>lojas</em>. Cada cartão leva ao site oficial quando há um.</p>
 <p><strong>Para quem está começando.</strong> Não é preciso comprar o topo de linha. Um jogo de formões Narex, uma plaina Stanley antiga bem regulada, um serrote japonês de lâmina trocável e uma boa pedra de afiar fazem quase tudo. As marcas caras pagam a si mesmas no conforto e no acabamento, não na possibilidade de fazer um bom móvel.</p>
 <p class="guia-tipos">""" + " · ".join(f"{c}: {cc[c]}" for c in ORDEM_CAT if cc[c]) + """</p>
 <p class="guia-nota">Este guia é independente: nenhuma marca pagou para aparecer, e não há links de afiliado. Informações conferidas em dezembro de 2026; preços e linhas mudam, então confirme no site de cada fabricante.</p>
@@ -466,7 +467,9 @@ w("galeria.html", pagina("galeria.html", "Galeria — Serras & Formas", "Fotos d
 
 # ---- 404, robots e sitemap ----
 w("404.html", pagina("404.html", "Página não encontrada — Serras & Formas", "Página não encontrada.",
-  '<div class="wrap"><div class="cabeca"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. <a href="biblioteca.html" style="color:var(--mata)">Voltar à biblioteca</a>.</p></div></div>'))
+  '<div class="wrap"><div class="cabeca"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. <a href="biblioteca.html" style="color:var(--mata)">Voltar à biblioteca</a>.</p></div></div>')
+  .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">', 1)
+  .replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"', 1))
 paginas = ["", "biblioteca.html", "referencias.html", "escolas.html", "fabricantes.html", "galeria.html"] + [pag_secao(s[0]) for s in SECOES] + [pag_artigo(a) for a in A]
 base = DOM.rstrip("/") + "/"
 DATA_PAG = {pag_artigo(a): a["data"] for a in A}

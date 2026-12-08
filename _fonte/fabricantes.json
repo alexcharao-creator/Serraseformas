@@ -127,14 +127,14 @@
     "n": "Silmar Rodrigues",
     "local": "Puxinanã, PB",
     "faz": "Plainas de madeira, brunidores, martelos de ajuste, facas de marcação",
-    "d": "No interior da Paraíba, um artesão dá forma à madeira e ao metal. Suas plainas block, mini block e as equivalentes às nº 3 e nº 4, em jatobá (<em>Hymenaea courbaril</em>), são vendidas na RMW Tools.",
+    "d": "No interior da Paraíba, um artesão dá forma à madeira e ao metal. Suas plainas de topo (a comum e a mini) e as equivalentes às nº 3 e nº 4, em jatobá (<em>Hymenaea courbaril</em>), são vendidas na RMW Tools.",
     "u": "",
     "cat": "Artesãos"
    },
    {
     "n": "RMW Tools — Ricardo Morcegão Woodworking",
     "local": "São Paulo, SP",
-    "faz": "Plainas, router plane, shoulder plane, graminho de roda, morsas",
+    "faz": "Plainas, guilherme, plaina de fundo, graminho de roda, morsas",
     "d": "Ricardo Morcegão se apresenta como fabricante de ferramentas e organizador da MEGA Feira de Hobbismo. A loja é uma vitrine do trabalho manual brasileiro: reúne as ferramentas dele e as de outros artesãos.",
     "u": "https://www.rmwtools.com.br",
     "cat": "Artesãos"
@@ -211,7 +211,7 @@
     "n": "Stanley",
     "local": "New Britain, Connecticut",
     "faz": "Plainas, formões, trenas, esquadros",
-    "d": "Fundada em 1843, deu ao mundo a plaina de ferro moderna, com o sistema Bailey numerado de 1 a 8. As Stanley antigas continuam entre as plainas mais usadas e restauradas do mundo.",
+    "d": "Fundada em 1843 em New Britain. A plaina de ferro moderna veio da Stanley Rule & Level, que em 1869 comprou as patentes de Leonard Bailey e fabricou as plainas numeradas de 1 a 8; as duas empresas se uniram em 1920. As Stanley antigas continuam entre as plainas mais usadas e restauradas do mundo.",
     "u": "https://www.stanleytools.com/",
     "cat": "Grandes fabricantes"
    },
@@ -243,7 +243,7 @@
     "n": "Delta Machinery",
     "local": "Estados Unidos",
     "faz": "Serras de bancada, serras de fita, tornos",
-    "d": "Nascida em Milwaukee, passou à Rockwell em 1945, à Pentair em 1981 e à Black & Decker em 2004. As Delta e Rockwell antigas são clássicos das oficinas americanas.",
+    "d": "Nascida em Milwaukee, passou à Rockwell em 1945, à Pentair em 1981, à Black & Decker em 2004 e, em 2011, à taiwanesa Chang Type Industrial. As Delta e Rockwell antigas são clássicos das oficinas americanas.",
     "u": "https://www.deltamachinery.com/",
     "cat": "Máquinas e serras de fita"
    },
@@ -297,9 +297,9 @@
    },
    {
     "n": "Harvey Industries",
-    "local": "Califórnia",
+    "local": "Nanjing, China (escritório na Califórnia)",
     "faz": "Serras de fita e de bancada (linhas Alpha e Ambassador)",
-    "d": "Passou duas décadas fabricando máquinas para outras marcas antes de lançar a linha própria Ambassador, em 2020, com uma serra de fita de 14 polegadas. É também a dona da Bridge City Tool Works.",
+    "d": "Fundada em 1999 em Nanjing, na China, passou duas décadas fabricando máquinas para outras marcas na América do Norte, enquanto no resto do mundo vendia com o próprio nome (a serra dos artigos de Máquinas é uma HW616 de 2011). Nos EUA, lançou a linha Ambassador em 2020, com uma serra de fita de 14 polegadas. É também a dona da Bridge City Tool Works.",
     "u": "https://www.harveywoodworking.com/",
     "cat": "Máquinas e serras de fita"
    },
@@ -465,7 +465,7 @@
     "n": "Veritas (Lee Valley)",
     "local": "Ottawa, Ontário",
     "faz": "Plainas, serrotes, formões, graminhos, afiação",
-    "d": "A marca de ferramentas da Lee Valley, fundada por Leonard Lee em 1978, onde a engenharia encontra a tradição. As plainas Veritas são feitas no Canadá, muitas com lâminas do aço PM-V11, desenvolvido pela própria empresa.",
+    "d": "A marca de ferramentas da Lee Valley (que Leonard Lee fundou em 1978), criada em 1985, onde a engenharia encontra a tradição. As plainas Veritas são feitas no Canadá, muitas com lâminas do aço PM-V11, desenvolvido pela própria empresa.",
     "u": "https://www.leevalley.com/en-ca/shop/tools/hand-tools",
     "cat": "Ferramentas manuais finas"
    },
@@ -597,7 +597,7 @@
     "n": "E.C. Emmerich (ECE)",
     "local": "Remscheid",
     "faz": "Plainas de madeira",
-    "d": "Fundada em 1852 pelo mestre marceneiro Friedrich-Wilhelm Emmerich, mantém viva a tradição alemã das plainas de madeira com chifre na frente, e criou o ajuste Primus em 1950.",
+    "d": "Fundada em 1852 em Remscheid, mantém viva a tradição alemã das plainas de madeira com chifre na frente, e criou o ajuste Primus em 1950.",
     "u": "https://www.ecemmerich.de/",
     "cat": "Ferramentas manuais finas"
    },
@@ -626,10 +626,10 @@
     "cat": "Lojas"
    },
    {
-    "n": "Fine Tools (fabrica a Juuma)",
+    "n": "Fine Tools (marca própria Juuma)",
     "local": "Berlim",
-    "faz": "Plainas Juuma: de bancada nº 4 a 7, bevel-up e block de ferro e de bronze",
-    "d": "A Dieter Schmid Werkzeuge, de Berlim, mais conhecida como Fine Tools, tem a Juuma como marca própria de plainas. As de bancada seguem os melhores modelos americanos da primeira metade do século XX, com lâminas de aço carbono T10 a 61–63 HRC, num meio-termo de preço entre as plainas básicas e as premium.",
+    "faz": "Plainas Juuma: de bancada nº 4 a 7, de bisel para cima e de topo, de ferro e de bronze",
+    "d": "A Dieter Schmid Werkzeuge, de Berlim, mais conhecida como Fine Tools, tem a Juuma como marca própria de plainas, feitas na China. As de bancada seguem os melhores modelos americanos da primeira metade do século XX, com lâminas de aço carbono T10 a 61–63 HRC, num meio-termo de preço entre as plainas básicas e as premium.",
     "u": "https://www.fine-tools.com/",
     "cat": "Lojas"
    },

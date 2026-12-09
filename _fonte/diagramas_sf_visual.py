@@ -2672,6 +2672,355 @@ DIAGRAMAS_MD = {
 }
 
 
+
+# ---------- Martelo de madeira inspirado no Zen-Wu F-4 (Projetos, 9/12/2026) ----------
+IPE = "#7b6544"; IPE_LINE = "#56462e"; GUA = "#eedfb4"; GUA_LINE = "#b49f6a"; ROX = "#7c3d5a"
+
+
+def mt_veios_h(x, y, w, h, n=5, cor=None, sw=1):
+    """Veios horizontais, levemente ondulados, dentro de um retângulo."""
+    cor = cor or IPE_LINE
+    g = ""
+    for i in range(n):
+        yy = y + h * (i + 0.5) / n
+        a = 1.6 if i % 2 else -1.4
+        g += p(f"M{x+3:.1f} {yy:.1f} Q{x+w*0.3:.1f} {yy+a:.1f} {x+w*0.5:.1f} {yy:.1f} T{x+w-3:.1f} {yy:.1f}", stroke=cor, sw=sw)
+    return g
+
+
+def mt_cabeca_lado(x, y, w, h, ch=4, abaulada=True, veios=5):
+    """Cabeça vista de lado (eixo na horizontal): faces nas pontas, chanfros nos cantos."""
+    bul = 3 if abaulada else 0
+    d = (f"M{x+ch} {y} L{x+w-ch} {y} L{x+w} {y+ch} L{x+w} {y+h-ch} L{x+w-ch} {y+h} L{x+ch} {y+h} "
+         f"L{x} {y+h-ch} Q{x-bul} {y+h/2} {x} {y+ch} Z")
+    return p(d, fill=IPE, stroke=INK, sw=2) + mt_veios_h(x + 2, y + 2, w - 4, h - 4, veios, "#94805c")
+
+
+def mt_largura(u, tab):
+    for (u0, w0), (u1, w1) in zip(tab, tab[1:]):
+        if u0 <= u <= u1:
+            return w0 + (w1 - w0) * (u - u0) / (u1 - u0)
+    return tab[-1][1]
+
+
+def mt_cabo_vertical(cx, y0, y1, tab, desvio):
+    """Cabo pendurado, de y0 (pescoço) a y1 (ponta); a ponta se afasta 'desvio' px para a esquerda."""
+    pts_e, pts_d = [], []
+    for i in range(51):
+        u = i / 50
+        yy = y0 + (y1 - y0) * u
+        xc = cx - desvio * u * u
+        wd = mt_largura(u, tab)
+        pts_e.append((xc - wd / 2, yy)); pts_d.append((xc + wd / 2, yy))
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts_e + pts_d[::-1]) + " Z"
+    return d, pts_e, pts_d
+
+
+def mt_cabo_horizontal(x0, yc, x1, tab, desvio):
+    """Cabo deitado, do pescoço (x0) à ponta (x1); a ponta sobe 'desvio' px."""
+    pts_c, pts_b = [], []
+    for i in range(51):
+        u = i / 50
+        xx = x0 + (x1 - x0) * u
+        y = yc - desvio * u * u
+        wd = mt_largura(u, tab)
+        pts_c.append((xx, y - wd / 2)); pts_b.append((xx, y + wd / 2))
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts_c + pts_b[::-1]) + " Z"
+    return d, pts_c, pts_b
+
+
+def mt_cunha_perfil(x, ytop, comp, esp, fill=ROX):
+    """Cunha vista de lado: grossa em cima, ponta embaixo."""
+    return p(f"M{x-esp/2:.1f} {ytop} L{x+esp/2:.1f} {ytop} L{x+0.6:.1f} {ytop+comp} L{x-0.6:.1f} {ytop+comp} Z", fill=fill, stroke=INK, sw=1.5)
+
+
+def mt_octogono(cx, cy, lado, fill=GUA, stroke=INK, sw=2, rot=0):
+    a = lado / (1 + math.sqrt(2))  # lado do octógono inscrito no quadrado
+    R = a / (2 * math.sin(math.pi / 8))
+    pts = []
+    for k in range(8):
+        ang = math.pi / 8 + k * math.pi / 4 + rot
+        pts.append((cx + R * math.cos(ang), cy + R * math.sin(ang)))
+    return p("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z", fill=fill, stroke=stroke, sw=sw)
+
+
+def mt_poligono(cx, cy, R, n, fill=IPE, stroke=INK, sw=2, rot=0):
+    pts = [(cx + R * math.cos(rot + 2 * math.pi * k / n), cy + R * math.sin(rot + 2 * math.pi * k / n)) for k in range(n)]
+    return p("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z", fill=fill, stroke=stroke, sw=sw)
+
+
+def mt_pecas():
+    title = "As quatro peças do martelo"
+    s = 1.15
+    cx = 118
+    b = [t(20, 100, "Vista de lado, peças separadas", 13, fill=GREEN, anchor="start", italic=True)]
+    # cunhas
+    for dx in (-11, 11):
+        b.append(mt_cunha_perfil(cx + dx, 122, 36 * s, 8))
+    b.append(p(f"M{cx+20} 140 L208 140", stroke=RULE, sw=1.2))
+    b.append(t(214, 136, "2 cunhas · roxinho", 14, 600, anchor="start"))
+    b.append(t(214, 153, "(Peltogyne spp.), 36 mm", 12, anchor="start", italic=True))
+    # cabeça
+    hy = 182; hw = 80 * s; hh = 50 * s
+    b.append(mt_cabeca_lado(cx - hw / 2, hy, hw, hh))
+    b.append(p(f"M{cx-14:.1f} {hy} L{cx+14:.1f} {hy} L{cx+12:.1f} {hy+hh:.1f} L{cx-12:.1f} {hy+hh:.1f} Z", fill="none", stroke=CREAM, sw=1.6, extra=' stroke-dasharray="4 3"'))
+    b.append(t(cx - hw / 2 - 6, hy + hh + 16, "abaulada", 11, fill=GREEN))
+    b.append(t(cx + hw / 2 + 2, hy + hh + 16, "plana", 11, fill=GREEN))
+    b.append(p(f"M{cx+hw/2+4:.1f} {hy+20} L208 {hy+20}", stroke=RULE, sw=1.2))
+    b.append(t(214, hy + 16, "cabeça · ipê", 14, 600, anchor="start"))
+    b.append(t(214, hy + 33, "(Handroanthus spp.)", 12, anchor="start", italic=True))
+    b.append(t(214, hy + 50, "Ø 50 × 80 mm", 12, anchor="start"))
+    # cabo: espiga + corpo
+    ey = 270; ecomp = 54 * s; ew = 24 * s
+    b.append(r(cx - ew / 2, ey, ew, ecomp, fill=GUA, stroke=INK, sw=2, rx=1))
+    for dx in (-4.6, 4.6):
+        b.append(p(f"M{cx+dx:.1f} {ey} L{cx+dx:.1f} {ey+33*s:.1f}", stroke=INK, sw=1.4))
+    b.append(p(f"M{cx+ew/2+4:.1f} {ey+24} L208 {ey+24}", stroke=RULE, sw=1.2))
+    b.append(t(214, ey + 20, "espiga 24 × 12 mm", 14, 600, anchor="start"))
+    b.append(t(214, ey + 37, "com dois cortes de serra", 12, anchor="start", italic=True))
+    y0 = ey + ecomp; y1 = y0 + 246 * s
+    tab = [(0, 26 * s), (0.04, 25.5 * s), (0.17, 22 * s), (0.62, 28 * s), (0.8, 30 * s), (1, 30 * s)]
+    d, pe, pd = mt_cabo_vertical(cx, y0, y1, tab, 20 * s)
+    b.append(p(d, fill=GUA, stroke=INK, sw=2))
+    # oito faces na ponta: três faces à vista
+    i0 = 41
+    for (k, frac0, frac1, cor) in ((0, 0, 0.293, "#d9c38c"), (1, 0.293, 0.707, "#f6ebc9"), (2, 0.707, 1, "#e3d09e")):
+        pts = [(pe[i][0] + (pd[i][0] - pe[i][0]) * frac0, pe[i][1]) for i in range(i0, 51)]
+        pts2 = [(pe[i][0] + (pd[i][0] - pe[i][0]) * frac1, pe[i][1]) for i in range(i0, 51)][::-1]
+        b.append(p("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts + pts2) + " Z", fill=cor, stroke=GUA_LINE, sw=1))
+    b.append(p(d, fill="none", stroke=INK, sw=2))
+    b.append(p(f"M{cx:.1f} {y0} L{cx:.1f} {y1:.1f}", stroke=GREEN, sw=1, extra=' stroke-dasharray="3 5"'))
+    ym = y0 + 0.55 * (y1 - y0)
+    b.append(p(f"M{cx+22:.1f} {ym:.1f} L208 {ym:.1f}", stroke=RULE, sw=1.2))
+    b.append(t(214, ym - 4, "cabo · guatambu", 14, 600, anchor="start"))
+    b.append(t(214, ym + 13, "(Balfourodendron riedelianum)", 12, anchor="start", italic=True))
+    b.append(t(214, ym + 30, "levemente curvo", 12, anchor="start"))
+    yb = y1 - 26
+    b.append(p(f"M{pd[46][0]+4:.1f} {yb:.1f} L208 {yb:.1f}", stroke=RULE, sw=1.2))
+    b.append(t(214, yb + 4, "ponta em oito faces", 14, 600, anchor="start"))
+    b.append(linha_div(y1 + 18))
+    b.append(t(200, y1 + 44, "montado: 300 mm do pé à ponta do cabo", 13, 600, GREEN))
+    H = H_(int(y1 + 64), title)
+    return frame(title, H, "".join(b))[0]
+
+
+def mt_cabeca():
+    title = "A cabeça, de um bloco de ipê"
+    b = [t(20, 100, "1 · A fibra corre de face a face", 16, 600, anchor="start")]
+    s = 2.4
+    hw, hh = 80 * s, 50 * s
+    x0 = 200 - hw / 2; y0 = 136
+    b.append(mt_cabeca_lado(x0, y0, hw, hh, ch=7, veios=7))
+    # olho em leque: 24 mm embaixo, 28 mm em cima (só as paredes de topo abrem)
+    eb, et = 24 * s / 2, 28 * s / 2
+    b.append(p(f"M{200-et:.1f} {y0} L{200+et:.1f} {y0} L{200+eb:.1f} {y0+hh:.1f} L{200-eb:.1f} {y0+hh:.1f} Z", fill=BG, stroke=INK, sw=2))
+    b.append(t(200, y0 + hh / 2 + 4, "olho", 13, 600))
+    b.append(seta(200 - et - 34, y0 + 14, 200 - et - 4, y0 + 14, color=RED, sw=2, head=6))
+    b.append(seta(200 + et + 34, y0 + 14, 200 + et + 4, y0 + 14, color=RED, sw=2, head=6))
+    b.append(t(200, y0 + hh + 22, "o olho abre em leque: 24 mm embaixo, 28 em cima", 12.5, fill=RED))
+    b.append(t(x0 - 2, y0 - 8, "face abaulada", 12, 600, GREEN, anchor="start"))
+    b.append(t(x0 + hw + 2, y0 - 8, "face plana", 12, 600, GREEN, anchor="end"))
+    b.append(t(200, y0 + hh + 42, "as duas faces são topo de fibra: duras e fáceis de refazer", 12.5))
+    b.append(linha_div(y0 + hh + 60))
+    y2 = y0 + hh + 94
+    b.append(t(20, y2, "2 · Do quadrado ao redondo", 16, 600, anchor="start"))
+    yc = y2 + 62; R = 30
+    xs = (56, 152, 248, 344)
+    b.append(r(xs[0] - R, yc - R, 2 * R, 2 * R, fill=IPE, rx=1))
+    k = 2 * R * 0.2929
+    for (xa, ya, xb, yb) in ((xs[0] - R + k, yc - R, xs[0] - R, yc - R + k), (xs[0] + R - k, yc - R, xs[0] + R, yc - R + k),
+                             (xs[0] - R + k, yc + R, xs[0] - R, yc + R - k), (xs[0] + R - k, yc + R, xs[0] + R, yc + R - k)):
+        b.append(p(f"M{xa:.1f} {ya:.1f} L{xb:.1f} {yb:.1f}", stroke=PALE, sw=1.6, extra=' stroke-dasharray="3 3"'))
+    b.append(mt_octogono(xs[1], yc, 2 * R, fill=IPE))
+    b.append(mt_poligono(xs[2], yc, R * 1.012, 16, rot=math.pi / 16))
+    b.append(c(xs[3], yc, R, fill=IPE))
+    for xa in xs[:3]:
+        b.append(seta(xa + R + 6, yc, xa + 96 - R - 6, yc, color=GREEN, sw=2, head=5))
+    for xa, n in zip(xs, ("quadrado", "8 faces", "16 faces", "redondo")):
+        b.append(t(xa, yc + R + 20, n, 12.5, 600))
+    b.append(t(200, yc + R + 50, "marque a 14,6 mm de cada canto (29% do lado)", 12.5, fill=GREEN))
+    b.append(t(200, yc + R + 68, "e aplaine as quinas; depois, as quinas das quinas", 12.5, fill=GREEN))
+    b.append(linha_div(yc + R + 88))
+    y3 = yc + R + 108
+    b.append(r(20, y3, 360, 52, fill=CREAM, stroke=RULE, sw=1.2, rx=4))
+    b.append(t(200, y3 + 21, "abra o olho com o bloco ainda quadrado:", 13.5, 600))
+    b.append(t(200, y3 + 39, "fica fácil de prender, medir e esquadrejar", 13))
+    H = H_(int(y3 + 76), title)
+    return frame(title, H, "".join(b))[0]
+
+
+def mt_cabo():
+    title = "O cabo: curva, anéis e oito faces"
+    b = [t(20, 100, "1 · A curva e a fibra", 16, 600, anchor="start")]
+    s = 1.06
+    # cabeça em uso: face plana para baixo
+    hx, hy = 28, 112
+    hw, hh = 50 * s, 80 * s
+    b.append(p(f"M{hx+3} {hy} L{hx+hw-3} {hy} L{hx+hw} {hy+3} L{hx+hw} {hy+hh-3} L{hx+hw-3} {hy+hh} L{hx+3} {hy+hh} L{hx} {hy+hh-3} L{hx} {hy+3} Z", fill=IPE, stroke=INK, sw=2))
+    for i in range(4):
+        xx = hx + hw * (i + 0.5) / 4
+        b.append(p(f"M{xx:.1f} {hy+4} L{xx:.1f} {hy+hh-4}", stroke="#94805c", sw=1))
+    yc = hy + hh / 2
+    x0 = hx + hw; x1 = x0 + 246 * s
+    tab = [(0, 26 * s), (0.04, 25.5 * s), (0.17, 22 * s), (0.62, 28 * s), (1, 30 * s)]
+    d, pc, pb = mt_cabo_horizontal(x0, yc, x1, tab, 20 * s)
+    b.append(p(d, fill=GUA, stroke=INK, sw=2))
+    # fibra reta, paralela ao pescoço: some pela borda de baixo perto da ponta
+    for j, off in enumerate((-7, -2.5, 2, 6.5)):
+        yy = yc + off
+        pts = []
+        for i in range(51):
+            xx, ytop = pc[i]; ybot = pb[i][1]
+            if ytop + 1 < yy < ybot - 1:
+                pts.append((xx, yy))
+            elif pts:
+                break
+        if len(pts) > 1:
+            b.append(p(f"M{pts[0][0]:.1f} {yy:.1f} L{pts[-1][0]:.1f} {yy:.1f}", stroke=GUA_LINE, sw=1.2))
+    b.append(p(f"M{x0} {yc} L{x1+6:.1f} {yc}", stroke=GREEN, sw=1, extra=' stroke-dasharray="3 5"'))
+    b.append(seta(x1 - 4, yc - 2, x1 - 4, yc - 20 * s + 3, color=RED, sw=1.8, head=5))
+    b.append(t(x1 - 10, yc + 18, "≈ 20 mm", 12, 600, RED, anchor="end"))
+    b.append(seta(hx + hw / 2, hy + hh + 6, hx + hw / 2, hy + hh + 26, color=GREEN, sw=2.2, head=6))
+    b.append(t(hx + hw / 2 + 10, hy + hh + 22, "golpe", 12, 600, GREEN, anchor="start"))
+    b.append(t(200, hy + hh + 50, "fibra paralela ao pescoço, onde o cabo quebra;", 12.5))
+    b.append(t(200, hy + hh + 68, "ela sai pela borda só na ponta, grossa e folgada", 12.5))
+    b.append(linha_div(hy + hh + 88))
+    y2 = hy + hh + 122
+    b.append(t(20, y2, "2 · Os anéis no sentido do golpe", 16, 600, anchor="start"))
+    yo = y2 + 70
+    for (xo, certo) in ((110, True), (290, False)):
+        b.append(f'<ellipse cx="{xo}" cy="{yo}" rx="34" ry="46" fill="{GUA}" stroke="{INK}" stroke-width="2"/>')
+        for k in range(-3, 4):
+            if certo:
+                xx = xo + k * 9
+                hlf = 46 * math.sqrt(max(0, 1 - ((xx - xo) / 34) ** 2)) - 2
+                b.append(p(f"M{xx:.1f} {yo-hlf:.1f} Q{xx+3:.1f} {yo} {xx:.1f} {yo+hlf:.1f}", stroke=GUA_LINE, sw=1.3))
+            else:
+                yy = yo + k * 11
+                hlf = 34 * math.sqrt(max(0, 1 - ((yy - yo) / 46) ** 2)) - 2
+                b.append(p(f"M{xo-hlf:.1f} {yy:.1f} Q{xo} {yy+3:.1f} {xo+hlf:.1f} {yy:.1f}", stroke=GUA_LINE, sw=1.3))
+        b.append(seta(xo + 52, yo - 30, xo + 52, yo + 30, color=GREEN, sw=2, head=6))
+        b.append(t(xo, yo + 70, "certo" if certo else "evite", 14, 600, GREEN if certo else RED))
+    b.append(t(200, yo + 94, "a seta é o golpe; os anéis correm com ele", 12.5))
+    b.append(linha_div(yo + 114))
+    y3 = yo + 148
+    b.append(t(20, y3, "3 · Oito faces na ponta", 16, 600, anchor="start"))
+    yq = y3 + 66; L = 84
+    b.append(r(110 - L / 2, yq - L / 2, L, L, fill=GUA, rx=1))
+    k = L * 0.2929
+    for (xa, ya, xb, yb) in ((110 - L / 2 + k, yq - L / 2, 110 - L / 2, yq - L / 2 + k), (110 + L / 2 - k, yq - L / 2, 110 + L / 2, yq - L / 2 + k),
+                             (110 - L / 2 + k, yq + L / 2, 110 - L / 2, yq + L / 2 - k), (110 + L / 2 - k, yq + L / 2, 110 + L / 2, yq + L / 2 - k)):
+        b.append(p(f"M{xa:.1f} {ya:.1f} L{xb:.1f} {yb:.1f}", stroke=RED, sw=1.8, extra=' stroke-dasharray="4 3"'))
+    b.append(t(110 - L / 2 + k / 2, yq - L / 2 - 8, "8,8", 11.5, 600, RED))
+    b.append(t(110, yq - L / 2 - 8, "12,4", 11.5, 600, INK))
+    b.append(t(110 + L / 2 - k / 2, yq - L / 2 - 8, "8,8", 11.5, 600, RED))
+    b.append(seta(166, yq, 222, yq, color=GREEN, sw=2, head=6))
+    b.append(mt_octogono(290, yq, L))
+    b.append(p(f"M{290-L*0.207:.1f} {yq+L/2:.1f} L{290+L*0.207:.1f} {yq+L/2:.1f}", stroke=RED, sw=4))
+    b.append(t(290, yq + L / 2 + 20, "esta face segue a face plana", 12, 600, RED))
+    b.append(t(200, yq + L / 2 + 48, "num quadrado de 30 mm, marque 8,8 mm a partir", 12.5))
+    b.append(t(200, yq + L / 2 + 66, "de cada canto: a mão acha a face sem olhar", 12.5))
+    H = H_(int(yq + L / 2 + 88), title)
+    return frame(title, H, "".join(b))[0]
+
+
+def mt_cunhas():
+    title = "Duas cunhas e um pé"
+    b = [t(20, 100, "1 · Vista de cima: abrir contra o topo", 16, 600, anchor="start")]
+    s = 1.85
+    hw, hh = 80 * s, 50 * s
+    yv = 126
+    for (x0, certo) in ((22, True), (378 - hw, False)):
+        b.append(r(x0, yv, hw, hh, fill=IPE, rx=3))
+        b.append(mt_veios_h(x0, yv, hw, hh, 6, "#94805c"))
+        xc = x0 + hw / 2; yc = yv + hh / 2
+        ew, et = 28 * s, 12 * s
+        b.append(r(xc - ew / 2, yc - et / 2, ew, et, fill=GUA, rx=1, sw=1.6))
+        if certo:
+            for dx in (-ew / 6, ew / 6):
+                b.append(r(xc + dx - 3, yc - et / 2, 6, et, fill=ROX, rx=0, sw=1.2))
+            b.append(seta(xc - ew / 2 - 2, yc, xc - ew / 2 - 22, yc, color=PALE, sw=2.4, head=6))
+            b.append(seta(xc + ew / 2 + 2, yc, xc + ew / 2 + 22, yc, color=PALE, sw=2.4, head=6))
+        else:
+            b.append(r(xc - ew / 2, yc - 3, ew, 6, fill=ROX, rx=0, sw=1.2))
+            b.append(seta(xc, yc - et / 2 - 1, xc, yc - et / 2 - 18, color=PALE, sw=2.4, head=6))
+            b.append(seta(xc, yc + et / 2 + 1, xc, yc + et / 2 + 18, color=PALE, sw=2.4, head=6))
+            b.append(p(f"M{x0+4:.1f} {yc-1:.1f} L{xc-ew/2-4:.1f} {yc+1:.1f} M{xc+ew/2+4:.1f} {yc+1:.1f} L{x0+hw-4:.1f} {yc-1:.1f}", stroke=RED, sw=2.4))
+        b.append(t(xc, yv + hh + 22, "certo" if certo else "errado", 14, 600, GREEN if certo else RED))
+        b.append(t(xc, yv + hh + 40, "abre contra o topo" if certo else "abre contra o fio", 12, fill=GREEN if certo else RED))
+        b.append(t(xc, yv + hh + 56, "e trava" if certo else "e racha a cabeça", 12, fill=GREEN if certo else RED))
+    b.append(linha_div(yv + hh + 76))
+    y2 = yv + hh + 110
+    b.append(t(20, y2, "2 · Em corte: a espiga vira rabo de andorinha", 16, 600, anchor="start"))
+    s2 = 2.6
+    ytop = y2 + 40; hh2 = 50 * s2
+    eb, et = 24 * s2 / 2, 28 * s2 / 2
+    xc = 200; ext = 24 * s2
+    # paredes da cabeça (corte)
+    b.append(p(f"M{xc-et-ext:.1f} {ytop} L{xc-et:.1f} {ytop} L{xc-eb:.1f} {ytop+hh2:.1f} L{xc-et-ext:.1f} {ytop+hh2:.1f} Z", fill=IPE, stroke=INK, sw=2))
+    b.append(p(f"M{xc+et+ext:.1f} {ytop} L{xc+et:.1f} {ytop} L{xc+eb:.1f} {ytop+hh2:.1f} L{xc+et+ext:.1f} {ytop+hh2:.1f} Z", fill=IPE, stroke=INK, sw=2))
+    for k in range(5):
+        yy = ytop + hh2 * (k + 0.5) / 5
+        b.append(p(f"M{xc-et-ext+4:.1f} {yy:.1f} L{xc-et-6+(et-eb)*(yy-ytop)/hh2:.1f} {yy:.1f}", stroke="#94805c", sw=1))
+        b.append(p(f"M{xc+et+6-(et-eb)*(yy-ytop)/hh2:.1f} {yy:.1f} L{xc+et+ext-4:.1f} {yy:.1f}", stroke="#94805c", sw=1))
+    # espiga aberta, saliente 4 mm, com o cabo continuando para baixo
+    sal = 4 * s2; prof = 33 * s2
+    b.append(p(f"M{xc-et:.1f} {ytop-sal:.1f} L{xc+et:.1f} {ytop-sal:.1f} L{xc+et:.1f} {ytop} L{xc+eb:.1f} {ytop+hh2:.1f} "
+               f"L{xc+eb+3:.1f} {ytop+hh2+4:.1f} L{xc+eb+3:.1f} {ytop+hh2+30:.1f} L{xc-eb-3:.1f} {ytop+hh2+30:.1f} "
+               f"L{xc-eb-3:.1f} {ytop+hh2+4:.1f} L{xc-eb:.1f} {ytop+hh2:.1f} L{xc-et:.1f} {ytop} Z", fill=GUA, stroke=INK, sw=2))
+    b.append(p(f"M{xc-eb-14:.1f} {ytop+hh2+30:.1f} L{xc+eb+14:.1f} {ytop+hh2+30:.1f}", stroke=BG, sw=6))
+    b.append(p(f"M{xc-eb-6:.1f} {ytop+hh2+27:.1f} q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0", stroke=INK, sw=1.4))
+    for dx in (-et / 3, et / 3):
+        b.append(p(f"M{xc+dx-4.5:.1f} {ytop-sal:.1f} L{xc+dx+4.5:.1f} {ytop-sal:.1f} L{xc+dx*0.8+0.8:.1f} {ytop-sal+prof:.1f} L{xc+dx*0.8-0.8:.1f} {ytop-sal+prof:.1f} Z", fill=ROX, stroke=INK, sw=1.4))
+    b.append(p(f"M{xc+et+ext+4:.1f} {ytop-sal:.1f} L{xc+et+ext+4:.1f} {ytop:.1f}", stroke=RED, sw=1.5))
+    b.append(t(xc + et + ext + 10, ytop - 1, "4 mm", 12, 600, RED, anchor="start"))
+    b.append(t(xc + et + ext + 10, ytop + hh2 / 2 - 6, "cabeça", 12, fill=GREEN, anchor="start"))
+    b.append(t(xc + et + ext + 10, ytop + hh2 / 2 + 10, "50 mm", 12, fill=GREEN, anchor="start"))
+    b.append(t(xc - et - ext - 8, ytop + prof / 2 - 6, "cortes até", 12, fill=GREEN, anchor="end"))
+    b.append(t(xc - et - ext - 8, ytop + prof / 2 + 10, "2/3 da altura", 12, fill=GREEN, anchor="end"))
+    yt = ytop + hh2 + 54
+    b.append(t(200, yt, "com as cunhas, a espiga fica mais larga em cima", 12.5))
+    b.append(t(200, yt + 18, "que embaixo: a cabeça não tem por onde sair", 12.5))
+    b.append(linha_div(yt + 38))
+    y3 = yt + 72
+    b.append(t(20, y3, "3 · O pé", 16, 600, anchor="start"))
+    sb = 1.5
+    hw3, hh3 = 80 * sb, 50 * sb
+    yb = y3 + 205
+    xh = 200 - hw3 / 2
+    yhead = yb - 4 * sb - hh3
+    ycut = yhead - 112
+    # cabo para cima, cortado
+    b.append(p(f"M{200-13*sb:.1f} {yhead:.1f} L{200-11*sb:.1f} {ycut+4:.1f} L{200+11*sb:.1f} {ycut-4:.1f} L{200+13*sb:.1f} {yhead:.1f} Z", fill=GUA, stroke=INK, sw=2))
+    b.append(p(f"M{200-11*sb-6:.1f} {ycut+6:.1f} L{200+11*sb+6:.1f} {ycut-6:.1f}", stroke=BG, sw=7))
+    b.append(p(f"M{200-11*sb-4:.1f} {ycut+3:.1f} L{200+11*sb+4:.1f} {ycut-7:.1f}", stroke=INK, sw=1.2, extra=' stroke-dasharray="3 3"'))
+    b.append(r(xh, yhead, hw3, hh3, fill=IPE, rx=4))
+    b.append(mt_veios_h(xh, yhead, hw3, hh3, 4, "#94805c"))
+    b.append(r(200 - 14 * sb, yb - 4 * sb, 28 * sb, 4 * sb, fill=GUA, rx=0, sw=1.4))
+    for dx in (-4.7 * sb, 4.7 * sb):
+        b.append(r(200 + dx - 2.2, yb - 4 * sb, 4.4, 4 * sb, fill=ROX, rx=0, sw=1))
+    b.append(p(f"M40 {yb} L360 {yb}", stroke=WOOD_LINE, sw=3))
+    yg = yb - 84 * sb
+    b.append(c(200, yg, 5, fill=RED, stroke=INK, sw=1.5))
+    b.append(p(f"M200 {yg+6:.1f} L200 {yb-8:.1f}", stroke=RED, sw=1.5, extra=' stroke-dasharray="3 3"'))
+    b.append(t(222, yg - 2, "centro de gravidade,", 12, 600, RED, anchor="start"))
+    b.append(t(222, yg + 14, "uns 3 cm acima da cabeça", 12, fill=RED, anchor="start"))
+    b.append(p(f"M{200+14*sb+6:.1f} {yb-3:.1f} L272 {yb-3:.1f} L280 {yb-16:.1f}", stroke=GREEN, sw=1.2))
+    b.append(t(284, yb - 14, "pé de 4 mm", 12, 600, GREEN, anchor="start"))
+    b.append(t(200, yb + 24, "pé plano e no esquadro com o cabo;", 12.5))
+    b.append(t(200, yb + 42, "com a cabeça leve, o centro sobe", 12.5))
+    b.append(t(200, yb + 60, "e um esbarrão de lado derruba", 12.5))
+    H = H_(int(yb + 82), title)
+    return frame(title, H, "".join(b))[0]
+
+
+DIAGRAMAS_MT = {
+    "mt-pecas": mt_pecas,
+    "mt-cabeca": mt_cabeca,
+    "mt-cabo": mt_cabo,
+    "mt-cunhas": mt_cunhas,
+}
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -2699,6 +3048,7 @@ DIAGRAMAS.update(DIAGRAMAS_TB)
 DIAGRAMAS.update(DIAGRAMAS_L7)
 DIAGRAMAS.update(DIAGRAMAS_L8)
 DIAGRAMAS.update(DIAGRAMAS_MD)
+DIAGRAMAS.update(DIAGRAMAS_MT)
 
 
 if __name__ == "__main__":

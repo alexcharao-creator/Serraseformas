@@ -7,7 +7,7 @@
 #   python3 _fonte/diagramas_sf_visual.py && python3 _fonte/gerar.py
 # O script troca só o <svg> dessas figuras; legendas e textos ficam como estão.
 # Cada função devolve o <svg> completo. Chave = data-sf-visual.
-import math, textwrap
+import math, re, textwrap
 
 INK = "#34463d"; GREEN = "#547963"; RED = "#a14c3c"; BG = "#faf8f3"; RULE = "#d8d5cb"
 STEEL = "#a8b4b5"; WOOD = "#c4a079"; WOOD_LINE = "#a78462"; CREAM = "#e9dfce"; PALE = "#efe0ad"
@@ -72,6 +72,45 @@ def frame(title, H, body, wrap=30):
 
 def H_(base, title, wrap=30):
     return base + 24 * (len(wrap_bal(title, wrap)) - 1)
+
+
+# ---------- Identidade Carvalho e Papel (Manual de Identidade Visual e Editorial v1.0, 8/12/2026) ----------
+# OBRIGATÓRIO para todo diagrama novo: use frame_cp() e estes tokens direto na fonte, sem verde nem dourado.
+# Fundo Papel; traço e texto em Grafite; rótulos e acentos em Nogueira; linhas e detalhes em Carvalho;
+# divisórias e áreas leves em Areia; peças de madeira em Madeira clara / Nogueira; metal em Aço.
+# Terracota fica reservada a medidas (cotas), ângulos e pontos críticos. Título em EB Garamond; o resto em Inter.
+PAPEL = "#fcfbf7"; AREIA = "#e7d8bf"; CARVALHO = "#c6a477"; NOGUEIRA = "#806044"; GRAFITE = "#292923"
+MADEIRA_CLARA = "#d6b68b"; ACO = "#cdd0cb"; TERRACOTA = "#a34e3c"
+FONTE_SANS = "Inter Variable, Inter, Arial, sans-serif"
+FONTE_SERIF = "EB Garamond Variable, EB Garamond, Georgia, serif"
+# cores dos auxiliares antigos (t, p, r, c, seta) → tokens da paleta
+CP_MAPA = {INK: GRAFITE, GREEN: NOGUEIRA, RED: TERRACOTA, BG: PAPEL, RULE: AREIA, STEEL: ACO,
+           WOOD: MADEIRA_CLARA, WOOD_LINE: CARVALHO, CREAM: AREIA, PALE: AREIA}
+
+
+def cp_cores(svg):
+    """Troca as cores antigas dos auxiliares pelos tokens Carvalho e Papel."""
+    return re.sub(r'(fill|stroke)="(#[0-9a-fA-F]{6})"', lambda m: f'{m.group(1)}="{CP_MAPA.get(m.group(2).lower(), m.group(2))}"', svg)
+
+
+def frame_cp(title, H, body, wrap=30, nota=None):
+    """Quadro da Biblioteca visual na identidade Carvalho e Papel (mesma diagramação de frame()).
+    'nota' sai à direita da marca: use nota="sem escala" nos esquemas novos que não seguem uma escala
+    declarada (manual, seção 8). Os do martelo ficaram sem a nota para não mudar o texto publicado."""
+    linhas = wrap_bal(title, wrap)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="{FONTE_SANS}" role="img" aria-label="{esc(title)}">',
+           f'<rect width="{W}" height="{H}" rx="8" fill="{PAPEL}"/>',
+           t(20, 26, "SERRAS & FORMAS  /  BIBLIOTECA VISUAL", 10.5, 600, NOGUEIRA, "start")]
+    if nota:
+        out.append(t(380, 26, nota, 10.5, 400, NOGUEIRA, "end"))
+    y = 52
+    for ln in linhas:
+        out.append(f'<text x="20" y="{y}" text-anchor="start" font-size="22" font-weight="500" fill="{GRAFITE}" font-family="{FONTE_SERIF}">{esc(ln)}</text>')
+        y += 24
+    out.append(p(f"M20 {y - 10} L380 {y - 10}", stroke=AREIA, sw=1))
+    out.append(f'<g transform="translate(0 {y - 76})">{cp_cores(body)}</g>')
+    out.append("</svg>")
+    return "".join(out), y - 76
 
 
 # ---------- plaina de bancada (frente à direita) ----------
@@ -2674,17 +2713,20 @@ DIAGRAMAS_MD = {
 
 
 # ---------- Martelo de madeira inspirado no Zen-Wu F-4 (Projetos, 9/12/2026) ----------
-IPE = "#7b6544"; IPE_LINE = "#56462e"; GUA = "#eedfb4"; GUA_LINE = "#b49f6a"; ROX = "#7c3d5a"
+# Identidade Carvalho e Papel (10/12/2026): ipê em Nogueira, guatambu em Madeira clara, cunhas de roxinho em Grafite;
+# veios em Carvalho (sobre o ipê) e Nogueira (sobre o guatambu), translúcidos. Terracota só em cotas e pontos críticos.
+IPE = NOGUEIRA; IPE_VEIO = CARVALHO; GUA = MADEIRA_CLARA; GUA_LINE = NOGUEIRA; ROX = GRAFITE
+VEIO = ' stroke-opacity=".6"'; VEIO_GUA = ' stroke-opacity=".9"'  # fibras e anéis do cabo são informação técnica: mais visíveis
 
 
 def mt_veios_h(x, y, w, h, n=5, cor=None, sw=1):
     """Veios horizontais, levemente ondulados, dentro de um retângulo."""
-    cor = cor or IPE_LINE
+    cor = cor or IPE_VEIO
     g = ""
     for i in range(n):
         yy = y + h * (i + 0.5) / n
         a = 1.6 if i % 2 else -1.4
-        g += p(f"M{x+3:.1f} {yy:.1f} Q{x+w*0.3:.1f} {yy+a:.1f} {x+w*0.5:.1f} {yy:.1f} T{x+w-3:.1f} {yy:.1f}", stroke=cor, sw=sw)
+        g += p(f"M{x+3:.1f} {yy:.1f} Q{x+w*0.3:.1f} {yy+a:.1f} {x+w*0.5:.1f} {yy:.1f} T{x+w-3:.1f} {yy:.1f}", stroke=cor, sw=sw, extra=VEIO)
     return g
 
 
@@ -2693,7 +2735,7 @@ def mt_cabeca_lado(x, y, w, h, ch=4, abaulada=True, veios=5):
     bul = 3 if abaulada else 0
     d = (f"M{x+ch} {y} L{x+w-ch} {y} L{x+w} {y+ch} L{x+w} {y+h-ch} L{x+w-ch} {y+h} L{x+ch} {y+h} "
          f"L{x} {y+h-ch} Q{x-bul} {y+h/2} {x} {y+ch} Z")
-    return p(d, fill=IPE, stroke=INK, sw=2) + mt_veios_h(x + 2, y + 2, w - 4, h - 4, veios, "#94805c")
+    return p(d, fill=IPE, stroke=INK, sw=2) + mt_veios_h(x + 2, y + 2, w - 4, h - 4, veios, IPE_VEIO)
 
 
 def mt_largura(u, tab):
@@ -2784,10 +2826,10 @@ def mt_pecas():
     b.append(p(d, fill=GUA, stroke=INK, sw=2))
     # oito faces na ponta: três faces à vista
     i0 = 41
-    for (k, frac0, frac1, cor) in ((0, 0, 0.293, "#d9c38c"), (1, 0.293, 0.707, "#f6ebc9"), (2, 0.707, 1, "#e3d09e")):
+    for (k, frac0, frac1, cor) in ((0, 0, 0.293, CARVALHO), (1, 0.293, 0.707, AREIA), (2, 0.707, 1, MADEIRA_CLARA)):
         pts = [(pe[i][0] + (pd[i][0] - pe[i][0]) * frac0, pe[i][1]) for i in range(i0, 51)]
         pts2 = [(pe[i][0] + (pd[i][0] - pe[i][0]) * frac1, pe[i][1]) for i in range(i0, 51)][::-1]
-        b.append(p("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts + pts2) + " Z", fill=cor, stroke=GUA_LINE, sw=1))
+        b.append(p("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts + pts2) + " Z", fill=cor, stroke=GUA_LINE, sw=1, extra=VEIO))
     b.append(p(d, fill="none", stroke=INK, sw=2))
     b.append(p(f"M{cx:.1f} {y0} L{cx:.1f} {y1:.1f}", stroke=GREEN, sw=1, extra=' stroke-dasharray="3 5"'))
     ym = y0 + 0.55 * (y1 - y0)
@@ -2801,7 +2843,7 @@ def mt_pecas():
     b.append(linha_div(y1 + 18))
     b.append(t(200, y1 + 44, "montado: 300 mm do pé à ponta do cabo", 13, 600, GREEN))
     H = H_(int(y1 + 64), title)
-    return frame(title, H, "".join(b))[0]
+    return frame_cp(title, H, "".join(b))[0]
 
 
 def mt_cabeca():
@@ -2846,7 +2888,7 @@ def mt_cabeca():
     b.append(t(200, y3 + 21, "abra o olho com o bloco ainda quadrado:", 13.5, 600))
     b.append(t(200, y3 + 39, "fica fácil de prender, medir e esquadrejar", 13))
     H = H_(int(y3 + 76), title)
-    return frame(title, H, "".join(b))[0]
+    return frame_cp(title, H, "".join(b))[0]
 
 
 def mt_cabo():
@@ -2859,7 +2901,7 @@ def mt_cabo():
     b.append(p(f"M{hx+3} {hy} L{hx+hw-3} {hy} L{hx+hw} {hy+3} L{hx+hw} {hy+hh-3} L{hx+hw-3} {hy+hh} L{hx+3} {hy+hh} L{hx} {hy+hh-3} L{hx} {hy+3} Z", fill=IPE, stroke=INK, sw=2))
     for i in range(4):
         xx = hx + hw * (i + 0.5) / 4
-        b.append(p(f"M{xx:.1f} {hy+4} L{xx:.1f} {hy+hh-4}", stroke="#94805c", sw=1))
+        b.append(p(f"M{xx:.1f} {hy+4} L{xx:.1f} {hy+hh-4}", stroke=IPE_VEIO, sw=1))
     yc = hy + hh / 2
     x0 = hx + hw; x1 = x0 + 246 * s
     tab = [(0, 26 * s), (0.04, 25.5 * s), (0.17, 22 * s), (0.62, 28 * s), (1, 30 * s)]
@@ -2876,7 +2918,7 @@ def mt_cabo():
             elif pts:
                 break
         if len(pts) > 1:
-            b.append(p(f"M{pts[0][0]:.1f} {yy:.1f} L{pts[-1][0]:.1f} {yy:.1f}", stroke=GUA_LINE, sw=1.2))
+            b.append(p(f"M{pts[0][0]:.1f} {yy:.1f} L{pts[-1][0]:.1f} {yy:.1f}", stroke=GUA_LINE, sw=1.2, extra=VEIO_GUA))
     b.append(p(f"M{x0} {yc} L{x1+6:.1f} {yc}", stroke=GREEN, sw=1, extra=' stroke-dasharray="3 5"'))
     b.append(seta(x1 - 4, yc - 2, x1 - 4, yc - 20 * s + 3, color=RED, sw=1.8, head=5))
     b.append(t(x1 - 10, yc + 18, "≈ 20 mm", 12, 600, RED, anchor="end"))
@@ -2894,13 +2936,13 @@ def mt_cabo():
             if certo:
                 xx = xo + k * 9
                 hlf = 46 * math.sqrt(max(0, 1 - ((xx - xo) / 34) ** 2)) - 2
-                b.append(p(f"M{xx:.1f} {yo-hlf:.1f} Q{xx+3:.1f} {yo} {xx:.1f} {yo+hlf:.1f}", stroke=GUA_LINE, sw=1.3))
+                b.append(p(f"M{xx:.1f} {yo-hlf:.1f} Q{xx+3:.1f} {yo} {xx:.1f} {yo+hlf:.1f}", stroke=GUA_LINE, sw=1.3, extra=VEIO_GUA))
             else:
                 yy = yo + k * 11
                 hlf = 34 * math.sqrt(max(0, 1 - ((yy - yo) / 46) ** 2)) - 2
-                b.append(p(f"M{xo-hlf:.1f} {yy:.1f} Q{xo} {yy+3:.1f} {xo+hlf:.1f} {yy:.1f}", stroke=GUA_LINE, sw=1.3))
+                b.append(p(f"M{xo-hlf:.1f} {yy:.1f} Q{xo} {yy+3:.1f} {xo+hlf:.1f} {yy:.1f}", stroke=GUA_LINE, sw=1.3, extra=VEIO_GUA))
         b.append(seta(xo + 52, yo - 30, xo + 52, yo + 30, color=GREEN, sw=2, head=6))
-        b.append(t(xo, yo + 70, "certo" if certo else "evite", 14, 600, GREEN if certo else RED))
+        b.append(t(xo, yo + 70, "certo" if certo else "evite", 14, 600, GRAFITE))
     b.append(t(200, yo + 94, "a seta é o golpe; os anéis correm com ele", 12.5))
     b.append(linha_div(yo + 114))
     y3 = yo + 148
@@ -2921,7 +2963,7 @@ def mt_cabo():
     b.append(t(200, yq + L / 2 + 48, "num quadrado de 30 mm, marque 8,8 mm a partir", 12.5))
     b.append(t(200, yq + L / 2 + 66, "de cada canto: a mão acha a face sem olhar", 12.5))
     H = H_(int(yq + L / 2 + 88), title)
-    return frame(title, H, "".join(b))[0]
+    return frame_cp(title, H, "".join(b))[0]
 
 
 def mt_cunhas():
@@ -2932,7 +2974,7 @@ def mt_cunhas():
     yv = 126
     for (x0, certo) in ((22, True), (378 - hw, False)):
         b.append(r(x0, yv, hw, hh, fill=IPE, rx=3))
-        b.append(mt_veios_h(x0, yv, hw, hh, 6, "#94805c"))
+        b.append(mt_veios_h(x0, yv, hw, hh, 6, IPE_VEIO))
         xc = x0 + hw / 2; yc = yv + hh / 2
         ew, et = 28 * s, 12 * s
         b.append(r(xc - ew / 2, yc - et / 2, ew, et, fill=GUA, rx=1, sw=1.6))
@@ -2946,9 +2988,9 @@ def mt_cunhas():
             b.append(seta(xc, yc - et / 2 - 1, xc, yc - et / 2 - 18, color=PALE, sw=2.4, head=6))
             b.append(seta(xc, yc + et / 2 + 1, xc, yc + et / 2 + 18, color=PALE, sw=2.4, head=6))
             b.append(p(f"M{x0+4:.1f} {yc-1:.1f} L{xc-ew/2-4:.1f} {yc+1:.1f} M{xc+ew/2+4:.1f} {yc+1:.1f} L{x0+hw-4:.1f} {yc-1:.1f}", stroke=RED, sw=2.4))
-        b.append(t(xc, yv + hh + 22, "certo" if certo else "errado", 14, 600, GREEN if certo else RED))
-        b.append(t(xc, yv + hh + 40, "abre contra o topo" if certo else "abre contra o fio", 12, fill=GREEN if certo else RED))
-        b.append(t(xc, yv + hh + 56, "e trava" if certo else "e racha a cabeça", 12, fill=GREEN if certo else RED))
+        b.append(t(xc, yv + hh + 22, "certo" if certo else "errado", 14, 600, GRAFITE))
+        b.append(t(xc, yv + hh + 40, "abre contra o topo" if certo else "abre contra o fio", 12, fill=NOGUEIRA))
+        b.append(t(xc, yv + hh + 56, "e trava" if certo else "e racha a cabeça", 12, fill=NOGUEIRA))
     b.append(linha_div(yv + hh + 76))
     y2 = yv + hh + 110
     b.append(t(20, y2, "2 · Em corte: a espiga vira rabo de andorinha", 16, 600, anchor="start"))
@@ -2961,8 +3003,8 @@ def mt_cunhas():
     b.append(p(f"M{xc+et+ext:.1f} {ytop} L{xc+et:.1f} {ytop} L{xc+eb:.1f} {ytop+hh2:.1f} L{xc+et+ext:.1f} {ytop+hh2:.1f} Z", fill=IPE, stroke=INK, sw=2))
     for k in range(5):
         yy = ytop + hh2 * (k + 0.5) / 5
-        b.append(p(f"M{xc-et-ext+4:.1f} {yy:.1f} L{xc-et-6+(et-eb)*(yy-ytop)/hh2:.1f} {yy:.1f}", stroke="#94805c", sw=1))
-        b.append(p(f"M{xc+et+6-(et-eb)*(yy-ytop)/hh2:.1f} {yy:.1f} L{xc+et+ext-4:.1f} {yy:.1f}", stroke="#94805c", sw=1))
+        b.append(p(f"M{xc-et-ext+4:.1f} {yy:.1f} L{xc-et-6+(et-eb)*(yy-ytop)/hh2:.1f} {yy:.1f}", stroke=IPE_VEIO, sw=1))
+        b.append(p(f"M{xc+et+6-(et-eb)*(yy-ytop)/hh2:.1f} {yy:.1f} L{xc+et+ext-4:.1f} {yy:.1f}", stroke=IPE_VEIO, sw=1))
     # espiga aberta, saliente 4 mm, com o cabo continuando para baixo
     sal = 4 * s2; prof = 33 * s2
     b.append(p(f"M{xc-et:.1f} {ytop-sal:.1f} L{xc+et:.1f} {ytop-sal:.1f} L{xc+et:.1f} {ytop} L{xc+eb:.1f} {ytop+hh2:.1f} "
@@ -2995,7 +3037,7 @@ def mt_cunhas():
     b.append(p(f"M{200-11*sb-6:.1f} {ycut+6:.1f} L{200+11*sb+6:.1f} {ycut-6:.1f}", stroke=BG, sw=7))
     b.append(p(f"M{200-11*sb-4:.1f} {ycut+3:.1f} L{200+11*sb+4:.1f} {ycut-7:.1f}", stroke=INK, sw=1.2, extra=' stroke-dasharray="3 3"'))
     b.append(r(xh, yhead, hw3, hh3, fill=IPE, rx=4))
-    b.append(mt_veios_h(xh, yhead, hw3, hh3, 4, "#94805c"))
+    b.append(mt_veios_h(xh, yhead, hw3, hh3, 4, IPE_VEIO))
     b.append(r(200 - 14 * sb, yb - 4 * sb, 28 * sb, 4 * sb, fill=GUA, rx=0, sw=1.4))
     for dx in (-4.7 * sb, 4.7 * sb):
         b.append(r(200 + dx - 2.2, yb - 4 * sb, 4.4, 4 * sb, fill=ROX, rx=0, sw=1))
@@ -3011,7 +3053,7 @@ def mt_cunhas():
     b.append(t(200, yb + 42, "com a cabeça leve, o centro sobe", 12.5))
     b.append(t(200, yb + 60, "e um esbarrão de lado derruba", 12.5))
     H = H_(int(yb + 82), title)
-    return frame(title, H, "".join(b))[0]
+    return frame_cp(title, H, "".join(b))[0]
 
 
 DIAGRAMAS_MT = {

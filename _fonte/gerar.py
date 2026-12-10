@@ -90,6 +90,94 @@ def wh(src):
     d = dim(src)
     return f' width="{d[0]}" height="{d[1]}"' if d else ""
 
+# ---- versões reduzidas das fotos locais (WebP 480/800/1200 px) para srcset ----
+# Feitas uma vez em media/derivadas/; o nome leva a impressão digital da foto original, então só são refeitas
+# se a foto mudar (as antigas saem na limpeza do fim). Sem a biblioteca PIL,
+# o site sai sem srcset (com a foto original), como antes.
+DERIVADAS, LARGURAS = "media/derivadas", (480, 800, 1200)
+_SRCSET, _IMPRESSAO = {}, {}
+def impressao(src):
+    """8 caracteres do MD5 da foto original: entra no nome da versão reduzida, que só é refeita se a foto mudar."""
+    if src not in _IMPRESSAO:
+        import hashlib
+        _IMPRESSAO[src] = hashlib.md5(open(os.path.join(OUT, unquote(src)), "rb").read()).hexdigest()[:8]
+    return _IMPRESSAO[src]
+def srcset(src):
+    if src in _SRCSET: return _SRCSET[src]
+    r, d = "", dim(src)
+    if d and src.startswith("media/") and src.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+        try:
+            from PIL import Image
+            orig = os.path.join(OUT, unquote(src))
+            nome = os.path.splitext(unquote(src)[len("media/"):])[0].replace("/", "-") + "-" + impressao(src)
+            partes = []
+            for lw in LARGURAS:
+                if lw >= d[0] * 0.9: break
+                rel = f"{DERIVADAS}/{nome}-{lw}.webp"; dest = os.path.join(OUT, rel)
+                if not os.path.exists(dest):
+                    os.makedirs(os.path.dirname(dest), exist_ok=True)
+                    with Image.open(orig) as im:
+                        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+                        im.resize((lw, round(d[1] * lw / d[0])), Image.LANCZOS).save(dest, "WEBP", quality=78, method=6)
+                partes.append(f"{rel} {lw}w")
+            if partes: r = ", ".join(partes + [f"{src} {d[0]}w"])
+        except Exception:
+            r = ""
+    _SRCSET[src] = r
+    return r
+_RECORTE = {}
+def recorte(src, fx=0.5, fy=0.5, prop=1.5):
+    """Versões já recortadas em 3:2, no mesmo ponto que o object-fit: cover mostraria (object-position fx, fy).
+    Para cartões e capas, cujas caixas são 3:2 ou mais largas: a imagem na tela é a mesma, o arquivo é menor."""
+    k = (src, fx, fy, prop)
+    if k in _RECORTE: return _RECORTE[k]
+    r, d = None, dim(src)
+    if d and src.startswith("media/") and src.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and abs(d[0] / d[1] - prop) > 0.03:
+        try:
+            from PIL import Image
+            W, H = d
+            if W / H > prop: cw, ch = round(H * prop), H; cx, cy = round((W - cw) * fx), 0
+            else: cw, ch = W, round(W / prop); cx, cy = 0, round((H - ch) * fy)
+            orig = os.path.join(OUT, unquote(src))
+            nome = os.path.splitext(unquote(src)[len("media/"):])[0].replace("/", "-") + f"-{impressao(src)}-r{round(fx*100)}-{round(fy*100)}"
+            larg = [lw for lw in LARGURAS if lw < cw * 0.9] + [min(cw, 1600)]
+            partes = []
+            for lw in larg:
+                rel = f"{DERIVADAS}/{nome}-{lw}.webp"; dest = os.path.join(OUT, rel)
+                if not os.path.exists(dest):
+                    os.makedirs(os.path.dirname(dest), exist_ok=True)
+                    with Image.open(orig) as im:
+                        im = im.convert("RGB").crop((cx, cy, cx + cw, cy + ch))
+                        im.resize((lw, round(lw / prop)), Image.LANCZOS).save(dest, "WEBP", quality=78, method=6)
+                partes.append((rel, lw))
+            r = (partes[-1][0], ", ".join(f"{a} {b}w" for a, b in partes), (partes[-1][1], round(partes[-1][1] / prop)))
+        except Exception:
+            r = None
+    _RECORTE[k] = r
+    return r
+def foco(v):
+    """'50% 38%' ou palavras (center, top…) → frações (x, y)."""
+    m = {"left": 0, "top": 0, "center": .5, "right": 1, "bottom": 1}
+    xs = [(float(t[:-1]) / 100 if t.endswith("%") else m.get(t, .5)) for t in (v or "").split()]
+    if len(xs) == 1: xs.append(.5)
+    return (xs[0], xs[1]) if xs else (.5, .5)
+
+def resp(src, sizes):
+    ss = srcset(src)
+    return f' srcset="{ss}" sizes="{sizes}"' if ss else ""
+TAM = {  # larguras de exibição (atributo sizes), por lugar
+ "destaque": "(max-width: 850px) 100vw, 722px",
+ "cartao": "(max-width: 740px) 100vw, (max-width: 850px) 50vw, 410px",
+ "guia": "(max-width: 550px) 100vw, (max-width: 900px) 50vw, 300px",
+ "cultura": "(max-width: 740px) 100vw, 420px",
+ "sobre": "190px",
+ "capa": "(max-width: 850px) 100vw, 610px",
+ "leia": "(max-width: 550px) 100vw, (max-width: 850px) 50vw, 230px",
+ "galeria": "(max-width: 550px) 100vw, 300px",
+ "corpo": "(max-width: 550px) calc(100vw - 40px), (max-width: 850px) 89vw, 740px",
+ "par": "(max-width: 550px) calc(100vw - 40px), 370px",
+}
+
 # ---- legendas e créditos das imagens, lidos dos próprios artigos ----
 def chave_img(u):
     """Mesma foto em tamanhos diferentes da Wikimedia vira a mesma chave."""
@@ -125,8 +213,32 @@ def credito_de(src):
         t = m.group(1) if m else ""
     return re.sub(r"\s+([,;.])", r"\1", re.sub(r"\s+", " ", html.unescape(t))).strip().rstrip(".")
 # fotos do curso no ateliê de Morito Ebine, de Rafael Mollica (crédito já publicado no site)
+# (autorizações do Morito e do Rafael registradas em 5/12/2026, doc 03)
 CURSO_MORITO = {"media/plaina-stanley-morito.webp", "media/morito-retrato-plaina.webp", "media/mini-cadeira-cunhas.webp",
-                "media/morito-curso-capa.jpg", "media/curso-morito.jpg", "media/atelie-morito-capa.jpg"}
+                "media/morito-curso-capa.jpg", "media/curso-morito.jpg", "media/atelie-morito-capa.jpg",
+                "media/cunhas-espiga-passante.webp"}
+# capas desenhadas para o site (vetor, por código), sem legenda no corpo: identificadas como ilustrativas
+ORIGEM_CAPA = {
+ "media/solventes-capa.webp": "Ilustração: Serras &amp; Formas · imagem ilustrativa, desenhada para o site; não é foto.",
+ "media/solventes-uso-capa.webp": "Ilustração: Serras &amp; Formas · imagem ilustrativa, desenhada para o site; não é foto.",
+ "media/tambor-ou-roda-flap.webp": "Ilustração: Serras &amp; Formas · esquema didático, sem escala.",
+}
+LICENCAS_CC = {"BY": "by", "BY-SA": "by-sa", "BY-ND": "by-nd", "BY-NC": "by-nc", "BY-NC-SA": "by-nc-sa", "BY-NC-ND": "by-nc-nd"}
+def _licencas(h):
+    """Liga o nome da licença Creative Commons ao texto da licença, nos créditos das fotos (pedido das licenças CC BY/BY-SA)."""
+    def credito(m):
+        partes, dentro_a, out = re.split(r"(<[^>]+>)", m.group(2)), 0, []
+        for pt in partes:
+            if pt.startswith("<"):
+                if re.match(r"<a\b", pt): dentro_a += 1
+                elif pt.startswith("</a"): dentro_a = max(0, dentro_a - 1)
+                out.append(pt); continue
+            if not dentro_a:
+                pt = re.sub(r"\bCC (BY(?:-NC)?(?:-SA|-ND)?) (\d\.\d)\b", lambda x: f'<a href="https://creativecommons.org/licenses/{LICENCAS_CC.get(x.group(1), x.group(1).lower())}/{x.group(2)}/" target="_blank" rel="license noopener">{x.group(0)}</a>', pt)
+                pt = re.sub(r"\bCC0\b", '<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="license noopener">CC0</a>', pt)
+            out.append(pt)
+        return m.group(1) + "".join(out) + "</span>"
+    return re.sub(r'(<span class="(?:credito|sf-credit)">)(.*?)</span>', credito, h, flags=re.S)
 
 MARCA = " — Serras & Formas"
 def titulo_seo(t):
@@ -207,7 +319,7 @@ def miniatura(a):
 def item_lista(a, foto=False):
     s = SEC[a["secao"]][1]
     mini = f'<img class="mini" src="{miniatura(a)}" alt="" loading="lazy">' if foto else ""
-    return f'<li data-s="{a["secao"]}"><a href="{pag_artigo(a)}">{mini}<h3>{e(a["titulo"])}</h3><p>{e(a["resumo"])}</p><span class="meta"><b>{e(s)}</b>{e(a["tipo"])} · {minutos(a)} min</span></a></li>'
+    return f'<li data-s="{a["secao"]}"><a href="{pag_artigo(a)}">{mini}<h2>{e(a["titulo"])}</h2><p>{e(a["resumo"])}</p><span class="meta"><b>{e(s)}</b>{e(a["tipo"])} · {minutos(a)} min</span></a></li>'
 
 def link_ref(it): return it.get("u") or ("https://www.youtube.com/results?search_query=" + quote_plus(it["yt"]))
 def onde(it):
@@ -237,6 +349,24 @@ def _tema_svg(h):
         s = re.sub(r'font-family="system-ui,\s*sans-serif"', FONTE_SVG_SANS, m.group(0))
         return re.sub(r'(fill|stroke|stop-color)="(#[0-9a-fA-F]{6})"', lambda x: f'{x.group(1)}="{CORES_SVG.get(x.group(2).lower(), x.group(2))}"', s)
     return re.sub(r"<svg\b.*?</svg>", svg, h, flags=re.S)
+
+def _classes_diagramas(h):
+    """Diagramas em paisagem (antigos, texto miúdo) ganham a largura da margem direita no computador;
+    os da Biblioteca visual com muitos rótulos e altura moderada sobem de 440 para 520 px."""
+    def f(m):
+        fig = m.group(0)
+        cab = fig[:fig.find(">") + 1]
+        if "<svg" not in fig or "class=" not in cab: return fig
+        vb = re.search(r'viewBox="\s*[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', fig, flags=re.I)
+        if not vb: return fig
+        vw, vh = float(vb.group(1)), float(vb.group(2))
+        textos = len(re.findall(r"<text\b", fig))
+        extra = ""
+        if "sf-visual" in cab:
+            if textos >= 14 and vh <= 700: extra = " detalhado"
+        elif vw >= 600: extra = " larga"
+        return fig.replace(cab, re.sub(r'class="([^"]*)"', lambda x: f'class="{x.group(1)}{extra}"', cab, count=1), 1) if extra else fig
+    return re.sub(r"<figure\b.*?</figure>", f, h, flags=re.S)
 
 def _numerar_figuras(h):
     """FIG. 01, 02… nas fotos e diagramas (vídeos e capas de vídeo do YouTube ficam de fora)."""
@@ -268,14 +398,16 @@ def _seguranca(h):
     return re.sub(r'<aside class="nota"([^>]*)>(\s*(?:<strong>|<b>)?\s*Segurança\b)', r'<aside class="nota seguranca"\1>\2', h)
 
 def _dimensoes(h):
-    def f(m):
+    """width/height explícitos e srcset (versões reduzidas) nas fotos locais do corpo."""
+    def f(m, tam):
         tag = m.group(0)
-        if re.search(r"\swidth=", tag): return tag
         s = re.search(r'src="([^"]+)"', tag)
-        extra = wh(s.group(1)) if s else ""
+        if not s: return tag
+        extra = ("" if re.search(r"\swidth=", tag) else wh(s.group(1))) + ("" if "srcset=" in tag else resp(s.group(1), tam))
         if not extra: return tag
         return tag[:-2].rstrip() + extra + " />" if tag.endswith("/>") else tag[:-1] + extra + ">"
-    return re.sub(r"<img\b[^>]*>", f, h)
+    h = re.sub(r'<div class="par[^"]*">.*?</div>', lambda mm: re.sub(r"<img\b[^>]*>", lambda x: f(x, TAM["par"]), mm.group(0)), h, flags=re.S)
+    return re.sub(r"<img\b[^>]*>", lambda x: f(x, TAM["corpo"]), h)
 
 def _secoes_e_sumario(h):
     """Âncoras nos intertítulos (h2) e lista para o sumário 'Neste artigo'."""
@@ -326,6 +458,8 @@ def ajusta_corpo(h):
     h = ligar_marcas(h)
     h = _tema_svg(h)
     h = _figura_img(h)
+    h = _classes_diagramas(h)
+    h = _licencas(h)
     h = _numerar_figuras(h)
     h = _tabelas(h)
     h = _seguranca(h)
@@ -378,31 +512,42 @@ def primeira_frase(t):
     t = re.sub(r"\s+", " ", t).strip()
     m = re.match(r"(.+?[.!?])(\s|$)", t)
     return m.group(1) if m else t
-def img_tag(src, alt, cls="", eager=False, extra=""):
+def img_tag(src, alt, cls="", eager=False, extra="", tam="", corte=None):
     lz = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    return f'<img src="{e(src)}" alt="{e(alt)}"{wh(src)}{lz} decoding="async"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}{extra}>'
+    rc = recorte(src, *corte) if corte else None
+    if rc:
+        attrs = f'src="{e(rc[0])}" srcset="{rc[1]}" sizes="{TAM[tam]}" width="{rc[2][0]}" height="{rc[2][1]}"'
+    else:
+        attrs = f'src="{e(src)}"{resp(src, TAM[tam]) if tam else ""}{wh(src)}'
+    return f'<img {attrs} alt="{e(alt)}"{lz} decoding="async"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}{extra}>'
 
 _d = INICIO.get("destaque") or {}
 dest = POR.get(_d.get("slug")) or A[0]
 dest_titulo = _d.get("titulo") or dest["titulo"]
 dest_chamada = _d.get("chamada") or primeira_frase(dest["resumo"])
 dest_img = _d.get("imagem") or foto_de(dest)
+# enquadramento da foto do destaque: "50% 38%" (horizontal, vertical) ou palavras: centro, topo, base, esquerda, direita
+_ENQ = {"centro": "center", "topo": "top", "base": "bottom", "esquerda": "left", "direita": "right"}
+def enquadramento(v):
+    v = " ".join(_ENQ.get(x, x) for x in str(v or "").lower().split())
+    return v if re.fullmatch(r"((\d{1,3}(\.\d+)?%|center|top|bottom|left|right)\s*){1,2}", v) else ""
+dest_enq = enquadramento(_d.get("enquadramento"))
 recentes = [a for a in A if a is not dest][:3]  # sem duplicar o destaque
 usadas_inicio = [dest_img]
 
 def cartao_novo(a):
     src = foto_de(a); usadas_inicio.append(src)
-    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"])}'
+    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao", corte=(.5, .5))}'
             f'<span class="eyebrow">{e(SEC[a["secao"]][1])}</span><h3>{e(a["titulo"])}</h3></a></article>')
 def cartao_guia(g):
     a = POR.get(g.get("slug"))
     if not a: return ""
     src = g.get("imagem") or foto_de(a); usadas_inicio.append(src)
-    return (f'<article class="ini-guia"><a href="{pag_artigo(a)}">{img_tag(src, ALTS.get(chave_img(src)) or a["titulo"])}'
+    return (f'<article class="ini-guia"><a href="{pag_artigo(a)}">{img_tag(src, ALTS.get(chave_img(src)) or a["titulo"], tam="guia", corte=(.5, .5))}'
             f'<h3>{e(g.get("titulo") or a["titulo"])}</h3><p>{e(g.get("texto") or primeira_frase(a["resumo"]))}</p></a></article>')
 def foto_oficina(o):
     usadas_inicio.append(o["imagem"])
-    return f'<a href="galeria.html">{img_tag(o["imagem"], o.get("alt") or o.get("legenda", ""))}<span>{e(o.get("legenda", ""))}</span></a>'
+    return f'<a href="galeria.html">{img_tag(o["imagem"], o.get("alt") or o.get("legenda", ""), tam="cartao", corte=(.5, .5))}<span>{e(o.get("legenda", ""))}</span></a>'
 familias = "".join(
     f'<div class="ini-familia"><h3>{e(nome)}</h3><ul>'
     + "".join(f'<li><a href="{pag_secao(s)}">{e(SEC[s][1])}<span aria-hidden="true">→</span></a></li>' for s in ss if s in SEC)
@@ -428,14 +573,14 @@ bloco_creditos = f'<p class="creditos">Créditos das imagens desta página: {e("
 inicio = f"""<div class="wrap">
 <h1 class="sr">Serras &amp; Formas: artigos e técnicas de marcenaria em português</h1>
 <section class="ini-destaque" aria-labelledby="destaque-t">
- <a class="ini-destaque-foto" href="{pag_artigo(dest)}" tabindex="-1" aria-hidden="true">{img_tag(dest_img, ALTS.get(chave_img(dest_img)) or dest["titulo"], eager=True)}</a>
+ <a class="ini-destaque-foto" href="{pag_artigo(dest)}" tabindex="-1" aria-hidden="true">{img_tag(dest_img, ALTS.get(chave_img(dest_img)) or dest["titulo"], eager=True, extra=f' style="object-position:{dest_enq}"' if dest_enq else "", tam="destaque", corte=foco(dest_enq))}</a>
  <div class="ini-destaque-txt"><span class="eyebrow">Em destaque · {e(SEC[dest["secao"]][1])}</span>
   <h2 class="manchete {classe_tamanho(dest_titulo, 42, 64)}" id="destaque-t"><a href="{pag_artigo(dest)}">{e(dest_titulo)}</a></h2>
   <p class="ini-desc">{e(dest_chamada)}</p>
   <a class="cta" href="{pag_artigo(dest)}" aria-label="Ler o artigo: {e(dest["titulo"])}">Ler o artigo →</a></div>
 </section>
 
-<section class="ini-sec" aria-labelledby="novos-t">
+<section class="ini-sec ini-novos" aria-labelledby="novos-t">
  <div class="ini-cab"><h2 id="novos-t">Novos no acervo</h2><a href="biblioteca.html">Ver todos os artigos →</a></div>
  <div class="ini-cards">{html_novos}</div>
 </section>
@@ -454,7 +599,7 @@ inicio = f"""<div class="wrap">
 <section class="ini-sec ini-baixo" aria-labelledby="cultura-t">
  <div class="ini-cab"><div><span class="eyebrow">03 · Além da oficina</span><h2 id="cultura-t">Aprender com quem faz</h2></div><a href="referencias.html">Ver referências →</a></div>
  <div class="ini-cultura-grade">
-  <figure class="ini-cultura-foto"><a href="{pag_secao("mestres")}" tabindex="-1" aria-hidden="true">{img_tag(FOTO_CULTURA, "Morito Ebine aplainando na bancada do seu ateliê")}</a><figcaption>O mestre Morito Ebine na bancada do seu ateliê. Foto: Rafael Mollica.</figcaption></figure>
+  <figure class="ini-cultura-foto"><a href="{pag_secao("mestres")}" tabindex="-1" aria-hidden="true">{img_tag(FOTO_CULTURA, "Morito Ebine aplainando na bancada do seu ateliê", tam="cultura")}</a><figcaption>O mestre Morito Ebine na bancada do seu ateliê. Foto: Rafael Mollica.</figcaption></figure>
   <div class="ini-cultura-txt"><h3>Mestres e leituras</h3><p>{e(SEC["mestres"][2])}</p><a class="cta" href="{pag_secao("mestres")}">Descobrir mestres e livros →</a>
    <div class="ini-subref"><h3>Escolas e cursos</h3><p>Nenhum livro, nenhum vídeo substitui a mão de um mestre corrigindo a sua. Minha recomendação mais importante para quem começa: <strong>procure aulas práticas com orientação de profissionais</strong>.</p><a class="cta" href="escolas.html">Consultar escolas →</a></div></div>
  </div>
@@ -468,7 +613,7 @@ inicio = f"""<div class="wrap">
 {bloco_pautas}
 
 <section class="ini-sobre ini-baixo" id="sobre" aria-labelledby="sobre-t">
- <figure>{img_tag(FOTO_SOBRE, "O autor com o mestre Morito Ebine")}</figure>
+ <figure>{img_tag(FOTO_SOBRE, "O autor com o mestre Morito Ebine", tam="sobre")}</figure>
  <div><span class="eyebrow">05 · Sobre o projeto</span><h2 id="sobre-t">Um caderno aberto de marcenaria</h2>
  {"".join(f"<p>{p}</p>" for p in CARTA)}
  <div class="assina">{ASSINATURA}<span>Petrópolis, Serra Fluminense</span></div></div>
@@ -488,7 +633,18 @@ w("index.html", pagina("index.html", "Serras & Formas: marcenaria em português,
   inicio, "inicio", imagem="media/plaina-stanley-morito.webp", ld=[LD_SITE], classe="pg-inicio"))
 
 # ---- biblioteca (lista completa + busca no navegador) ----
-indice = [{"s": a["secao"], "t": norm(a["titulo"] + " " + a["resumo"] + " " + sem_tags(a["corpo"]))} for a in A]
+# Busca com relevância: título > palavras-chave > descrição e resumo > corpo; empate pela data (mais recente
+# primeiro; a palavra exata no título vale 1 ponto a mais que o plural). Sem busca, a lista fica em ordem cronológica. Palavras-chave = campo opcional "palavras" do
+# artigo + palavras do endereço (slug) + seção + intertítulos (h2/h3).
+def _palavras_chave(a):
+    inter = " ".join(sem_tags(x) for x in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", re.sub(r"<svg\b.*?</svg>", " ", a["corpo"], flags=re.S), flags=re.S))
+    extra = a.get("palavras") or ""
+    if isinstance(extra, list): extra = " ".join(extra)
+    return " ".join([extra, a["slug"].replace("-", " "), SEC[a["secao"]][1], html.unescape(inter)])
+_limpa = lambda t: re.sub(r"\s+", " ", norm(html.unescape(sem_tags(t)))).strip()
+indice = [{"s": a["secao"], "t": _limpa(a["titulo"]), "k": _limpa(_palavras_chave(a)),
+           "d": _limpa((a.get("descricao") or "") + " " + a["resumo"]),
+           "c": _limpa(re.sub(r"<svg\b.*?</svg>", " ", a["corpo"], flags=re.S))} for a in A]
 chips = '<button type="button" data-s="" aria-pressed="true">Todas</button>' + "".join(f'<button type="button" data-s="{sid}" aria-pressed="false">{nome}</button>' for sid, nome, _ in SECOES if conta(sid))
 bib = f"""<div class="wrap">
 <div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / Biblioteca</div><h1>Biblioteca</h1><p>Todo o acervo, do mais recente ao mais antigo, como as tábuas de uma pilha bem organizada. Busque por palavra ou filtre por seção.</p></div>
@@ -500,22 +656,52 @@ bib = f"""<div class="wrap">
 </div>
 <script>
 {{
-const I = {json.dumps(indice, ensure_ascii=False)};
-const q = document.getElementById("q"), lis = [...document.querySelectorAll("#todos li")], chips = document.getElementById("chips");
+const S = {json.dumps([x["s"] for x in indice])};   // seção de cada artigo (filtro); o texto para a busca vem de busca.json
+let I = null, pedido = null;
+const carrega = () => pedido || (pedido = fetch("busca.json").then(r => r.json()).then(j => (I = j)).catch(() => (pedido = null)));
+const q = document.getElementById("q"), ul = document.getElementById("todos"), lis = [...ul.children], chips = document.getElementById("chips");
 let sec = "";
 const norm = s => s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
-function desenha() {{
-  const t = norm(q.value.trim()); let n = 0;
-  lis.forEach((li, i) => {{ const ok = (!sec || I[i].s === sec) && (!t || I[i].t.includes(t)); li.hidden = !ok; if (ok) n++; }});
-  document.getElementById("cont").textContent = n + (n === 1 ? " artigo" : " artigos") + (t ? " para “" + q.value.trim() + "”" : "");
+const esc = s => s.replace(/[.*+?^${{}}()|[\\]\\\\]/g, "\\\\$&");
+// formão/formões, afiação/afiações: o singular acha o plural e vice-versa; a palavra casa pelo começo
+function variantes(t) {{ const v = [t];
+  if (/[^c]ao$/.test(t)) v.push(t.slice(0, -2) + "oes", t.slice(0, -2) + "aes");
+  if (/cao$/.test(t)) v.push(t.slice(0, -3) + "coes");
+  if (/(oes|aes)$/.test(t)) v.push(t.slice(0, -3) + "ao");
+  const rs = v.map(x => new RegExp("(^|[^a-z0-9])" + esc(x)));
+  rs.exata = new RegExp("(^|[^a-z0-9])" + esc(t) + "([^a-z0-9]|$)");   // a palavra exata no título vale 1 ponto a mais
+  return rs; }}
+function nota(i, termos, frase) {{
+  let total = 0;
+  for (const rs of termos) {{
+    const tem = campo => rs.some(r => r.test(I[i][campo]));
+    const n = (tem("t") ? 8 + (rs.exata.test(I[i].t) ? 1 : 0) : 0) + (tem("k") ? 4 : 0) + (tem("d") ? 2 : 0) + (tem("c") ? 1 : 0);
+    if (!n) return 0;               // todas as palavras precisam aparecer
+    total += n;
+  }}
+  if (frase && I[i].t.includes(frase)) total += 16;
+  return total;
+}}
+async function desenha() {{
+  const t = norm(q.value.trim()).replace(/[^a-z0-9 \\-]/g, " ").trim();
+  const palavras = t.split(/\\s+/).filter(x => x.length > 1);
+  if (palavras.length && !I) {{ await carrega(); if (!I) return; }}
+  const termos = palavras.map(variantes), frase = palavras.length > 1 ? palavras.join(" ") : "";
+  const notas = lis.map((li, i) => (!sec || S[i] === sec) ? (palavras.length ? nota(i, termos, frase) : 1) : 0);
+  const ordem = lis.map((li, i) => i).sort((a, b) => palavras.length ? (notas[b] - notas[a]) || (a - b) : a - b);
+  let n = 0;
+  ordem.forEach(i => {{ const ok = notas[i] > 0; lis[i].hidden = !ok; if (ok) n++; ul.appendChild(lis[i]); }});
+  document.getElementById("cont").textContent = n + (n === 1 ? " artigo" : " artigos") + (t ? " para “" + q.value.trim() + "”, do mais relevante ao menos relevante" : "");
   document.getElementById("vazio").hidden = n > 0;
 }}
 chips.addEventListener("click", ev => {{ const b = ev.target.closest("button"); if (!b) return; sec = b.dataset.s; chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); desenha(); }});
 q.addEventListener("input", desenha);
+q.addEventListener("focus", carrega, {{ once: true }});
 const p = new URLSearchParams(location.search).get("q"); if (p) {{ q.value = p; desenha(); }}
 if (location.hash === "#q") q.focus();
 }}
 </script>"""
+w("busca.json", json.dumps([{k: x[k] for k in ("t", "k", "d", "c")} for x in indice], ensure_ascii=False, separators=(",", ":")))
 w("biblioteca.html", pagina("biblioteca.html", "Biblioteca — Serras & Formas", "Todos os artigos de marcenaria do acervo Serras & Formas, com busca e filtro por seção.", bib, "biblioteca", classe="pg-lista"))
 
 # ---- seções ----
@@ -524,7 +710,7 @@ for sid, nome, desc in SECOES:
     corpo = f'<div class="wrap"><div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / <a href="biblioteca.html">Biblioteca</a> / Seção</div><span class="eyebrow" style="margin-bottom:10px">{e(FAMILIA_DE.get(sid, ""))}</span><h1>{nome}</h1><p>{desc}</p></div>'
     extra = ""
     if sid == "formacao":
-        extra = f'<li data-s="formacao"><a href="escolas.html"><h3>Escolas de marcenaria no Brasil</h3><p>Mestres e escolas brasileiras com cursos presenciais: {len(ESCOLAS)} endereços, de Porto Alegre (RS) a Nova Friburgo (RJ). Lista completa, separada por estado.</p><span class="meta"><b>Formação</b>Lista por estado</span></a></li>'
+        extra = f'<li data-s="formacao"><a href="escolas.html"><h2>Escolas de marcenaria no Brasil</h2><p>Mestres e escolas brasileiras com cursos presenciais: {len(ESCOLAS)} endereços, de Porto Alegre (RS) a Nova Friburgo (RJ). Lista completa, separada por estado.</p><span class="meta"><b>Formação</b>Lista por estado</span></a></li>'
     corpo += (f'<p class="contagem">{plural(len(lista) + (1 if extra else 0),"item","itens") if extra else plural(len(lista),"artigo","artigos")}</p><ul class="lista">{extra}{"".join(item_lista(a) for a in lista)}</ul>' if lista
               else '<div class="vazio">Esta seção ainda não tem artigos. Os primeiros chegam em breve.</div>') + "</div>"
     lds = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -535,30 +721,69 @@ for sid, nome, desc in SECOES:
       f"{desc} {plural(len(lista), 'artigo', 'artigos')} em português, com fontes e fotos.", corpo, "biblioteca", imagem=capa_sec, ld=lds, classe="pg-lista"))
 
 
-# ---- "Leia também": artigos relacionados ----
-_STOP = set("a o e de da do das dos em no na nas nos para com um uma uns umas que por como seu sua seus suas os as ao aos à às mais sem sobre entre cada quando onde quem qual pela pelo pelas pelos este esta isso essa esse".split())
-def _toks(a):
-    t = norm(a["titulo"] + " " + (a.get("descricao") or a["resumo"]))
-    return {w for w in re.findall(r"[a-z0-9]+", t) if len(w) > 3 and w not in _STOP}
-_TOK = {a["slug"]: _toks(a) for a in A}
+# ---- "Leia também": artigos relacionados por proximidade temática ----
+# TF-IDF com pesos por campo (título ×3, descrição e intertítulos ×2, texto ×1), similaridade do cosseno,
+# mais um bônus pequeno para a mesma seção e um maior quando um artigo cita o outro no texto.
+_STOP = set("""a o e de da do das dos em no na nas nos para com um uma uns umas que por como seu sua seus suas os as ao aos à às mais
+ sem sobre entre cada quando onde quem qual pela pelo pelas pelos este esta isso essa esse isto aquele aquela muito muita muitos
+ muitas pouco mesmo mesma tambem também ainda depois antes porque pois tudo todo toda todos todas nada nem mas ou se ja já ser
+ sao são era foi tem ter vai vem fica ficam faz fazer pode podem deve devem outro outra outros outras ate até bem mal so só
+ voce você ele ela eles elas meu minha nosso nossa lhe isso aqui ali assim entao então cada vez vezes onde
+ artigo artigos texto foto fotos imagem figura video videos vídeo vídeos site serras formas""".split())
+_SUF_DERIV = ("amentos", "imentos", "amento", "imento", "adoras", "adores", "acoes", "icoes", "acao", "icao", "adora", "ador",
+              "agens", "agem", "adeiras", "adeira", "ados", "adas", "idos", "idas", "ando", "endo", "indo", "ado", "ada", "ido", "ida", "ar", "er", "ir")
+_SUF_FLEX = ("as", "os", "es", "a", "o", "e", "s")
+def _stem(w):
+    """Radical simples em português: afiar/afiação/afiado → afi; plaina/plainas → plain; formão/formões → formao."""
+    if w.endswith(("oes", "aes")) and not w.endswith(("coes", "soes")) and len(w) > 5: return w[:-3] + "ao"
+    if w.endswith("ao") and not w.endswith(("cao", "sao")) and len(w) > 4: return w
+    for suf in _SUF_DERIV:
+        if w.endswith(suf) and len(w) - len(suf) >= 3: return w[:-len(suf)]
+    for suf in _SUF_FLEX:
+        if w.endswith(suf) and len(w) - len(suf) >= 4: return w[:-len(suf)]
+    return w
+def _palavras(t):
+    return [_stem(w) for w in re.findall(r"[a-z][a-z0-9\-]+", norm(html.unescape(t))) if len(w) > 3 and w not in _STOP and not w.isdigit()]
+# vocabulário de assunto: palavras que aparecem em algum título, descrição ou resumo do acervo
+_VOCAB = {w for a in A for w in _palavras(a["titulo"] + " " + (a.get("descricao") or "") + " " + a["resumo"])}
+def _vetor_bruto(a):
+    corpo = re.sub(r"<svg\b.*?</svg>|<span class=\"(?:credito|sf-credit)\">.*?</span>", " ", a["corpo"], flags=re.S)
+    inter = " ".join(re.findall(r"<h[23][^>]*>(.*?)</h[23]>", corpo, flags=re.S))
+    c = Counter()
+    for peso, txt in ((6, a["titulo"]), (3, (a.get("descricao") or "") + " " + a["resumo"]), (2, sem_tags(inter)), (1, sem_tags(corpo))):
+        for w in _palavras(sem_tags(txt)): c[w] += peso if (peso > 1 or w in _VOCAB) else 0.25
+    return c
+from collections import Counter
+_BRUTO = {a["slug"]: _vetor_bruto(a) for a in A}
+_DF = Counter(w for v in _BRUTO.values() for w in v)
+_N = len(A)
+def _tfidf(v):
+    x = {w: (1 + math.log(1 + n)) * math.log(_N / _DF[w]) for w, n in v.items() if _DF[w] < _N}
+    nrm = math.sqrt(sum(y * y for y in x.values())) or 1
+    return {w: y / nrm for w, y in x.items()}
+_VET = {k: _tfidf(v) for k, v in _BRUTO.items()}
 _LINKS = {a["slug"]: set(re.findall(r'href="artigo-([^"#]+)\.html', a["corpo"])) for a in A}
 def _nota(a, b):
-    ta, tb = _TOK[a["slug"]], _TOK[b["slug"]]
-    j = len(ta & tb) / (len(ta | tb) or 1)
-    return j + (0.12 if b["secao"] == a["secao"] else 0) + (0.08 if b["slug"] in _LINKS[a["slug"]] or a["slug"] in _LINKS[b["slug"]] else 0)
+    va, vb = _VET[a["slug"]], _VET[b["slug"]]
+    if len(va) > len(vb): va, vb = vb, va
+    cos = sum(y * vb.get(w, 0) for w, y in va.items())
+    cita = b["slug"] in _LINKS[a["slug"]] or a["slug"] in _LINKS[b["slug"]]
+    return cos + (0.03 if b["secao"] == a["secao"] else 0) + (0.10 if cita else 0)
 _REL = {a["slug"]: sorted((b for b in A if b["slug"] != a["slug"]), key=lambda b: _nota(a, b), reverse=True)[:3] for a in A}
-# todo artigo é indicado por pelo menos um outro: o órfão entra no lugar do 3º do anfitrião mais próximo
+# Artigo que nenhum outro indica entra no lugar do 3º de um anfitrião só se for quase tão próximo quanto ele
+# (pelo menos 75% da nota do substituído: a proximidade temática tem prioridade; todo artigo continua
+# a ter links na Biblioteca e na sua seção).
 for _o in A:
-    _rec = lambda: {x["slug"]: sum(1 for v in _REL.values() for y in v if y["slug"] == x["slug"]) for x in A}
+    _rec = lambda: Counter(y["slug"] for v in _REL.values() for y in v)
     if _rec()[_o["slug"]]: continue
     cont = _rec()
-    for host in sorted((h for h in A if h["slug"] != _o["slug"]), key=lambda h: _nota(h, _o), reverse=True):
+    for host in sorted((h for h in A if h["slug"] != _o["slug"]), key=lambda h: _nota(h, _o), reverse=True)[:5]:
         ult = _REL[host["slug"]][-1]
-        if cont[ult["slug"]] > 1:
+        if cont[ult["slug"]] > 1 and _nota(host, _o) >= 0.75 * _nota(host, ult):
             _REL[host["slug"]][-1] = _o; break
 def relacionados(a, n=3): return _REL[a["slug"]][:n]
 def bloco_leia(a):
-    cs = "".join(f'<a href="{pag_artigo(b)}"><img src="{miniatura(b)}" alt="{e(b["titulo"])}"{wh(miniatura(b))} loading="lazy" decoding="async"><span class="lt-sec">{e(SEC[b["secao"]][1])}</span><strong>{e(b["titulo"])}</strong></a>' for b in relacionados(a))
+    cs = "".join(f'<a href="{pag_artigo(b)}">{img_tag(miniatura(b), b["titulo"], tam="leia", corte=(.5, .5))}<span class="lt-sec">{e(SEC[b["secao"]][1])}</span><strong>{e(b["titulo"])}</strong></a>' for b in relacionados(a))
     return f'<aside class="leia-tambem" aria-label="Leia também"><h2>Leia também</h2><div class="lt-grade">{cs}</div></aside>'
 
 # ---- artigos: livro técnico ilustrado (manual, seção 6) ----
@@ -575,6 +800,8 @@ def capa_artigo(a):
     if not src: return None
     leg = LEGENDAS.get(chave_img(src))
     if not leg and src in CURSO_MORITO: leg = "Foto do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica."
+    if not leg and src in ORIGEM_CAPA: leg = ORIGEM_CAPA[src]
+    if leg: leg = _licencas(leg)
     if src.startswith("http") and not leg: return None
     return src, ALTS.get(chave_img(src)) or a["titulo"], leg
 
@@ -602,7 +829,7 @@ for a in A:
     capa_html = ""
     if cp:
         src, alt, leg = cp
-        capa_html = f'<figure class="capa">{img_tag(src, alt, eager=True)}{f"<figcaption>{leg}</figcaption>" if leg else ""}</figure>'
+        capa_html = f'<figure class="capa">{img_tag(src, alt, eager=True, tam="capa", corte=(.5, .45))}{f"<figcaption>{leg}</figcaption>" if leg else ""}</figure>'
     capa = foto_de(a)
     url_a = DOM.rstrip("/") + "/" + pag_artigo(a)
     imgs_a = [url_abs(u) for u in re.findall(r'<img src="([^"]+)"', a["corpo"])][:6]
@@ -722,7 +949,7 @@ w("fabricantes.html", pagina("fabricantes.html", "Fabricantes e lojas de marcena
 
 # ---- galeria ----
 gal = '<div class="wrap"><div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / Galeria</div><h1>Galeria</h1><p>A oficina, as ferramentas e algumas peças, ainda com cheiro de serragem. Toque numa foto para abrir o artigo relacionado.</p></div><div class="fotos">'
-gal += "".join(f'<a class="foto" href="{(f["link"].replace("artigo-", "artigo-", 1) + ".html") if f.get("link") else "galeria.html"}"><img src="{e(f["src"])}" alt="{e(f["alt"])}"{wh(f["src"])} loading="lazy" decoding="async"><span>{e(f.get("legenda",""))}</span></a>' for f in F)
+gal += "".join(f'<a class="foto" href="{(f["link"].replace("artigo-", "artigo-", 1) + ".html") if f.get("link") else "galeria.html"}"><img src="{e(f["src"])}"{resp(f["src"], TAM["galeria"])} alt="{e(f["alt"])}"{wh(f["src"])} loading="lazy" decoding="async"><span>{e(f.get("legenda",""))}</span></a>' for f in F)
 gal += "</div></div>"
 w("galeria.html", pagina("galeria.html", "Galeria — Serras & Formas", "Fotos da oficina na serra de Petrópolis: máquinas, ferramentas manuais, encaixes e peças prontas, cada uma ligada ao artigo que a explica.", gal, "galeria", classe="pg-lista"))
 
@@ -741,5 +968,13 @@ for _s in SECOES:
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f"  <url><loc>{base}{p}</loc>{('<lastmod>' + DATA_PAG[p] + '</lastmod>') if p in DATA_PAG else ''}</url>\n" for p in paginas) + "</urlset>\n")
 w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
+
+# versões reduzidas que nenhuma página usa mais (foto trocada, recorte mudado) saem da pasta media/derivadas/
+_usadas = {v for v in _SRCSET.values() for v in re.findall(r"(media/derivadas/[^ ,]+)", v)} | \
+          {x for r in _RECORTE.values() if r for x in re.findall(r"(media/derivadas/[^ ,]+)", r[1])}
+_pasta = os.path.join(OUT, DERIVADAS)
+if os.path.isdir(_pasta) and _usadas:
+    for _f in os.listdir(_pasta):
+        if f"{DERIVADAS}/{_f}" not in _usadas: os.remove(os.path.join(_pasta, _f))
 
 print("ok", len(os.listdir(OUT)), "arquivos na raiz")

@@ -17,7 +17,10 @@ O visual segue o *Manual de identidade visual e editorial* v1.0 (8/12/2026): fun
 
 - `_fonte/estilo.css`: tokens de cor e tipografia, cabeçalho, rodapé, páginas internas e o modelo de artigo (livro técnico ilustrado).
 - `_fonte/inicio.css`: a página inicial (revista editorial).
-- `_fonte/inicio.json`: **destaque da página inicial** (troque o `slug` e gere de novo), os 4 guias de "Comece por aqui" e as 3 fotos de "Da oficina". "Novos no acervo" sai sozinho, pela data.
+- `_fonte/inicio.json`: **destaque da página inicial** (troque o `slug` e gere de novo; `enquadramento`, como `50% 38%`, escolhe que parte da foto aparece no recorte), os 4 guias de "Comece por aqui" e as 3 fotos de "Da oficina". "Novos no acervo" sai sozinho, pela data.
+- `media/derivadas/`: versões reduzidas (WebP de 480, 800 e 1200 px) e recortes 3:2 das fotos usadas em cartões, capas e no corpo dos artigos, para o navegador baixar só o tamanho de que precisa (`srcset`). O gerador cria as que faltam e apaga as que nenhuma página usa mais; precisa da biblioteca Pillow (`pip install pillow`). Sem ela, o site sai com as fotos originais.
+- `busca.json`: índice da busca da Biblioteca, carregado só quando alguém começa a buscar. A ordem dos resultados é: palavra no título, nas palavras-chave (campo opcional `palavras` do artigo, endereço, seção e intertítulos), na descrição e no corpo; empate pela data.
+- "Leia também": os 3 artigos mais próximos pelo assunto (título, descrição, intertítulos e texto), com um bônus quando um artigo cita o outro.
 - `_fonte/site.js`: busca do cabeçalho, menu do celular, sumário e visualizador de diagramas (copiado para a raiz como `site.js`).
 - `media/fontes/`: EB Garamond e Inter (SIL Open Font License 1.1, licenças junto), servidas do próprio site.
 - Na geração, o corpo dos artigos recebe numeração das figuras (FIG. 01…), âncoras para o sumário, tabelas com rolagem própria no celular, destaque das notas de segurança e as cores e fontes da identidade nos diagramas. O texto em `artigos.json` não é alterado.

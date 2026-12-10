@@ -1,0 +1,20 @@
+{
+ "_como_usar": "Página inicial. DESTAQUE: troque o 'slug' pelo do artigo que vai em destaque (novo ou antigo) e rode python3 _fonte/gerar.py. 'titulo', 'chamada' e 'imagem' são opcionais: vazios, usam o título do artigo, a primeira frase do resumo e a capa do artigo. 'Novos no acervo' sai sozinho: os 3 artigos mais recentes pela data, sem repetir o destaque. COMECE POR AQUI e DA OFICINA são fixos: edite a lista quando quiser trocar.",
+ "destaque": {
+  "slug": "tabuas-de-corte-curvas-tupia",
+  "titulo": "Tábuas de corte com curvas acentuadas",
+  "chamada": "Gabaritos e tupia laminadora: como trabalhar formas curvas na madeira.",
+  "imagem": ""
+ },
+ "comece_por_aqui": [
+  {"slug": "plainas-de-metal-guia", "titulo": "Plainas de metal", "texto": "Princípio, história e regulagem.", "imagem": "media/plaina-stanley-morito.webp"},
+  {"slug": "formao-anatomia-e-tipos", "titulo": "O formão", "texto": "Anatomia, tipos e escolha.", "imagem": ""},
+  {"slug": "espiga-e-furo", "titulo": "Espiga e furo", "texto": "O encaixe que sustenta a marcenaria.", "imagem": "media/cunhas-espiga-passante.webp"},
+  {"slug": "escolher-armazenar-madeira", "titulo": "Escolher a madeira", "texto": "Umidade, cortes, empenos e defeitos.", "imagem": ""}
+ ],
+ "da_oficina": [
+  {"imagem": "media/mini-cadeira-cunhas.webp", "legenda": "Detalhes de construção", "alt": "Espigas passantes travadas por cunhas no assento da mini cadeira"},
+  {"imagem": "media/oficina-mesa-colagem.webp", "legenda": "O espaço de trabalho", "alt": "Mesa móvel de colagem da oficina, com tábuas em formatos diferentes"},
+  {"imagem": "media/plaina-bancada-oficina.webp", "legenda": "Ferramentas em uso", "alt": "Plaina de metal na bancada da oficina"}
+ ]
+}

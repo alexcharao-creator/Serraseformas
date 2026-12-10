@@ -574,6 +574,7 @@ def capa_artigo(a):
                 src = m.group(1); break
     if not src: return None
     leg = LEGENDAS.get(chave_img(src))
+    if not leg and src in CURSO_MORITO: leg = "Foto do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica."
     if src.startswith("http") and not leg: return None
     return src, ALTS.get(chave_img(src)) or a["titulo"], leg
 

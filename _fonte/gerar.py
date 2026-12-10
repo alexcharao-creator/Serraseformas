@@ -202,8 +202,36 @@ for _a in A:
 for _f in F:
     LEGENDAS.setdefault(chave_img(_f["src"]), e(_f.get("legenda", "")))
     ALTS.setdefault(chave_img(_f["src"]), _f.get("alt", ""))
+# fotos de terceiros (licença livre) baixadas e hospedadas no próprio site, com crédito, fonte e licença
+# (autorizado por Alexandre em 9/12/2026; originais conferidos no Wikimedia Commons)
+FOTOS_CC_LOCAIS = {
+ "media/formao-fiskars-12mm-nilsson.webp": {
+   "alt": "Formão de chanfro lateral de 12 mm, de cabo laranja, apoiado numa pedra",
+   "autor": "R. Henrik Nilsson", "licenca": "CC BY 4.0", "alteracao": "recortada",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Circa_2001_12_mm_bevel_edge_chisel_model_66120_by_Fiskars_Finland.jpg"},
+ "media/pranchas-empilhadas-shixart1985.webp": {
+   "alt": "Pranchas de madeira empilhadas numa oficina, vistas de perto",
+   "autor": "Shixart1985", "licenca": "CC BY 2.0", "alteracao": "recortada",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Stacked_wooden_planks_in_an_indoor_workshop_closeup.jpg"},
+}
+for _u, _f in FOTOS_CC_LOCAIS.items(): ALTS.setdefault(_u, _f["alt"])
+def _link_licenca(t):
+    """Liga "CC BY 4.0", "CC BY-SA 3.0" etc. à página da licença (texto já escapado)."""
+    return re.sub(r"\bCC (BY(?:-NC)?(?:-SA|-ND)?) (\d\.\d)\b",
+                  lambda x: f'<a href="https://creativecommons.org/licenses/{LICENCAS_CC.get(x.group(1), x.group(1).lower())}/{x.group(2)}/" target="_blank" rel="license noopener">{x.group(0)}</a>', t)
+def credito_html(src):
+    """Crédito em HTML para a linha de créditos de uma página (autor com link da fonte, licença com link)."""
+    f = FOTOS_CC_LOCAIS.get(src)
+    if f:
+        alt = f", {e(f['alteracao'])}" if f.get("alteracao") else ""
+        return (f'Foto: <a href="{e(f["fonte"])}" rel="noopener">{e(f["autor"])}</a>, '
+                f'{_link_licenca(e(f["licenca"]))}, via Wikimedia Commons{alt}')
+    c = credito_de(src)
+    return _link_licenca(e(c)) if c else ""
 def credito_de(src):
     """Crédito publicado na legenda da foto (span.credito/sf-credit ou "Foto: ...")."""
+    f = FOTOS_CC_LOCAIS.get(src)
+    if f: return f'Foto: {f["autor"]}, {f["licenca"]}, via Wikimedia Commons' + (f', {f["alteracao"]}' if f.get("alteracao") else "")
     leg = LEGENDAS.get(chave_img(src))
     if not leg: return ""
     m = re.search(r'<span class="(?:credito|sf-credit)">(.*?)</span>', leg, flags=re.S)
@@ -566,9 +594,9 @@ creditos = []
 if any(u in CURSO_MORITO for u in usadas_inicio):
     creditos.append("Fotos do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica")
 for u in dict.fromkeys(usadas_inicio):
-    c = credito_de(u)
+    c = credito_html(u)
     if u not in CURSO_MORITO and c and c not in creditos: creditos.append(c)
-bloco_creditos = f'<p class="creditos">Créditos das imagens desta página: {e("; ".join(creditos))}.</p>' if creditos else ""
+bloco_creditos = f'<p class="creditos">Créditos das imagens desta página: {"; ".join(creditos)}.</p>' if creditos else ""
 
 inicio = f"""<div class="wrap">
 <h1 class="sr">Serras &amp; Formas: artigos e técnicas de marcenaria em português</h1>

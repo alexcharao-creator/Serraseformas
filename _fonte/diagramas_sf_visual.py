@@ -3247,6 +3247,301 @@ DIAGRAMAS_MT = {
     "mt-sarrafo": mt_sarrafo,
 }
 
+
+# ---------- Do sarrafo ao bastão: arredondar à mão no berço em V (Técnicas e encaixes, 12/12/2026) ----------
+# Identidade Carvalho e Papel: peça em Madeira clara, gabarito em Carvalho, plaina em Aço; Terracota só em
+# linhas de corte, cotas e pontos de contato. Geometria calculada (sulco de 90°, Ø 30 mm), esquemas sem escala.
+SB_PECA = MADEIRA_CLARA; SB_GAB = CARVALHO
+
+
+def sb_pts(pts):
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z"
+
+
+def sb_v(cx, vy, meia=45, base=25, larg=80):
+    """Fatia do gabarito em corte: bloco com sulco de 90° de vértice (cx, vy) e meia abertura 'meia'."""
+    top = vy - meia
+    return p(sb_pts([(cx - larg, vy + base), (cx + larg, vy + base), (cx + larg, top), (cx + meia, top),
+                     (cx, vy), (cx - meia, top), (cx - larg, top)]), fill=SB_GAB, stroke=GRAFITE, sw=2)
+
+
+def sb_quadrado_no_v(cx, vy, a):
+    """Quadrado de lado a apoiado nas duas faces do V, quina para cima."""
+    h = a / math.sqrt(2)
+    return [(cx, vy - 2 * h), (cx + h, vy - h), (cx, vy), (cx - h, vy - h)]
+
+
+def sb_gabarito():
+    title = "O gabarito: um V e um batente"
+    b = [t(20, 100, "1 · Em corte: dois sulcos na mesma tábua", 16, 600, anchor="start")]
+    # tábua de cutelo: sulco fundo em cima, sulco raso embaixo
+    x0, x1, y0, y1 = 150, 250, 160, 340
+    b.append(p(sb_pts([(x0, y0), (165, y0), (200, y0 + 35), (235, y0), (x1, y0), (x1, y1), (220, y1),
+                       (200, y1 - 20), (180, y1), (x0, y1)]), fill=SB_GAB, stroke=GRAFITE, sw=2))
+    for xx in (163, 177, 223, 237):
+        b.append(p(f"M{xx} {y0 + 40} L{xx} {y1 - 26}", stroke=NOGUEIRA, sw=1, extra=' stroke-opacity=".5"'))
+    b.append(p(sb_pts(sb_quadrado_no_v(200, y0 + 35, 44)), fill=SB_PECA, stroke=GRAFITE, sw=2))
+    b.append(c(200, y0 + 35, 3.5, fill=TERRACOTA, stroke=TERRACOTA, sw=1))
+    b.append(p(f"M{x1 + 4} {y0 + 12} L272 {y0 + 12}", stroke=NOGUEIRA, sw=1))
+    b.append(t(278, y0 + 8, "sulco fundo:", 12.5, 600, anchor="start"))
+    b.append(t(278, y0 + 25, "sarrafos grossos", 12.5, anchor="start"))
+    b.append(p(f"M{x1 + 4} {y1 - 24} L272 {y1 - 24}", stroke=NOGUEIRA, sw=1))
+    b.append(t(278, y1 - 28, "sulco raso:", 12.5, 600, anchor="start"))
+    b.append(t(278, y1 - 11, "sarrafos finos", 12.5, anchor="start"))
+    b.append(p(f"M{x0 - 4} {y0 + 90} L126 {y0 + 90}", stroke=NOGUEIRA, sw=1))
+    b.append(t(120, y0 + 86, "tábua", 12.5, 600, anchor="end"))
+    b.append(t(120, y0 + 103, "de cutelo", 12.5, anchor="end"))
+    b.append(p(f"M20 {y1 + 2} L380 {y1 + 2}", stroke=NOGUEIRA, sw=1.5))
+    b.append(t(200, y1 + 34, "use o sulco que combina com a espessura", 12.5))
+    b.append(t(200, y1 + 52, "da peça; para trocar, vire a tábua", 12.5))
+    b.append(linha_div(446))
+    b.append(t(20, 480, "2 · De lado: a peça encosta no batente", 16, 600, anchor="start"))
+    yb = 640  # topo da bancada
+    b.append(r(10, yb, 380, 16, fill=AREIA, stroke=NOGUEIRA, sw=1.5, rx=0))
+    b.append(r(56, 566, 290, 44, fill=SB_PECA, stroke=GRAFITE, sw=2, rx=0))      # peça: a parte de baixo fica no sulco
+    b.append(r(30, 590, 316, 50, fill=SB_GAB, stroke=GRAFITE, sw=2, rx=0))       # gabarito, visto de lado, na frente
+    b.append(p("M56 610 L346 610", stroke=GRAFITE, sw=1.2, extra=' stroke-dasharray="5 4" stroke-opacity=".7"'))
+    b.append(r(346, 556, 26, 84, fill=SB_GAB, stroke=GRAFITE, sw=2, rx=0))      # batente parafusado na ponta
+    for yy in (572, 612):
+        b.append(c(359, yy, 3.5, fill=ACO, stroke=GRAFITE, sw=1.2))
+    b.append(plaina_bancada(170, 566, 120))
+    b.append(seta(176, 512, 316, 512, color=NOGUEIRA, sw=2.4, head=7))
+    b.append(t(246, 503, "avanço da plaina", 12.5, 600, NOGUEIRA))
+    b.append(p("M364 552 L364 534", stroke=NOGUEIRA, sw=1))
+    b.append(t(372, 528, "batente", 12.5, 600, anchor="end"))
+    b.append(t(42, 690, "a linha tracejada é o fundo do sulco:", 12.5, anchor="start"))
+    b.append(t(42, 708, "a peça fica meio embutida no gabarito", 12.5, anchor="start"))
+    b.append(t(42, 736, "o gabarito fica preso à bancada; a plaina", 12.5, anchor="start"))
+    b.append(t(42, 754, "empurra a peça contra o batente", 12.5, anchor="start"))
+    H = H_(780, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def sb_octogono():
+    title = "Risque o octógono no topo"
+    b = [t(20, 100, "1 · Pelas diagonais (sarrafo de 30 mm)", 16, 600, anchor="start")]
+    k = 6                     # px por mm
+    cx, cy, m = 200, 230, 15 * k
+    x0, y0, x1, y1 = cx - m, cy - m, cx + m, cy + m
+    b.append(r(x0, y0, 2 * m, 2 * m, fill=SB_PECA, stroke=GRAFITE, sw=2, rx=0))
+    # aneis do topo, discretos
+    b.append(p(f"M{x0} {y0} L{x1} {y1} M{x1} {y0} L{x0} {y1}", stroke=NOGUEIRA, sw=1.2, extra=' stroke-dasharray="5 4"'))
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="{m}" fill="none" stroke="{CARVALHO}" stroke-width="1.6" stroke-dasharray="3 3"/>')
+    # octógono: retas a 45° tangentes ao círculo, cortando os quatro cantos
+    rc = m / math.cos(math.pi / 8)
+    octo = [(cx + rc * math.cos(math.pi / 8 + i * math.pi / 4), cy + rc * math.sin(math.pi / 8 + i * math.pi / 4)) for i in range(8)]
+    b.append(p(sb_pts(octo), stroke=GRAFITE, sw=2))
+    d = m / math.sqrt(2)
+    for sx, sy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        b.append(c(cx + sx * d, cy + sy * d, 4, fill=TERRACOTA, stroke=TERRACOTA, sw=1))
+    b.append(c(cx, cy, 3, fill=GRAFITE, stroke=GRAFITE, sw=1))
+    # cota de 15 mm ao longo da diagonal (sup. direita)
+    b.append(p(f"M{cx + 7:.1f} {cy - 7 - 10:.1f} L{cx + d + 7:.1f} {cy - d - 7 - 10:.1f}", stroke=TERRACOTA, sw=1.5))
+    b.append(t(cx + 20, cy - 52, "15 mm", 12, 600, TERRACOTA, anchor="end"))
+    b.append(mt_cota_h(x0, x1, y0 - 14, "30 mm"))
+    b.append(t(200, 356, "do centro, meça metade da espessura em cada", 12.5))
+    b.append(t(200, 374, "diagonal; por esses pontos, risque a 45°", 12.5))
+    b.append(linha_div(396))
+    b.append(t(20, 430, "2 · Ou pela regra 7–10–7, na face", 16, 600, anchor="start"))
+    # a face de 30 mm vista de frente, com as duas linhas ao longo do comprimento
+    fx0, fx1, fy0, fy1 = 110, 290, 470, 560
+    b.append(r(fx0, fy0, fx1 - fx0, fy1 - fy0, fill=SB_PECA, stroke=GRAFITE, sw=2, rx=0))
+    for xx in (fx0 + 8.75 * k, fx1 - 8.75 * k):
+        b.append(p(f"M{xx:.1f} {fy0} L{xx:.1f} {fy1}", stroke=GRAFITE, sw=2))
+    b.append(p(f"M{fx0} {fy1 + 14} L{fx1} {fy1 + 14}", stroke=TERRACOTA, sw=1.5))
+    for xx in (fx0, fx0 + 8.75 * k, fx1 - 8.75 * k, fx1):
+        b.append(p(f"M{xx:.1f} {fy1 + 8} L{xx:.1f} {fy1 + 20}", stroke=TERRACOTA, sw=1.5))
+    b.append(t(fx0 + 8.75 * k / 2, fy1 + 36, "8,75", 12, 600, TERRACOTA))
+    b.append(t(200, fy1 + 36, "12,5", 12, 600, TERRACOTA))
+    b.append(t(fx1 - 8.75 * k / 2, fy1 + 36, "8,75", 12, 600, TERRACOTA))
+    b.append(t(fx1 + 8, fy1 + 36, "mm", 12, 600, TERRACOTA, anchor="start"))
+    b.append(t(fx0 + 8.75 * k / 2, fy0 - 10, "7", 13, 600, NOGUEIRA))
+    b.append(t(200, fy0 - 10, "10", 13, 600, NOGUEIRA))
+    b.append(t(fx1 - 8.75 * k / 2, fy0 - 10, "7", 13, 600, NOGUEIRA))
+    b.append(t(200, 626, "7 + 10 + 7 = 24 partes; 30 mm ÷ 24 = 1,25 mm", 12.5))
+    b.append(t(200, 644, "a conta exata dá 8,8 · 12,4 · 8,8 mm", 12, fill=NOGUEIRA, italic=True))
+    b.append(t(200, 672, "risque as duas linhas nas quatro faces", 12.5))
+    H = H_(700, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def sb_sequencia():
+    title = "Quina para cima, sempre"
+    a = 60                                     # lado do quadrado (Ø 30 mm a 2 px/mm)
+    rr = a / 2                                 # raio do círculo inscrito
+    b = []
+    paineis = [(105, 250, "1 · O quadrado no V"), (295, 250, "2 · Aplaine a quina"),
+               (105, 470, "3 · Gire 90°, 4 vezes"), (295, 470, "4 · Para 16: gire 22,5°")]
+    for cx, vy, rot in paineis:
+        b.append(t(cx, vy - 130, rot, 13.5, 600))
+        b.append(sb_v(cx, vy))
+    # 1: quadrado, quina para cima; linha de corte até o octógono
+    cx, vy = paineis[0][:2]
+    b.append(p(sb_pts(sb_quadrado_no_v(cx, vy, a)), fill=SB_PECA, stroke=GRAFITE, sw=2))
+    yc = vy - rr * math.sqrt(2)                  # centro da peça
+    yt = yc - rr                                 # altura da nova face
+    hw = rr * math.tan(math.pi / 8)
+    b.append(p(f"M{cx - hw - 18:.1f} {yt:.1f} L{cx + hw + 18:.1f} {yt:.1f}", stroke=TERRACOTA, sw=1.8, extra=' stroke-dasharray="5 3"'))
+    b.append(c(cx - a / math.sqrt(2) / 2, vy - a / math.sqrt(2) / 2, 3.5, fill=TERRACOTA, stroke=TERRACOTA, sw=1))
+    b.append(c(cx + a / math.sqrt(2) / 2, vy - a / math.sqrt(2) / 2, 3.5, fill=TERRACOTA, stroke=TERRACOTA, sw=1))
+    b.append(t(cx, vy + 46, "apoio em duas faces", 12, fill=NOGUEIRA, italic=True))
+    # 2: a quina de cima vira face; plaina por cima
+    cx, vy = paineis[1][:2]
+    yc = vy - rr * math.sqrt(2); h = a / math.sqrt(2)
+    # quadrado com a quina de cima cortada na reta y = yc - rr
+    dy = (yc - rr) - (vy - 2 * h)
+    pts = [(cx - dy, yc - rr), (cx + dy, yc - rr), (cx + h, vy - h), (cx, vy), (cx - h, vy - h)]
+    b.append(p(sb_pts(pts), fill=SB_PECA, stroke=GRAFITE, sw=2))
+    b.append(r(cx - 50, yc - rr - 16, 100, 16, fill=ACO, stroke=GRAFITE, sw=2, rx=3))
+    b.append(t(cx, yc - rr - 22, "sola da plaina", 11.5, fill=NOGUEIRA, italic=True))
+    b.append(t(cx, vy + 46, "até as duas linhas", 12, fill=NOGUEIRA, italic=True))
+    # 3: octógono apoiado em duas faces; seta de giro
+    cx, vy = paineis[2][:2]
+    yc = vy - rr * math.sqrt(2)
+    b.append(mt_poligono(cx, yc, rr / math.cos(math.pi / 8), 8, fill=SB_PECA, stroke=GRAFITE, sw=2, rot=math.pi / 8))
+    b.append(p(f"M{cx + 42:.1f} {yc - 22:.1f} A 46 46 0 0 0 {cx - 30:.1f} {yc - 36:.1f}", stroke=NOGUEIRA, sw=2))
+    b.append(p(f"M{cx - 22:.1f} {yc - 42:.1f} L{cx - 30:.1f} {yc - 36:.1f} L{cx - 24:.1f} {yc - 28:.1f}", stroke=NOGUEIRA, sw=2))
+    b.append(t(cx, vy + 46, "oito faces iguais", 12, fill=NOGUEIRA, italic=True))
+    # 4: octógono girado 22,5°, apoiado em duas quinas; nova linha de corte
+    cx, vy = paineis[3][:2]
+    R8 = rr / math.cos(math.pi / 8)
+    yc = vy - R8 * math.sqrt(2)
+    b.append(mt_poligono(cx, yc, R8, 8, fill=SB_PECA, stroke=GRAFITE, sw=2, rot=-math.pi / 2))
+    for s in (-1, 1):
+        b.append(c(cx + s * R8 / math.sqrt(2), yc + R8 / math.sqrt(2), 3.5, fill=TERRACOTA, stroke=TERRACOTA, sw=1))
+    y16 = yc - rr                                # a nova face fica a um raio do centro
+    b.append(p(f"M{cx - 16:.1f} {y16:.1f} L{cx + 16:.1f} {y16:.1f}", stroke=TERRACOTA, sw=1.8, extra=' stroke-dasharray="5 3"'))
+    b.append(t(cx, vy + 46, "apoio em duas quinas", 12, fill=TERRACOTA, italic=True))
+    b.append(linha_div(548))
+    b.append(t(200, 580, "num V de 90°, o quadrado e o octógono", 12.5))
+    b.append(t(200, 598, "se apoiam em duas faces, firmes; a partir", 12.5))
+    b.append(t(200, 616, "dos 16 lados, a peça toca o V pelas quinas:", 12.5))
+    b.append(t(200, 634, "segure contra o batente e tire aparas finas", 12.5))
+    H = H_(664, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def sb_fibra_peca(y, sobe):
+    """Sarrafo de lado com a fibra inclinada: 'sobe' = a fibra sobe no sentido do avanço (contra a fibra)."""
+    g = [r(30, y, 340, 44, fill=SB_PECA, stroke=GRAFITE, sw=2, rx=0)]
+    inc = -0.16 if sobe else 0.16
+    x = -260
+    while x < 420:
+        # reta de inclinação 'inc' (positiva desce para a direita), recortada no retângulo
+        pts = []
+        for i in range(0, 341, 4):
+            xx = 30 + i
+            yy = y + 22 + (xx - (x + 200)) * inc
+            if y + 2 < yy < y + 42:
+                pts.append((xx, yy))
+        if len(pts) > 1:
+            g.append(p("M" + " L".join(f"{a:.1f} {b_:.1f}" for a, b_ in pts), stroke=NOGUEIRA, sw=1.2, extra=' stroke-opacity=".9"'))
+        x += 26
+    return "".join(g)
+
+
+def sb_fibra():
+    title = "Quando a fibra vira, vire a peça"
+    b = [t(20, 100, "1 · A favor da fibra", 16, 600, anchor="start")]
+    b.append(sb_fibra_peca(170, False))
+    b.append(plaina_bancada(150, 170, 120))
+    b.append(seta(40, 236, 360, 236, color=NOGUEIRA, sw=2.2, head=7))
+    b.append(t(200, 256, "avanço", 12, 600, NOGUEIRA))
+    b.append(t(200, 282, "a fibra desce no sentido do avanço:", 12.5))
+    b.append(t(200, 300, "a lâmina corta e a apara sai lisa", 12.5))
+    b.append(linha_div(322))
+    b.append(t(20, 356, "2 · Contra a fibra", 16, 600, anchor="start"))
+    b.append(sb_fibra_peca(426, True))
+    # arrancamento à frente da lâmina
+    b.append(p("M232 426 L238 432 L244 427 L250 434 L257 428 L263 433 L270 426", stroke=TERRACOTA, sw=2, fill=PAPEL))
+    b.append(plaina_bancada(150, 426, 120))
+    b.append(seta(40, 492, 360, 492, color=NOGUEIRA, sw=2.2, head=7))
+    b.append(t(200, 512, "avanço", 12, 600, NOGUEIRA))
+    b.append(t(200, 538, "a fibra sobe à frente da lâmina, racha", 12.5))
+    b.append(t(200, 556, "adiante do corte e arranca lascas", 12.5, fill=TERRACOTA))
+    b.append(linha_div(578))
+    b.append(t(20, 612, "3 · Vire de ponta a ponta", 16, 600, anchor="start"))
+    b.append(r(40, 640, 250, 26, fill=SB_PECA, stroke=GRAFITE, sw=2, rx=0))
+    b.append(t(56, 658, "A", 13, 600, NOGUEIRA)); b.append(t(274, 658, "B", 13, 600, NOGUEIRA))
+    b.append(r(294, 630, 16, 46, fill=SB_GAB, stroke=GRAFITE, sw=2, rx=0))
+    b.append(r(40, 712, 250, 26, fill=SB_PECA, stroke=GRAFITE, sw=2, rx=0))
+    b.append(t(56, 730, "B", 13, 600, NOGUEIRA)); b.append(t(274, 730, "A", 13, 600, NOGUEIRA))
+    b.append(r(294, 702, 16, 46, fill=SB_GAB, stroke=GRAFITE, sw=2, rx=0))
+    b.append(p("M330 653 Q366 689 330 725", stroke=NOGUEIRA, sw=2))
+    b.append(p("M338 721 L330 725 L333 716", stroke=NOGUEIRA, sw=2))
+    b.append(t(302, 624, "batente", 11.5, fill=NOGUEIRA, italic=True))
+    b.append(t(200, 770, "a plaina e o batente não mudam de lado:", 12.5))
+    b.append(t(200, 788, "quem troca de ponta é a peça", 12.5))
+    H = H_(812, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def sb_lados():
+    title = "Quantos lados até o redondo?"
+    b = [t(20, 100, "Sarrafo de Ø 30 mm: quanto a quina passa do círculo", 12.5, fill=NOGUEIRA, anchor="start", italic=True)]
+    rr = 60                                     # 15 mm a 4 px/mm
+    casos = [(105, 215, 4), (295, 215, 8), (105, 445, 16), (295, 445, 32)]
+    for cx, cy, n in casos:
+        Rn = rr / math.cos(math.pi / n)
+        rot = -math.pi / 2 + math.pi / n
+        b.append(mt_poligono(cx, cy, Rn, n, fill=SB_PECA, stroke=GRAFITE, sw=1.8, rot=rot))
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{TERRACOTA}" stroke-width="1.4" stroke-dasharray="4 3"/>')
+        exc = 15 * (1 / math.cos(math.pi / n) - 1)
+        txt = f"{exc:.2f}".replace(".", ",") if exc < 0.1 else f"{exc:.1f}".replace(".", ",")
+        b.append(t(cx, cy + 112, f"{n} lados", 14, 600))
+        b.append(t(cx, cy + 130, f"quina a {txt} mm do círculo", 12, 600, TERRACOTA))
+    b.append(linha_div(600))
+    b.append(t(200, 632, "cada volta dobra o número de lados e tira", 12.5))
+    b.append(t(200, 650, "quinas cada vez menores; com 32 lados, o", 12.5))
+    b.append(t(200, 668, "excesso é menor que uma apara de plaina", 12.5))
+    b.append(t(200, 698, "excesso = r × (1 / cos(180° ÷ n) − 1)", 12, fill=NOGUEIRA, italic=True))
+    H = H_(724, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def sb_berco():
+    title = "Peças longas: berço com pontas"
+    b = [t(20, 100, "1 · De lado", 16, 600, anchor="start")]
+    # base e cabeceiras do berço; a peça gira entre duas pontas de parafuso
+    b.append(r(20, 236, 360, 16, fill=SB_GAB, stroke=GRAFITE, sw=2, rx=0))
+    b.append(r(20, 150, 360, 86, fill=AREIA, stroke=GRAFITE, sw=1.5, rx=0, extra=' fill-opacity=".55"'))
+    b.append(r(20, 150, 22, 86, fill=SB_GAB, stroke=GRAFITE, sw=2, rx=0))
+    b.append(r(358, 150, 22, 86, fill=SB_GAB, stroke=GRAFITE, sw=2, rx=0))
+    b.append(r(46, 178, 308, 36, fill=SB_PECA, stroke=GRAFITE, sw=2, rx=0))
+    for x0, s in ((42, 1), (358, -1)):
+        b.append(p(f"M{x0} 192 L{x0 + s * 10} 196 L{x0} 200 Z", fill=ACO, stroke=GRAFITE, sw=1.5))
+    b.append(p("M30 196 L370 196", stroke=TERRACOTA, sw=1.2, extra=' stroke-dasharray="6 4"'))
+    b.append(plaina_bancada(140, 150, 120))
+    b.append(t(200, 276, "a lateral do berço (ao fundo) fica um raio", 12.5))
+    b.append(t(200, 294, "acima do eixo das pontas", 12.5))
+    b.append(linha_div(316))
+    b.append(t(20, 350, "2 · Em corte", 16, 600, anchor="start"))
+    cx, cy, rr = 200, 470, 50
+    b.append(p(sb_pts([(100, 560), (300, 560), (300, cy - rr), (276, cy - rr), (276, 536), (124, 536), (124, cy - rr), (100, cy - rr)]),
+               fill=SB_GAB, stroke=GRAFITE, sw=2))
+    b.append(mt_poligono(cx, cy, rr / math.cos(math.pi / 16), 16, fill=AREIA, stroke=NOGUEIRA, sw=1.2, rot=math.pi / 16))
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="{SB_PECA}" stroke="{GRAFITE}" stroke-width="2"/>')
+    b.append(c(cx, cy, 4, fill=ACO, stroke=GRAFITE, sw=1.5))
+    b.append(r(80, cy - rr - 16, 240, 16, fill=ACO, stroke=GRAFITE, sw=2, rx=3))
+    b.append(t(200, cy - rr - 24, "sola da plaina, apoiada nas laterais", 12, fill=NOGUEIRA, italic=True))
+    b.append(mt_cota_v(cx + 6, cy - rr, cy, "r"))
+    b.append(t(cx, cy + 22, "eixo", 11.5, 600, NOGUEIRA))
+    b.append(t(200, 594, "as últimas passadas correm sobre as", 12.5))
+    b.append(t(200, 612, "laterais: quando a sola encosta, a peça", 12.5))
+    b.append(t(200, 630, "chegou ao diâmetro de ponta a ponta", 12.5))
+    H = H_(656, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+DIAGRAMAS_SB = {
+    "sb-gabarito": sb_gabarito,
+    "sb-octogono": sb_octogono,
+    "sb-sequencia": sb_sequencia,
+    "sb-fibra": sb_fibra,
+    "sb-lados": sb_lados,
+    "sb-berco": sb_berco,
+}
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -3275,6 +3570,7 @@ DIAGRAMAS.update(DIAGRAMAS_L7)
 DIAGRAMAS.update(DIAGRAMAS_L8)
 DIAGRAMAS.update(DIAGRAMAS_MD)
 DIAGRAMAS.update(DIAGRAMAS_MT)
+DIAGRAMAS.update(DIAGRAMAS_SB)
 
 
 if __name__ == "__main__":

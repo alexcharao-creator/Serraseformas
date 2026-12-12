@@ -3,7 +3,7 @@
 Uso (na raiz do repositório): python3 _fonte/gerar.py [--dominio https://www.serraseformas.com.br]
 As páginas são escritas na raiz do repositório; a pasta media/ é mantida como está.
 
-Identidade visual "Carvalho e Papel" (manual v1.0, 8/12/2026): visual em _fonte/estilo.css
+Identidade visual "Carvalho e Papel" (manual v2.0, 12/12/2026): visual em _fonte/estilo.css
 (base, páginas e artigos) e _fonte/inicio.css (página inicial); comportamentos em _fonte/site.js;
 destaque, guias e fotos da página inicial em _fonte/inicio.json."""
 import json, re, sys, os, shutil, html, math, unicodedata
@@ -92,7 +92,7 @@ def wh(src):
 
 # ---- versões reduzidas das fotos locais (WebP 480/800/1200 px) para srcset ----
 # Feitas uma vez em media/derivadas/; o nome leva a impressão digital da foto original, então só são refeitas
-# se a foto mudar (as antigas saem na limpeza do fim). Sem a biblioteca PIL,
+# se a foto mudar; derivados antigos são preservados para auditoria. Sem a biblioteca PIL,
 # o site sai sem srcset (com a foto original), como antes.
 DERIVADAS, LARGURAS = "media/derivadas", (480, 800, 1200)
 _SRCSET, _IMPRESSAO = {}, {}
@@ -127,20 +127,23 @@ def srcset(src):
     return r
 _RECORTE = {}
 def recorte(src, fx=0.5, fy=0.5, prop=1.5):
-    """Versões já recortadas em 3:2, no mesmo ponto que o object-fit: cover mostraria (object-position fx, fy).
-    Para cartões e capas, cujas caixas são 3:2 ou mais largas: a imagem na tela é a mesma, o arquivo é menor."""
+    """Recorte editorial único, a partir do original. O HTML usa a proporção resultante.
+    Nunca recortar um derivado; nunca ampliar. A proporção integra a chave do arquivo.
+    """
+    fx, fy = max(0, min(1, fx)), max(0, min(1, fy))
     k = (src, fx, fy, prop)
     if k in _RECORTE: return _RECORTE[k]
     r, d = None, dim(src)
-    if d and src.startswith("media/") and src.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and abs(d[0] / d[1] - prop) > 0.03:
+    if d and src.startswith("media/") and not src.startswith(DERIVADAS + "/") and src.lower().endswith((".jpg", ".jpeg", ".webp")) and abs(d[0] / d[1] - prop) > 0.015:
         try:
             from PIL import Image
             W, H = d
             if W / H > prop: cw, ch = round(H * prop), H; cx, cy = round((W - cw) * fx), 0
             else: cw, ch = W, round(W / prop); cx, cy = 0, round((H - ch) * fy)
             orig = os.path.join(OUT, unquote(src))
-            nome = os.path.splitext(unquote(src)[len("media/"):])[0].replace("/", "-") + f"-{impressao(src)}-r{round(fx*100)}-{round(fy*100)}"
-            larg = [lw for lw in LARGURAS if lw < cw * 0.9] + [min(cw, 1600)]
+            ratio = "43" if abs(prop - 4/3) < .001 else "32"
+            nome = os.path.splitext(unquote(src)[len("media/"):])[0].replace("/", "-") + f"-{impressao(src)}-cp2-{ratio}-r{round(fx*100)}-{round(fy*100)}"
+            larg = sorted(set([lw for lw in LARGURAS if lw < cw * 0.9] + [min(cw, 1600)]))
             partes = []
             for lw in larg:
                 rel = f"{DERIVADAS}/{nome}-{lw}.webp"; dest = os.path.join(OUT, rel)
@@ -148,30 +151,31 @@ def recorte(src, fx=0.5, fy=0.5, prop=1.5):
                     os.makedirs(os.path.dirname(dest), exist_ok=True)
                     with Image.open(orig) as im:
                         im = im.convert("RGB").crop((cx, cy, cx + cw, cy + ch))
-                        im.resize((lw, round(lw / prop)), Image.LANCZOS).save(dest, "WEBP", quality=78, method=6)
+                        im.resize((lw, round(lw * ch / cw)), Image.LANCZOS).save(dest, "WEBP", quality=82, method=6)
                 partes.append((rel, lw))
-            r = (partes[-1][0], ", ".join(f"{a} {b}w" for a, b in partes), (partes[-1][1], round(partes[-1][1] / prop)))
+            r = (partes[-1][0], ", ".join(f"{a} {b}w" for a, b in partes), (partes[-1][1], round(partes[-1][1] * ch / cw)))
         except Exception:
             r = None
     _RECORTE[k] = r
     return r
+
 def foco(v):
-    """'50% 38%' ou palavras (center, top…) → frações (x, y)."""
     m = {"left": 0, "top": 0, "center": .5, "right": 1, "bottom": 1}
     xs = [(float(t[:-1]) / 100 if t.endswith("%") else m.get(t, .5)) for t in (v or "").split()]
-    if len(xs) == 1: xs.append(.5)
-    return (xs[0], xs[1]) if xs else (.5, .5)
+    if len(xs) == 1:
+        return (.5, xs[0]) if v in ("top", "bottom") else (xs[0], .5)
+    return tuple(xs[:2]) if xs else (.5, .5)
 
 def resp(src, sizes):
     ss = srcset(src)
     return f' srcset="{ss}" sizes="{sizes}"' if ss else ""
 TAM = {  # larguras de exibição (atributo sizes), por lugar
- "destaque": "(max-width: 850px) 100vw, 722px",
- "cartao": "(max-width: 740px) 100vw, (max-width: 850px) 50vw, 410px",
+ "destaque": "(max-width: 550px) calc(100vw - 40px), (max-width: 850px) 89vw, 690px",
+ "cartao": "(max-width: 550px) calc(100vw - 40px), (max-width: 740px) 89vw, (max-width: 900px) 43vw, 410px",
  "guia": "(max-width: 550px) 100vw, (max-width: 900px) 50vw, 300px",
  "cultura": "(max-width: 740px) 100vw, 420px",
  "sobre": "190px",
- "capa": "(max-width: 850px) 100vw, 610px",
+ "capa": "(max-width: 550px) calc(100vw - 40px), (max-width: 850px) 89vw, 610px",
  "leia": "(max-width: 550px) 100vw, (max-width: 850px) 50vw, 230px",
  "galeria": "(max-width: 550px) 100vw, 300px",
  "corpo": "(max-width: 550px) calc(100vw - 40px), (max-width: 850px) 89vw, 740px",
@@ -289,13 +293,13 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
         cur = ' aria-current="page"' if k == ativo else ""
         return f'<a href="{href}"{cur}{extra}>{rot}</a>'
     nav = (item("biblioteca.html", "Biblioteca", "biblioteca") + item("escolas.html", "Escolas e cursos", "cursos")
-           + item("referencias.html", "Referências", "referencias") + item("galeria.html", "Galeria", "galeria")
+           + item("referencias.html", "Referências", "referencias") + item("galeria.html", "Galeria", "galeria") + item("contato.html", "Contato", "contato")
            + f'<a class="buscar" href="biblioteca.html#q">{LUPA}Buscar</a>')
     nav_movel = (item("biblioteca.html", "Biblioteca", "biblioteca")
                  + f'<a class="buscar" href="biblioteca.html#q" aria-label="Buscar no acervo">{LUPA}Buscar</a>'
                  + '<details class="mais"><summary aria-label="Menu: mais páginas"><span aria-hidden="true">☰</span> Menu</summary><div class="mais-links">'
                  + item("index.html", "Início", "inicio") + item("escolas.html", "Escolas e cursos", "cursos")
-                 + item("referencias.html", "Referências", "referencias") + item("galeria.html", "Galeria", "galeria") + "</div></details>")
+                 + item("referencias.html", "Referências", "referencias") + item("galeria.html", "Galeria", "galeria") + item("contato.html", "Contato", "contato") + "</div></details>")
     url = DOM.rstrip("/") + "/" + ("" if nome == "index.html" else nome)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -336,7 +340,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 <footer class="rodape">
 <div class="rod-marca"><strong>Serras &amp; Formas</strong><span>A arte de trabalhar a madeira</span><span>Petrópolis, Serra Fluminense</span></div>
 <div class="rod-assina"><small>Um projeto pessoal de compartilhamento de conhecimento, por</small>{ASSINATURA}</div>
-<div class="rod-links"><nav aria-label="Rodapé"><a href="biblioteca.html">Biblioteca</a><a href="escolas.html">Escolas</a><a href="referencias.html">Referências</a><a href="fabricantes.html">Fabricantes</a><a href="galeria.html">Galeria</a></nav><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span></div>
+<div class="rod-links"><nav aria-label="Rodapé"><a href="biblioteca.html">Biblioteca</a><a href="escolas.html">Escolas</a><a href="referencias.html">Referências</a><a href="fabricantes.html">Fabricantes</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span></div>
 </footer>
 </body>
 </html>
@@ -541,9 +545,9 @@ def primeira_frase(t):
     t = re.sub(r"\s+", " ", t).strip()
     m = re.match(r"(.+?[.!?])(\s|$)", t)
     return m.group(1) if m else t
-def img_tag(src, alt, cls="", eager=False, extra="", tam="", corte=None):
+def img_tag(src, alt, cls="", eager=False, extra="", tam="", corte=None, preservar=False):
     lz = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    rc = recorte(src, *corte) if corte else None
+    rc = recorte(src, *corte) if corte and not preservar else None
     if rc:
         attrs = f'src="{e(rc[0])}" srcset="{rc[1]}" sizes="{TAM[tam]}" width="{rc[2][0]}" height="{rc[2][1]}"'
     else:
@@ -566,17 +570,17 @@ usadas_inicio = [dest_img]
 
 def cartao_novo(a):
     src = foto_de(a); usadas_inicio.append(src)
-    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao", corte=(.5, .5))}'
+    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao", corte=(*foco(enquadramento(a.get("enquadramento_capa"))), 1.5), preservar=a.get("preservar_capa", False))}'
             f'<span class="eyebrow">{e(SEC[a["secao"]][1])}</span><h3>{e(a["titulo"])}</h3></a></article>')
 def cartao_guia(g):
     a = POR.get(g.get("slug"))
     if not a: return ""
     src = g.get("imagem") or foto_de(a); usadas_inicio.append(src)
-    return (f'<article class="ini-guia"><a href="{pag_artigo(a)}">{img_tag(src, ALTS.get(chave_img(src)) or a["titulo"], tam="guia", corte=(.5, .5))}'
+    return (f'<article class="ini-guia"><a href="{pag_artigo(a)}">{img_tag(src, ALTS.get(chave_img(src)) or a["titulo"], tam="guia", corte=(*foco(enquadramento(g.get("enquadramento"))), 1.5), preservar=g.get("preservar", False))}'
             f'<h3>{e(g.get("titulo") or a["titulo"])}</h3><p>{e(g.get("texto") or primeira_frase(a["resumo"]))}</p></a></article>')
 def foto_oficina(o):
     usadas_inicio.append(o["imagem"])
-    return f'<a href="galeria.html">{img_tag(o["imagem"], o.get("alt") or o.get("legenda", ""), tam="cartao", corte=(.5, .5))}<span>{e(o.get("legenda", ""))}</span></a>'
+    return f'<a href="galeria.html">{img_tag(o["imagem"], o.get("alt") or o.get("legenda", ""), tam="cartao", corte=(*foco(enquadramento(o.get("enquadramento"))), 4/3), preservar=o.get("preservar", False))}<span>{e(o.get("legenda", ""))}</span></a>'
 familias = "".join(
     f'<div class="ini-familia"><h3>{e(nome)}</h3><ul>'
     + "".join(f'<li><a href="{pag_secao(s)}">{e(SEC[s][1])}<span aria-hidden="true">→</span></a></li>' for s in ss if s in SEC)
@@ -602,7 +606,7 @@ bloco_creditos = f'<p class="creditos">Créditos das imagens desta página: {"; 
 inicio = f"""<div class="wrap">
 <h1 class="sr">Serras &amp; Formas: artigos e técnicas de marcenaria em português</h1>
 <section class="ini-destaque" aria-labelledby="destaque-t">
- <a class="ini-destaque-foto" href="{pag_artigo(dest)}" tabindex="-1" aria-hidden="true">{img_tag(dest_img, ALTS.get(chave_img(dest_img)) or dest["titulo"], eager=True, extra=f' style="object-position:{dest_enq}"' if dest_enq else "", tam="destaque", corte=foco(dest_enq))}</a>
+ <a class="ini-destaque-foto" href="{pag_artigo(dest)}" tabindex="-1" aria-hidden="true">{img_tag(dest_img, ALTS.get(chave_img(dest_img)) or dest["titulo"], eager=True, tam="destaque", corte=(*foco(dest_enq), 4/3), preservar=_d.get("preservar", False))}</a>
  <div class="ini-destaque-txt"><span class="eyebrow">Em destaque · {e(SEC[dest["secao"]][1])}</span>
   <h2 class="manchete {classe_tamanho(dest_titulo, 42, 64)}" id="destaque-t"><a href="{pag_artigo(dest)}">{e(dest_titulo)}</a></h2>
   <p class="ini-desc">{e(dest_chamada)}</p>
@@ -645,7 +649,7 @@ inicio = f"""<div class="wrap">
  <figure>{img_tag(FOTO_SOBRE, "O autor com o mestre Morito Ebine", tam="sobre")}</figure>
  <div><span class="eyebrow">05 · Sobre o projeto</span><h2 id="sobre-t">Um caderno aberto de marcenaria</h2>
  {"".join(f"<p>{p}</p>" for p in CARTA)}
- <div class="assina">{ASSINATURA}<span>Petrópolis, Serra Fluminense</span></div></div>
+ <div class="assina">{ASSINATURA}<span>Petrópolis, Serra Fluminense</span></div><p><a class="cta" href="contato.html">Envie uma dúvida, crítica ou sugestão →</a></p></div>
 </section>
 
 <aside class="ini-seguranca" id="seguranca" aria-labelledby="seguranca-t">
@@ -812,7 +816,7 @@ for _o in A:
             _REL[host["slug"]][-1] = _o; break
 def relacionados(a, n=3): return _REL[a["slug"]][:n]
 def bloco_leia(a):
-    cs = "".join(f'<a href="{pag_artigo(b)}">{img_tag(miniatura(b), b["titulo"], tam="leia", corte=(.5, .5))}<span class="lt-sec">{e(SEC[b["secao"]][1])}</span><strong>{e(b["titulo"])}</strong></a>' for b in relacionados(a))
+    cs = "".join(f'<a href="{pag_artigo(b)}">{img_tag(miniatura(b), b["titulo"], tam="leia", corte=(*foco(enquadramento(b.get("enquadramento_capa"))), 1.5), preservar=b.get("preservar_capa", False))}<span class="lt-sec">{e(SEC[b["secao"]][1])}</span><strong>{e(b["titulo"])}</strong></a>' for b in relacionados(a))
     return f'<aside class="leia-tambem" aria-label="Leia também"><h2>Leia também</h2><div class="lt-grade">{cs}</div></aside>'
 
 # ---- artigos: livro técnico ilustrado (manual, seção 6) ----
@@ -858,7 +862,7 @@ for a in A:
     capa_html = ""
     if cp:
         src, alt, leg = cp
-        capa_html = f'<figure class="capa">{img_tag(src, alt, eager=True, tam="capa", corte=(.5, .45))}{f"<figcaption>{leg}</figcaption>" if leg else ""}</figure>'
+        capa_html = f'<figure class="capa">{img_tag(src, alt, eager=True, tam="capa")}{f"<figcaption>{leg}</figcaption>" if leg else ""}</figure>'
     capa = foto_de(a)
     url_a = DOM.rstrip("/") + "/" + pag_artigo(a)
     imgs_a = [url_abs(u) for u in re.findall(r'<img src="([^"]+)"', a["corpo"])][:6]
@@ -972,6 +976,7 @@ for p in FAB:
 fab += """<section class="ref-cat para-fab" id="para-fabricantes"><h2>Para fabricantes e lojas</h2>
 <p>Sua marca está aqui porque faz ou vende ferramentas que merecem ser conhecidas por quem trabalha madeira em português. Se algum dado estiver desatualizado, se faltar uma linha de produtos ou se você quiser indicar uma marca que ficou de fora, a correção é bem-vinda.</p>
 <p>O Serras & Formas é uma biblioteca independente e sem fins comerciais: os textos falam de técnica, história e experiência de bancada, e citam ferramentas quando elas fazem parte da explicação. Fabricantes que queiram enviar fotos, catálogos, a história da empresa ou ferramentas para avaliação honesta podem entrar em contato. As avaliações seguem a mesma regra dos artigos: o que funciona e o que não funciona.</p>
+<p><a href="contato.html">Entre em contato pelo formulário, e-mail ou WhatsApp →</a></p>
 </section></div>"""
 w("fabricantes.html", pagina("fabricantes.html", "Fabricantes e lojas de marcenaria pelo mundo — Serras & Formas",
   f"Guia com {nf} fabricantes e lojas de marcenaria do Brasil e do mundo: plainas, formões, serrotes japoneses, serras de fita, máquinas e chaves.", fab, "referencias", classe="pg-lista"))
@@ -982,12 +987,29 @@ gal += "".join(f'<a class="foto" href="{(f["link"].replace("artigo-", "artigo-",
 gal += "</div></div>"
 w("galeria.html", pagina("galeria.html", "Galeria — Serras & Formas", "Fotos da oficina na serra de Petrópolis: máquinas, ferramentas manuais, encaixes e peças prontas, cada uma ligada ao artigo que a explica.", gal, "galeria", classe="pg-lista"))
 
+# ---- contato: composição local, sem servidor nem coleta de dados ----
+contato = """<div class="wrap contato">
+<div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / Contato</div><span class="eyebrow">Uma conversa de oficina</span><h1>Entre em contato conosco</h1><p>O Serras &amp; Formas é um espaço aberto à troca de conhecimento. Toda mensagem é bem-vinda — de leitores, marceneiros, fabricantes, professores e demais interessados.</p></div>
+<div class="contato-grade"><section class="contato-canais" aria-labelledby="canais-t"><h2 id="canais-t">Escolha como conversar</h2><p>Escreva diretamente para Alexandre Charão, responsável pelo Serras &amp; Formas.</p>
+<a class="contato-canal" href="https://wa.me/5521992845525" target="_blank" rel="noopener noreferrer"><span class="eyebrow">Mensagem</span><strong>WhatsApp</strong><span>+55 (21) 99284-5525 →</span></a>
+<a class="contato-canal" href="tel:+5521992845525"><span class="eyebrow">Ligação</span><strong>Telefone</strong><span>+55 (21) 99284-5525 →</span></a>
+<a class="contato-canal" href="mailto:alexcharao@gmail.com"><span class="eyebrow">Correspondência</span><strong>E-mail</strong><span>alexcharao@gmail.com →</span></a>
+<div class="contato-nota"><h3>Sobre o que podemos conversar?</h3><p>Dúvidas de técnicas e projetos; críticas, correções e sugestões; apresentação de ferramentas e produtos por fabricantes; escolas e cursos; créditos, licenças e possíveis questões de direitos autorais.</p><p>Se a mensagem tratar de uma foto ou de um artigo, informe o título ou o endereço da página para facilitar a análise.</p></div></section>
+<section class="contato-escrever" aria-labelledby="escrever-t"><h2 id="escrever-t">Escreva sua mensagem</h2><p>Preencha abaixo e escolha o canal. O texto será aberto no seu aplicativo para você revisar e enviar.</p>
+<form id="contato-form"><label for="ct-nome">Seu nome (opcional)</label><input id="ct-nome" autocomplete="name" maxlength="100">
+<label for="ct-assunto">Assunto</label><select id="ct-assunto" ><option>Dúvida sobre marcenaria ou técnica</option><option>Sugestão ou crítica</option><option>Fabricantes, ferramentas e parcerias</option><option>Créditos e direitos autorais</option><option>Correção de artigo</option><option>Escolas e cursos</option><option>Outro assunto</option></select>
+<label for="ct-msg">Sua mensagem</label><textarea id="ct-msg" rows="7" required maxlength="1800" placeholder="Conte o que você gostaria de compartilhar…"></textarea>
+<label for="ct-canal">Como prefere enviar?</label><select id="ct-canal" ><option value="email">E-mail</option><option value="whatsapp">WhatsApp</option></select>
+<button class="contato-enviar" type="submit" disabled>Abrir e-mail para enviar →</button><p id="ct-aviso" class="contato-privacidade" role="status" aria-live="polite">Este formulário não envia nem armazena dados no site. O envio só acontece quando você confirmar no seu aplicativo. Evite incluir informações pessoais sensíveis.</p>
+<noscript><p>Para enviar uma mensagem, use um dos links diretos ao lado. O formulário precisa de JavaScript para preparar o texto.</p></noscript></form></section></div></div>"""
+w("contato.html", pagina("contato.html", "Contato — Serras & Formas", "Entre em contato com Alexandre Charão: dúvidas de marcenaria, sugestões, fabricantes, correções, créditos e direitos autorais.", contato, "contato", classe="pg-contato"))
+
 # ---- 404, robots e sitemap ----
 w("404.html", pagina("404.html", "Página não encontrada — Serras & Formas", "Página não encontrada.",
   '<div class="wrap"><div class="cabeca"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. <a href="biblioteca.html">Voltar à biblioteca</a>.</p></div></div>', classe="pg-lista")
   .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">', 1)
   .replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"', 1))
-paginas = ["", "biblioteca.html", "referencias.html", "escolas.html", "fabricantes.html", "galeria.html"] + [pag_secao(s[0]) for s in SECOES] + [pag_artigo(a) for a in A]
+paginas = ["", "biblioteca.html", "referencias.html", "escolas.html", "fabricantes.html", "galeria.html", "contato.html"] + [pag_secao(s[0]) for s in SECOES] + [pag_artigo(a) for a in A]
 base = DOM.rstrip("/") + "/"
 DATA_PAG = {pag_artigo(a): a["data"] for a in A}
 DATA_PAG[""] = A[0]["data"]
@@ -998,12 +1020,6 @@ w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
   "".join(f"  <url><loc>{base}{p}</loc>{('<lastmod>' + DATA_PAG[p] + '</lastmod>') if p in DATA_PAG else ''}</url>\n" for p in paginas) + "</urlset>\n")
 w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
 
-# versões reduzidas que nenhuma página usa mais (foto trocada, recorte mudado) saem da pasta media/derivadas/
-_usadas = {v for v in _SRCSET.values() for v in re.findall(r"(media/derivadas/[^ ,]+)", v)} | \
-          {x for r in _RECORTE.values() if r for x in re.findall(r"(media/derivadas/[^ ,]+)", r[1])}
-_pasta = os.path.join(OUT, DERIVADAS)
-if os.path.isdir(_pasta) and _usadas:
-    for _f in os.listdir(_pasta):
-        if f"{DERIVADAS}/{_f}" not in _usadas: os.remove(os.path.join(_pasta, _f))
-
+# Derivados anteriores são preservados. Uma auditoria de referências pode listar
+# os que não são mais utilizados, sem remover originais ou arquivos por engano.
 print("ok", len(os.listdir(OUT)), "arquivos na raiz")

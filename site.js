@@ -46,6 +46,36 @@
   marcarTabelas();
   window.addEventListener('resize', marcarTabelas);
 
+  /* Contato: preparar mensagem no dispositivo, sem transmitir dados ao site. */
+  var contato = document.getElementById('contato-form');
+  if (contato) {
+    var canalContato = document.getElementById('ct-canal');
+    var botaoContato = contato.querySelector('button[type=submit]');
+    botaoContato.disabled = false;
+    canalContato.addEventListener('change', function () {
+      botaoContato.textContent = canalContato.value === 'whatsapp' ? 'Abrir WhatsApp para enviar →' : 'Abrir e-mail para enviar →';
+    });
+  }
+  if (contato) contato.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!contato.reportValidity()) return;
+    var nome = document.getElementById('ct-nome').value.trim();
+    var assunto = document.getElementById('ct-assunto').value;
+    var mensagem = document.getElementById('ct-msg').value.trim();
+    var canal = document.getElementById('ct-canal').value;
+    if (!mensagem) { document.getElementById('ct-aviso').textContent = 'Escreva uma mensagem antes de continuar.'; document.getElementById('ct-msg').focus(); return; }
+    var corpo = (nome ? 'Nome: ' + nome + '\n\n' : '') + mensagem;
+    var aviso = document.getElementById('ct-aviso');
+    aviso.textContent = 'Mensagem preparada. Revise e confirme o envio no aplicativo; o site não enviou nada.';
+    var destino = canal === 'whatsapp' ? 'https://wa.me/5521992845525?text=' + encodeURIComponent('Serras & Formas — ' + assunto + '\n\n' + corpo) : 'mailto:alexcharao@gmail.com?subject=' + encodeURIComponent('Serras & Formas — ' + assunto) + '&body=' + encodeURIComponent(corpo);
+    var link = document.createElement('a');
+    link.href = destino;
+    if (canal === 'whatsapp') { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+
   /* ---- Diagramas: janela que abre com o desenho ajustado à tela; ampliar, reduzir e arrastar ---- */
   var svgs = Array.prototype.filter.call(document.querySelectorAll('.corpo figure svg'), function (s) {
     return !s.parentElement.closest('svg') && !s.closest('button');

@@ -2,7 +2,7 @@
 
 # Serras & Formas — Manual de identidade visual e editorial
 
-**Versão 1.0 · 8 de dezembro de 2026 · Decisões aprovadas pelo proprietário**
+**Versão 2.0 · 12 de dezembro de 2026 · Revisão fotográfica e contato; pacote de teste**
 
 ## 1. Conceito e escopo
 Revista editorial contemporânea na home, fotografia contemplativa e didática nos conteúdos, livro técnico ilustrado nos artigos. Referências: leveza dos livros de Vic Tesolin, iluminação de Ishitani, clareza de JSK-koubou e autenticidade da oficina brasileira de Alexandre em Petrópolis. Não copiar a composição de obras de terceiros nem utilizar fotografias desses canais sem autorização. Os artigos, não o autor, são protagonistas. A música fica fora desta implementação.
@@ -36,10 +36,10 @@ EB Garamond para títulos editoriais, manchetes, subtítulos em itálico e corpo
 As faixas reconciliam os primeiros estudos tipográficos com os protótipos posteriores aprovados. O protótipo responsivo é a referência de composição; ajustar por comprimento do título. Corpo alinhado à esquerda, entrelinha desktop ~1,7 e mobile ~1,62. Coluna de leitura de até 740 px. Evitar justificação, caixa alta em textos longos e pesos excessivos.
 
 ## 4. Cabeçalho — combinação A+B
-Marca tipográfica centralizada em Inter, espaçamento entre letras, subtítulo “A arte de trabalhar a madeira” em EB Garamond itálico, linhas finas carvalho e fundo papel. Marca leva ao início. Menu desktop: Biblioteca, Escolas e cursos, Referências, Galeria, Buscar. Largura máxima 1280 px. Cabeçalho não fixo inicialmente. Preservar os arquivos do logotipo original; não excluir nem substituir o favicon sem aprovação. A busca deve utilizar o mecanismo real do acervo; a ligação à biblioteca nos protótipos é somente demonstrativa.
+Marca tipográfica centralizada em Inter, espaçamento entre letras, subtítulo “A arte de trabalhar a madeira” em EB Garamond itálico, linhas finas carvalho e fundo papel. Marca leva ao início. Menu desktop: Biblioteca, Escolas e cursos, Referências, Galeria, Contato, Buscar. Largura máxima 1280 px. Cabeçalho não fixo inicialmente. Preservar os arquivos do logotipo original; não excluir nem substituir o favicon sem aprovação. A busca deve utilizar o mecanismo real do acervo; a ligação à biblioteca nos protótipos é somente demonstrativa.
 
 ## 5. Home — Revista Editorial Dinâmica
-Uma matéria selecionada com foto grande, categoria, manchete, resumo curto e link de leitura. Sem carrossel automático. Destacar artigos novos ou antigos, com seleção simples de editar no gerador. Após a matéria, três publicações recentes ordenadas por data real, sem duplicar o destaque se houver alternativa. Em desktop, procurar mostrar ao menos três títulos de artigos na primeira dobra em 1440 × 800 CSS px, ajustando alturas em telas menores sem comprimir o texto. Não reintroduzir o grande mosaico de categorias, a foto pessoal ou contadores dominantes na abertura.
+Uma matéria selecionada com foto grande, categoria, manchete, resumo curto e link de leitura. Sem carrossel automático. Destacar artigos novos ou antigos, com seleção simples de editar no gerador. Após a matéria, três publicações recentes ordenadas por data real, sem duplicar o destaque se houver alternativa. A fotografia tem prioridade sobre a primeira dobra: não comprimir, esticar ou recortar a imagem para mostrar mais títulos na tela. Não reintroduzir o grande mosaico de categorias, a foto pessoal ou contadores dominantes na abertura.
 
 Ordem aprovada: cabeçalho → matéria em destaque → Novos no acervo → Comece por aqui (plainas de metal, formão, espiga e furo, escolher madeira) → Explore por assunto → Aprender com quem faz → Da oficina → Sobre o projeto (foto com Morito) → rodapé.
 
@@ -55,14 +55,16 @@ Contemplativa: luz natural lateral e difusa, sombras suaves, temperatura neutra 
 
 | Uso | Proporção e alvo |
 |---|---|
-| Destaque | 3:2, 1600 × 1067 |
-| Card | 3:2, 900 × 600 |
+| Destaque | 4:3, recorte real a partir do original ou proporção original |
+| Card e guias | 3:2, recorte real; proporção original se o corte eliminar informação |
+| Capa de artigo e galeria | Proporção original, sem corte |
+| Oficina | 4:3 ou proporção original |
 | Horizontal didática | 4:3, 1200 × 900 |
 | Vertical | 3:4, 900 × 1200 |
 | Macro | Conforme detalhe, ~1200 px lado maior |
 | Sequência | 4:3, ~800 × 600 por foto |
 
-Preferir WebP, sem ampliar artificialmente a resolução de originais pequenos. Manter proporção quando o recorte eliminar informação técnica. Usar dimensões explícitas, srcset/sizes quando útil, carregamento tardio abaixo da dobra e prioridade adequada para a imagem principal.
+Preferir WebP, sem ampliar artificialmente a resolução de originais pequenos. O recorte editorial é aplicado uma única vez ao arquivo original e identificado no nome do derivado pela proporção e ponto focal. A imagem renderizada segue sua proporção intrínseca (`width/height` automáticos), sem moldura bege, `object-fit: contain` em caixa fixa ou segundo recorte. `preservar_capa: true` conserva a fotografia completa também nos cartões; `enquadramento_capa` define o foco quando houver recorte. Em `_fonte/inicio.json`, usar `preservar` e `enquadramento`. Não apagar derivados antigos automaticamente. Manter proporção quando o recorte eliminar informação técnica. Usar dimensões explícitas, srcset/sizes quando útil, carregamento tardio abaixo da dobra e prioridade adequada para a imagem principal.
 
 ## 8. Diagramas — A+B+C
 A: desenho técnico clássico para anatomia e componentes. B: perspectivas e vistas explodidas para encaixes e montagem. C: cortes, esquemas funcionais e comparações geométricas. Produzir SVG original com PNG alternativo quando necessário. Títulos EB Garamond; medidas e legendas Inter, português brasileiro, sistema métrico, linha fina e marca discreta. Indicar “sem escala” onde aplicável. Não usar ângulos ou medidas não confirmados; verificar manual do fabricante ou fonte técnica para procedimentos de máquina. Legendas legíveis no mobile e ampliação individual com controles acessíveis. Estudos conceituais anteriores não constituem aprovação mecânica para publicação.
@@ -72,3 +74,6 @@ Mesma identidade e conteúdo em coluna única; margem lateral ~20 px; cabeçalho
 
 ## 10. Implantação
 Este manual e os protótipos são referências de implementação, não uma versão nova do site pronto para subir. Trabalhar sobre HEAD atualizado do GitHub, não sobre o ZIP de 06/12. No ZIP antigo verificado, existiam `_fonte/gerar.py`, `_fonte/artigos.json`, `_fonte/estilo.css`, `_fonte/inicio.css` e `style.css`; confirmar nomes e fluxo na versão atual. Aplicar mudanças nas fontes/gerador e regenerar os HTMLs, não apenas editá-los manualmente. Preservar workflow, hospedagem, links e conteúdo publicado. Fazer branch de revisão, apresentar prévias e diferenças e pedir autorização antes de merge/publicação. Ver o arquivo INSTRUCOES_CLAUDE.md para critérios de aceite.
+
+## 11. Contato
+Link no cabeçalho desktop, menu móvel, rodapé e página de fabricantes. Canais diretos de e-mail, WhatsApp e telefone; formulário local prepara a mensagem para envio pelo aplicativo escolhido, sem backend ou armazenamento no site. Não prometer que a mensagem foi enviada. Acolher dúvidas, críticas, sugestões, fabricantes, correções e questões de créditos/licenças.

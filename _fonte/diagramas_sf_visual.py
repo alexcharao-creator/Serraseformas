@@ -3247,6 +3247,260 @@ DIAGRAMAS_MT = {
     "mt-sarrafo": mt_sarrafo,
 }
 
+
+# ---------- O móvel americano: dos Shakers a Nakashima (História, 12/12/2026) ----------
+# Identidade Carvalho e Papel. Madeiras claras em Madeira clara, nogueira e couro em Nogueira, ébano em Grafite,
+# fita do assento Shaker em Aço e Papel. Terracota só no ponto crítico (a ponta da fenda, na chave borboleta).
+# Fontes: Met (cadeiras Shaker, Stickley e Greene & Greene), Knoll e SAAM (Nakashima), Wikipedia e The Craftsman
+# (corte radial e raios medulares), Woodcraft e Fine Woodworking (chave borboleta). Ver as fontes do artigo.
+VEIO_EUA = ' stroke-opacity=".75"'
+
+
+def eua_rotulos(x, y, nome, data, ideia1, ideia2=None):
+    g = [t(x, y, nome, 15, 600, GRAFITE, "start"), t(x, y + 18, data, 12, 400, NOGUEIRA, "start", italic=True),
+         t(x, y + 40, ideia1, 12.5, 400, GRAFITE, "start")]
+    if ideia2:
+        g.append(t(x, y + 57, ideia2, 12.5, 400, GRAFITE, "start"))
+    return "".join(g)
+
+
+def eua_shaker(x0, y0):
+    """Cadeira de travessas, de frente."""
+    g = []
+    for xp in (x0 + 28, x0 + 102):
+        g.append(r(xp - 3.5, y0 + 6, 7, 144, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4, rx=3))
+        g.append(c(xp, y0 + 3, 4.5, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4))
+    for yy, alt in ((y0 + 20, 10), (y0 + 40, 9), (y0 + 59, 8)):
+        g.append(p(f"M{x0+28} {yy+2} Q{x0+65} {yy-3} {x0+102} {yy+2} L{x0+102} {yy+alt} Q{x0+65} {yy+alt-3} {x0+28} {yy+alt} Z",
+                   fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.3))
+    # assento de fita: xadrez na borda da frente
+    g.append(r(x0 + 14, y0 + 86, 102, 9, fill=PAPEL, stroke=GRAFITE, sw=1.3, rx=1))
+    for i in range(12):
+        if i % 2 == 0:
+            g.append(r(x0 + 14 + i * 8.5, y0 + 86, 8.5, 4.5, fill=ACO, stroke="none", sw=0, rx=0))
+        else:
+            g.append(r(x0 + 14 + i * 8.5, y0 + 90.5, 8.5, 4.5, fill=ACO, stroke="none", sw=0, rx=0))
+    g.append(r(x0 + 14, y0 + 86, 102, 9, fill="none", stroke=GRAFITE, sw=1.3, rx=1))
+    for xp in (x0 + 14, x0 + 116):
+        g.append(r(xp - 3.5, y0 + 80, 7, 70, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4, rx=3))
+    for yy in (y0 + 116, y0 + 134):
+        g.append(r(x0 + 14, yy, 102, 4, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.1, rx=2))
+    return "".join(g)
+
+
+def eua_morris(x0, y0):
+    """Poltrona Morris à maneira de Stickley, de lado: encosto reclinado, braço largo e espigas passantes."""
+    g = []
+    # encosto reclinado com almofada
+    g.append(p(f"M{x0+100} {y0+100} L{x0+114} {y0+100} L{x0+140} {y0+14} L{x0+126} {y0+10} Z", fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4))
+    g.append(p(f"M{x0+92} {y0+96} L{x0+112} {y0+22} Q{x0+118} {y0+16} {x0+122} {y0+24} L{x0+104} {y0+98} Z", fill=NOGUEIRA, stroke=GRAFITE, sw=1.3))
+    # pernas quadradas
+    for xp in (x0 + 18, x0 + 98):
+        g.append(r(xp, y0 + 62, 15, 88, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4, rx=1))
+    # ripas sob o braço e travessa de baixo
+    for xs in (x0 + 41, x0 + 53, x0 + 65, x0 + 77):
+        g.append(r(xs, y0 + 72, 8, 36, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.1, rx=0))
+    g.append(r(x0 + 33, y0 + 106, 65, 10, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.3, rx=0))
+    # almofada do assento
+    g.append(r(x0 + 30, y0 + 92, 74, 14, fill=NOGUEIRA, stroke=GRAFITE, sw=1.3, rx=4))
+    # braço largo, em balanço na frente, com a mísula
+    g.append(r(x0 + 6, y0 + 56, 120, 8, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4, rx=1))
+    g.append(p(f"M{x0+33} {y0+64} L{x0+33} {y0+84} Q{x0+37} {y0+70} {x0+46} {y0+64} Z", fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.2))
+    # pinos de regulagem do encosto, no fundo do braço
+    for xx in (x0 + 108, x0 + 115, x0 + 122):
+        g.append(c(xx, y0 + 52, 2.2, fill=GRAFITE, stroke=GRAFITE, sw=1))
+    # pontas das espigas passantes na face das pernas
+    for xp in (x0 + 18, x0 + 98):
+        for yy in (y0 + 108, y0 + 136):
+            g.append(r(xp + 4.5, yy, 6, 7, fill=CARVALHO, stroke=GRAFITE, sw=1, rx=0))
+    return "".join(g)
+
+
+def eua_greene(x0, y0):
+    """Cadeira à maneira dos Greene, de frente: cloud lift no encosto e tampões de ébano."""
+    g = []
+    for xp in (x0 + 24, x0 + 106):
+        g.append(r(xp - 5, y0 + 18, 10, 132, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4, rx=1))
+    # travessa de cima com o cloud lift (degraus em curva que sobem no meio)
+    d = (f"M{x0+14} {y0+30} L{x0+14} {y0+20} L{x0+38} {y0+20} Q{x0+42} {y0+20} {x0+43} {y0+16} Q{x0+44} {y0+12} {x0+49} {y0+12} "
+         f"L{x0+81} {y0+12} Q{x0+86} {y0+12} {x0+87} {y0+16} Q{x0+88} {y0+20} {x0+92} {y0+20} L{x0+116} {y0+20} L{x0+116} {y0+30} Z")
+    g.append(p(d, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4))
+    # tábua central do encosto
+    g.append(r(x0 + 52, y0 + 30, 26, 56, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.3, rx=1))
+    g.append(p(f"M{x0+65} {y0+40} L{x0+65} {y0+74}", stroke=CARVALHO, sw=1.4))
+    # assento e travessas
+    g.append(r(x0 + 14, y0 + 86, 102, 10, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.4, rx=1))
+    g.append(r(x0 + 29, y0 + 124, 72, 6, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.2, rx=0))
+    # tampões de ébano
+    for (xx, yy) in ((x0 + 21, y0 + 23), (x0 + 106, y0 + 23), (x0 + 21, y0 + 89), (x0 + 106, y0 + 89),
+                     (x0 + 24, y0 + 125), (x0 + 106, y0 + 125)):
+        g.append(r(xx - 2.5, yy - 2, 5, 5, fill=GRAFITE, stroke=GRAFITE, sw=0.6, rx=0.5))
+    return "".join(g)
+
+
+def eua_nakashima(x0, y0):
+    """Cadeira de espaldar de varetas à maneira da Straight Chair, de frente."""
+    g = []
+    # pernas abertas
+    for (xa, xb, cor) in ((x0 + 40, x0 + 33, CARVALHO), (x0 + 90, x0 + 97, CARVALHO), (x0 + 26, x0 + 10, NOGUEIRA), (x0 + 104, x0 + 120, NOGUEIRA)):
+        g.append(p(f"M{xa-3.5} {y0+100} L{xa+3.5} {y0+100} L{xb+2.5} {y0+150} L{xb-2.5} {y0+150} Z", fill=cor, stroke=GRAFITE, sw=1.2))
+    g.append(p(f"M{x0+22} {y0+128} L{x0+108} {y0+128}", stroke=GRAFITE, sw=3.4))
+    g.append(p(f"M{x0+22} {y0+128} L{x0+108} {y0+128}", stroke=MADEIRA_CLARA, sw=1.8))
+    # varetas de hicória
+    for i in range(8):
+        xb = x0 + 30 + i * 10
+        xt = x0 + 22 + i * 12.3
+        g.append(p(f"M{xb} {y0+92} L{xt:.1f} {y0+22}", stroke=GRAFITE, sw=3.6))
+        g.append(p(f"M{xb} {y0+92} L{xt:.1f} {y0+22}", stroke=MADEIRA_CLARA, sw=2))
+    # travessa de cima, curva, de nogueira
+    g.append(p(f"M{x0+12} {y0+20} Q{x0+65} {y0+8} {x0+118} {y0+20} L{x0+118} {y0+30} Q{x0+65} {y0+18} {x0+12} {y0+30} Z", fill=NOGUEIRA, stroke=GRAFITE, sw=1.4))
+    # assento esculpido, de nogueira, visto de frente
+    g.append(p(f"M{x0+8} {y0+92} Q{x0+65} {y0+86} {x0+122} {y0+92} L{x0+120} {y0+102} Q{x0+65} {y0+108} {x0+10} {y0+102} Z", fill=NOGUEIRA, stroke=GRAFITE, sw=1.4))
+    return "".join(g)
+
+
+def eua_cadeiras():
+    title = "Quatro cadeiras, quatro ideias"
+    b = [t(20, 100, "Silhuetas simplificadas, em ordem de data", 12.5, 400, NOGUEIRA, "start", italic=True)]
+    linhas = (
+        (eua_shaker, "Shakers", "c. 1830–1860 · bordo e fita de lã", "leveza: tirar madeira de onde", "ela não trabalha"),
+        (eua_morris, "Gustav Stickley", "c. 1901–1916 · carvalho e couro", "a estrutura à mostra: espigas", "e cavilhas viram ornamento"),
+        (eua_greene, "Greene & Greene", "1906–1909 · mogno e ébano", "o detalhe: o cloud lift e", "os tampões de ébano"),
+        (eua_nakashima, "George Nakashima", "1946 · nogueira e hicória", "a madeira conduz: varetas", "leves, assento esculpido"),
+    )
+    y = 118
+    for i, (desenho, nome, data, i1, i2) in enumerate(linhas):
+        b.append(desenho(24, y))
+        b.append(p(f"M18 {y+151} L162 {y+151}", stroke=AREIA, sw=1.5))
+        b.append(eua_rotulos(184, y + 52, nome, data, i1, i2))
+        if i < 3:
+            b.append(linha_div(y + 168))
+        y += 182
+    b.append(t(200, y + 6, "da leveza à estrutura, do detalhe à árvore", 13, 600, NOGUEIRA))
+    H = H_(y + 30, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def eua_carvalho():
+    title = "De onde vem o espelhado do carvalho"
+    b = [t(20, 100, "1 · O topo da tora: anéis e raios", 16, 600, GRAFITE, "start")]
+    cx, cy, R = 168, 226, 96
+    b.append(c(cx, cy, R + 7, fill=NOGUEIRA, stroke=GRAFITE, sw=2))
+    b.append(c(cx, cy, R, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.2))
+    for rr in (18, 34, 50, 66, 82):
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{CARVALHO}" stroke-width="1.4"/>')
+    for k in range(28):
+        a = 2 * math.pi * k / 28 + 0.05
+        b.append(p(f"M{cx+6*math.cos(a):.1f} {cy+6*math.sin(a):.1f} L{cx+(R-2)*math.cos(a):.1f} {cy+(R-2)*math.sin(a):.1f}",
+                   stroke=NOGUEIRA, sw=0.9, extra=VEIO_EUA))
+    # tábua radial (face ao longo do raio) e tábua tangencial (face ao longo dos anéis)
+    b.append(r(cx - 9, cy - 90, 18, 78, fill=PAPEL, stroke=GRAFITE, sw=2, rx=1, extra=' fill-opacity=".55"'))
+    b.append(r(cx - 52, cy + 56, 104, 16, fill=PAPEL, stroke=GRAFITE, sw=2, rx=1, extra=' fill-opacity=".55"'))
+    b.append(p(f"M{cx+11} {cy-60} L288 {cy-60}", stroke=AREIA, sw=1.2))
+    b.append(t(294, cy - 64, "tábua radial", 14, 600, GRAFITE, "start"))
+    b.append(t(294, cy - 47, "corta ao longo", 12, 400, NOGUEIRA, "start", italic=True))
+    b.append(t(294, cy - 32, "dos raios", 12, 400, NOGUEIRA, "start", italic=True))
+    b.append(p(f"M{cx+54} {cy+64} L288 {cy+64}", stroke=AREIA, sw=1.2))
+    b.append(t(294, cy + 60, "tábua", 14, 600, GRAFITE, "start"))
+    b.append(t(294, cy + 76, "tangencial", 14, 600, GRAFITE, "start"))
+    b.append(t(294, cy + 93, "corta os raios", 12, 400, NOGUEIRA, "start", italic=True))
+    b.append(p(f"M{cx+70} {cy+4} L288 {cy+12}", stroke=AREIA, sw=1.2))
+    b.append(t(294, cy + 16, "raios", 12, 400, NOGUEIRA, "start", italic=True))
+    b.append(linha_div(350))
+    b.append(t(20, 384, "2 · O que aparece na face", 16, 600, GRAFITE, "start"))
+    # face radial: fibra reta e manchas dos raios
+    fx, fy, fw, fh = 30, 400, 160, 150
+    b.append(r(fx, fy, fw, fh, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1))
+    for xx in range(fx + 10, fx + fw, 13):
+        b.append(p(f"M{xx} {fy+3} L{xx+2} {fy+fh-3}", stroke=CARVALHO, sw=1.3))
+    rnd = [(52, 425, 26), (118, 440, 34), (70, 470, 30), (150, 482, 22), (48, 512, 28), (112, 520, 36), (160, 535, 16)]
+    for (ex, ey, ew) in rnd:
+        b.append(f'<ellipse cx="{ex}" cy="{ey}" rx="{ew/2}" ry="4.2" transform="rotate(-14 {ex} {ey})" fill="{PAPEL}" stroke="{NOGUEIRA}" stroke-width="1" fill-opacity=".85"/>')
+    b.append(t(fx + fw / 2, fy + fh + 22, "radial", 14, 600))
+    b.append(t(fx + fw / 2, fy + fh + 39, "o espelhado: os raios", 12))
+    b.append(t(fx + fw / 2, fy + fh + 55, "deitados na face", 12))
+    # face tangencial: catedrais e raios como riscos curtos
+    gx = 210
+    b.append(r(gx, fy, fw, fh, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1))
+    for k in range(5):  # catedrais encaixadas: as mais estreitas sobem mais
+        w, py, cxm = 12 + 15 * k, fy + 16 + 19 * k, gx + 80
+        b.append(p(f"M{cxm-w} {fy+fh-3} C{cxm-w} {py+30} {cxm-7} {py} {cxm} {py} C{cxm+7} {py} {cxm+w} {py+30} {cxm+w} {fy+fh-3}",
+                   stroke=CARVALHO, sw=1.4))
+    for (ex, ey) in ((228, 420), (262, 430), (330, 418), (348, 470), (226, 500), (300, 520), (350, 528), (240, 538)):
+        b.append(p(f"M{ex} {ey} L{ex} {ey+7}", stroke=NOGUEIRA, sw=1.6))
+    b.append(t(gx + fw / 2, fy + fh + 22, "tangencial", 14, 600))
+    b.append(t(gx + fw / 2, fy + fh + 39, "a catedral dos anéis;", 12))
+    b.append(t(gx + fw / 2, fy + fh + 55, "raios em riscos curtos", 12))
+    b.append(r(20, 632, 360, 70, fill=AREIA, stroke=AREIA, sw=1.2, rx=4))
+    b.append(t(200, 656, "a tábua radial também empena e encolhe", 13, 600))
+    b.append(t(200, 674, "menos na largura; a defumação com amônia", 13))
+    b.append(t(200, 692, "escurece a madeira e realça o espelhado", 13))
+    H = H_(724, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def eua_borboleta_chave(xc, yc, a, b_, cint, fill=NOGUEIRA):
+    """Chave borboleta de cima: comprimento 2a (atravessa a fenda), asas 2b, cintura 2·cint; fibra no comprimento."""
+    d = f"M{xc-b_} {yc-a} L{xc+b_} {yc-a} L{xc+cint} {yc} L{xc+b_} {yc+a} L{xc-b_} {yc+a} L{xc-cint} {yc} Z"
+    g = [p(d, fill=fill, stroke=GRAFITE, sw=1.6)]
+    for dx in (-0.6, -0.2, 0.2, 0.6):
+        g.append(p(f"M{xc+dx*b_*0.9:.1f} {yc-a+4} Q{xc+dx*cint*1.2:.1f} {yc} {xc+dx*b_*0.9:.1f} {yc+a-4}", stroke=MADEIRA_CLARA, sw=1, extra=VEIO_EUA))
+    return "".join(g)
+
+
+def eua_borboleta():
+    title = "A chave borboleta"
+    b = [t(20, 100, "1 · Vista de cima", 16, 600, GRAFITE, "start")]
+    x0, y0, x1, y1 = 30, 118, 370, 288
+    b.append(r(x0, y0, x1 - x0, y1 - y0, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1))
+    for k in range(9):
+        yy = y0 + 10 + k * 19
+        b.append(p(f"M{x0+3} {yy} Q{x0+120} {yy+3} {x0+200} {yy} T{x1-3} {yy}", stroke=CARVALHO, sw=1.2))
+    # a fenda, vinda da ponta direita, seguindo o veio
+    pts = [(x1, 203), (340, 199), (318, 205), (292, 200), (262, 206), (232, 201), (204, 205), (176, 202), (152, 204)]
+    sup = [(x, y - 3.2 * (1 - i / len(pts)) - 0.3) for i, (x, y) in enumerate(pts)]
+    inf = [(x, y + 3.2 * (1 - i / len(pts)) + 0.3) for i, (x, y) in enumerate(pts)]
+    b.append(p("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in sup + inf[::-1]) + " Z", fill=GRAFITE, stroke=GRAFITE, sw=0.8))
+    for xc in (300, 205):
+        b.append(eua_borboleta_chave(xc, 203, 46, 26, 9))
+    b.append(c(152, 204, 9, fill="none", stroke=TERRACOTA, sw=2))
+    b.append(p("M146 211 L104 250", stroke=TERRACOTA, sw=1.3))
+    b.append(t(42, 266, "ponta da fenda", 12, 600, TERRACOTA, "start"))
+    b.append(seta(60, 140, 120, 140, color=NOGUEIRA, sw=2, head=6))
+    b.append(t(60, 132, "veio da tábua", 11.5, 600, NOGUEIRA, "start"))
+    b.append(t(200, 310, "a chave atravessa a fenda; a fibra dela", 12.5))
+    b.append(t(200, 328, "corre no comprimento da própria chave", 12.5))
+    b.append(t(200, 346, "a última chave fica perto da ponta da fenda", 12, 400, TERRACOTA))
+    b.append(linha_div(366))
+    b.append(t(20, 400, "2 · Em corte, atravessando a fenda", 16, 600, GRAFITE, "start"))
+    sx0, sy0, sx1, sy1 = 40, 444, 360, 504
+    b.append(r(sx0, sy0, sx1 - sx0, sy1 - sy0, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1))
+    b.append(p(f"M198 {sy0+26} L201 {sy1-4} L203 {sy0+26} Z", fill=GRAFITE, stroke=GRAFITE, sw=1))
+    b.append(r(130, sy0, 140, 26, fill=NOGUEIRA, stroke=GRAFITE, sw=2, rx=0))
+    for yy in (sy0 + 8, sy0 + 17):
+        b.append(p(f"M134 {yy} L266 {yy}", stroke=MADEIRA_CLARA, sw=1, extra=VEIO_EUA))
+    b.append(p(f"M258 {sy0+6} L274 {sy0-9}", stroke=AREIA, sw=1.2))
+    b.append(t(380, sy0 - 13, "chave no rebaixo", 12.5, 600, GRAFITE, "end"))
+    b.append(p(f"M206 {sy1-14} L300 {sy1+18}", stroke=AREIA, sw=1.2))
+    b.append(t(302, sy1 + 32, "fenda", 12, 400, NOGUEIRA, "start", italic=True))
+    b.append(p(f"M150 {sy0+44} L110 {sy1+18}", stroke=AREIA, sw=1.2))
+    b.append(t(100, sy1 + 32, "fundo inteiro", 12, 400, NOGUEIRA, "end", italic=True))
+    b.append(r(20, 562, 360, 88, fill=AREIA, stroke=AREIA, sw=1.2, rx=4))
+    b.append(t(200, 586, "com a fibra de través, a chave quebra na cintura;", 12.5))
+    b.append(t(200, 604, "grande demais, prende a tábua de través", 12.5))
+    b.append(t(200, 622, "e pode abrir trincas nas pontas", 12.5))
+    b.append(t(200, 640, "a chave segura a fenda; não a fecha à força", 12.5, 600))
+    H = H_(672, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+DIAGRAMAS_EUA = {
+    "eua-cadeiras": eua_cadeiras,
+    "eua-carvalho": eua_carvalho,
+    "eua-borboleta": eua_borboleta,
+}
+
+
 DIAGRAMAS = {
     "16-altura-facas": d16_altura_facas,
     "01-retorno-elastico": d01_retorno,
@@ -3275,6 +3529,7 @@ DIAGRAMAS.update(DIAGRAMAS_L7)
 DIAGRAMAS.update(DIAGRAMAS_L8)
 DIAGRAMAS.update(DIAGRAMAS_MD)
 DIAGRAMAS.update(DIAGRAMAS_MT)
+DIAGRAMAS.update(DIAGRAMAS_EUA)
 
 
 if __name__ == "__main__":

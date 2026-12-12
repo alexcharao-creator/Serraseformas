@@ -250,6 +250,7 @@ ORIGEM_CAPA = {
  "media/solventes-capa.webp": "Ilustração: Serras &amp; Formas · imagem ilustrativa, desenhada para o site; não é foto.",
  "media/solventes-uso-capa.webp": "Ilustração: Serras &amp; Formas · imagem ilustrativa, desenhada para o site; não é foto.",
  "media/tambor-ou-roda-flap.webp": "Ilustração: Serras &amp; Formas · esquema didático, sem escala.",
+ "media/moveis-americanos-capa.webp": "Ilustração: Serras &amp; Formas · cadeira de travessas à maneira dos Shakers e banco de borda viva à maneira de Nakashima, desenhados para o site; não é foto.",
 }
 LICENCAS_CC = {"BY": "by", "BY-SA": "by-sa", "BY-ND": "by-nd", "BY-NC": "by-nc", "BY-NC-SA": "by-nc-sa", "BY-NC-ND": "by-nc-nd"}
 def _licencas(h):

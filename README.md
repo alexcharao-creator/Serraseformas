@@ -13,7 +13,7 @@ Seções válidas: afiacao, ferramentas, maquinas, encaixes, madeiras, acabament
 
 ## Regra permanente para artigos novos (desde 10/12/2026)
 
-Todo artigo novo, com texto, capa, fotos e diagramas, segue o **Manual de identidade visual e editorial** v1.0, aprovado pelo autor (cópia em `_fonte/MANUAL_IDENTIDADE_VISUAL.md`; no projeto do Claude, doc 14). Antes de publicar, confira:
+Todo artigo novo, com texto, capa, fotos e diagramas, segue o **Manual de identidade visual e editorial** v2.0, em teste e ainda não aprovado para publicação (cópia em `_fonte/MANUAL_IDENTIDADE_VISUAL.md`; no projeto do Claude, doc 14). Antes de publicar, confira:
 
 - **Nada da identidade antiga:** nenhum fundo verde-floresta e nenhum elemento dourado (molduras, lupas, letreiros, filetes), em capa, foto tratada, desenho ou diagrama, nem como detalhe.
 - **Paleta Carvalho e Papel:** Papel #FCFBF7, Areia #E7D8BF, Carvalho #C6A477, Nogueira #806044 e Grafite #292923. Nos diagramas também entram Madeira clara #D6B68B, Aço #CDD0CB e Terracota #A34E3C. A Terracota fica só para cotas, ângulos e pontos críticos.
@@ -22,7 +22,7 @@ Todo artigo novo, com texto, capa, fotos e diagramas, segue o **Manual de identi
   - Didática: ângulo útil, peças e mãos visíveis, detalhe nítido.
   - Documental: a oficina real.
   - Sem filtros pesados, HDR, saturação alaranjada ou teatralização.
-  - Capa e cartões em 3:2 (capa com 1600 × 1067 px), sem texto sobre a imagem.
+  - Destaque 4:3, cartões 3:2, capas internas na proporção original; sem texto sobre a imagem. Imagens verticais e diagramas sem cortes; usar `preservar_capa: true` e `enquadramento_capa` quando necessário.
   - Desenho ou imagem gerada leva na legenda que é ilustração ("Desenho do projeto, não foto").
 - **Diagramas:**
   - Ficam em `_fonte/diagramas_sf_visual.py`, com `frame_cp()` e os tokens da paleta escritos na própria fonte (modelo: os do martelo, chaves `mt-`).
@@ -42,12 +42,12 @@ Todo artigo novo, com texto, capa, fotos e diagramas, segue o **Manual de identi
 
 ## Identidade visual (Carvalho e Papel, dez/2026)
 
-O visual segue o *Manual de identidade visual e editorial* v1.0 (8/12/2026): fundo papel, linhas carvalho, rótulos nogueira, texto grafite; EB Garamond nos títulos e no corpo dos artigos, Inter na marca, menus, rótulos, tabelas e legendas. Tudo sai do gerador, então os artigos novos já nascem no padrão.
+O visual segue o *Manual de identidade visual e editorial* v2.0 (12/12/2026, em teste): fundo papel, linhas carvalho, rótulos nogueira, texto grafite; EB Garamond nos títulos e no corpo dos artigos, Inter na marca, menus, rótulos, tabelas e legendas. Tudo sai do gerador, então os artigos novos já nascem no padrão.
 
 - `_fonte/estilo.css`: tokens de cor e tipografia, cabeçalho, rodapé, páginas internas e o modelo de artigo (livro técnico ilustrado).
 - `_fonte/inicio.css`: a página inicial (revista editorial).
 - `_fonte/inicio.json`: **destaque da página inicial** (troque o `slug` e gere de novo; `enquadramento`, como `50% 38%`, escolhe que parte da foto aparece no recorte), os 4 guias de "Comece por aqui" e as 3 fotos de "Da oficina". "Novos no acervo" sai sozinho, pela data.
-- `media/derivadas/`: versões reduzidas (WebP de 480, 800 e 1200 px) e recortes 3:2 das fotos usadas em cartões, capas e no corpo dos artigos, para o navegador baixar só o tamanho de que precisa (`srcset`). O gerador cria as que faltam e apaga as que nenhuma página usa mais; precisa da biblioteca Pillow (`pip install pillow`). Sem ela, o site sai com as fotos originais.
+- `media/derivadas/`: versões reduzidas (WebP de 480, 800 e 1200 px) sem recorte das fotos usadas em cartões, capas e no corpo dos artigos, para o navegador baixar só o tamanho de que precisa (`srcset`). O gerador cria as que faltam, preservando as versões anteriores durante a revisão; precisa da biblioteca Pillow (`pip install pillow`). Sem ela, o site sai com as fotos originais.
 - `busca.json`: índice da busca da Biblioteca, carregado só quando alguém começa a buscar. A ordem dos resultados é: palavra no título, nas palavras-chave (campo opcional `palavras` do artigo, endereço, seção e intertítulos), na descrição e no corpo; empate pela data.
 - "Leia também": os 3 artigos mais próximos pelo assunto (título, descrição, intertítulos e texto), com um bônus quando um artigo cita o outro.
 - `_fonte/site.js`: busca do cabeçalho, menu do celular, sumário e visualizador de diagramas (copiado para a raiz como `site.js`).

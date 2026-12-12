@@ -3,7 +3,7 @@
 Uso (na raiz do repositório): python3 _fonte/gerar.py [--dominio https://www.serraseformas.com.br]
 As páginas são escritas na raiz do repositório; a pasta media/ é mantida como está.
 
-Identidade visual "Carvalho e Papel" (manual v1.0, 8/12/2026): visual em _fonte/estilo.css
+Identidade visual "Carvalho e Papel" (manual v2.0, revisão em teste): visual em _fonte/estilo.css
 (base, páginas e artigos) e _fonte/inicio.css (página inicial); comportamentos em _fonte/site.js;
 destaque, guias e fotos da página inicial em _fonte/inicio.json."""
 import json, re, sys, os, shutil, html, math, unicodedata
@@ -92,7 +92,7 @@ def wh(src):
 
 # ---- versões reduzidas das fotos locais (WebP 480/800/1200 px) para srcset ----
 # Feitas uma vez em media/derivadas/; o nome leva a impressão digital da foto original, então só são refeitas
-# se a foto mudar (as antigas saem na limpeza do fim). Sem a biblioteca PIL,
+# se a foto mudar. Durante a revisão, versões antigas são preservadas. Sem a biblioteca PIL,
 # o site sai sem srcset (com a foto original), como antes.
 DERIVADAS, LARGURAS = "media/derivadas", (480, 800, 1200)
 _SRCSET, _IMPRESSAO = {}, {}
@@ -125,53 +125,16 @@ def srcset(src):
             r = ""
     _SRCSET[src] = r
     return r
-_RECORTE = {}
-def recorte(src, fx=0.5, fy=0.5, prop=1.5):
-    """Versões já recortadas em 3:2, no mesmo ponto que o object-fit: cover mostraria (object-position fx, fy).
-    Para cartões e capas, cujas caixas são 3:2 ou mais largas: a imagem na tela é a mesma, o arquivo é menor."""
-    k = (src, fx, fy, prop)
-    if k in _RECORTE: return _RECORTE[k]
-    r, d = None, dim(src)
-    if d and src.startswith("media/") and src.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and abs(d[0] / d[1] - prop) > 0.03:
-        try:
-            from PIL import Image
-            W, H = d
-            if W / H > prop: cw, ch = round(H * prop), H; cx, cy = round((W - cw) * fx), 0
-            else: cw, ch = W, round(W / prop); cx, cy = 0, round((H - ch) * fy)
-            orig = os.path.join(OUT, unquote(src))
-            nome = os.path.splitext(unquote(src)[len("media/"):])[0].replace("/", "-") + f"-{impressao(src)}-r{round(fx*100)}-{round(fy*100)}"
-            larg = [lw for lw in LARGURAS if lw < cw * 0.9] + [min(cw, 1600)]
-            partes = []
-            for lw in larg:
-                rel = f"{DERIVADAS}/{nome}-{lw}.webp"; dest = os.path.join(OUT, rel)
-                if not os.path.exists(dest):
-                    os.makedirs(os.path.dirname(dest), exist_ok=True)
-                    with Image.open(orig) as im:
-                        im = im.convert("RGB").crop((cx, cy, cx + cw, cy + ch))
-                        im.resize((lw, round(lw / prop)), Image.LANCZOS).save(dest, "WEBP", quality=78, method=6)
-                partes.append((rel, lw))
-            r = (partes[-1][0], ", ".join(f"{a} {b}w" for a, b in partes), (partes[-1][1], round(partes[-1][1] / prop)))
-        except Exception:
-            r = None
-    _RECORTE[k] = r
-    return r
-def foco(v):
-    """'50% 38%' ou palavras (center, top…) → frações (x, y)."""
-    m = {"left": 0, "top": 0, "center": .5, "right": 1, "bottom": 1}
-    xs = [(float(t[:-1]) / 100 if t.endswith("%") else m.get(t, .5)) for t in (v or "").split()]
-    if len(xs) == 1: xs.append(.5)
-    return (xs[0], xs[1]) if xs else (.5, .5)
-
 def resp(src, sizes):
     ss = srcset(src)
     return f' srcset="{ss}" sizes="{sizes}"' if ss else ""
 TAM = {  # larguras de exibição (atributo sizes), por lugar
- "destaque": "(max-width: 850px) 100vw, 722px",
- "cartao": "(max-width: 740px) 100vw, (max-width: 850px) 50vw, 410px",
+ "destaque": "(max-width: 550px) calc(100vw - 40px), (max-width: 850px) 89vw, (max-width: 1438px) 51vw, 722px",
+ "cartao": "(max-width: 550px) calc(100vw - 40px), (max-width: 740px) 89vw, (max-width: 900px) 43vw, (max-width: 1438px) 29vw, 410px",
  "guia": "(max-width: 550px) 100vw, (max-width: 900px) 50vw, 300px",
  "cultura": "(max-width: 740px) 100vw, 420px",
  "sobre": "190px",
- "capa": "(max-width: 850px) 100vw, 610px",
+ "capa": "(max-width: 550px) calc(100vw - 40px), (max-width: 850px) 89vw, (max-width: 1438px) 43vw, 610px",
  "leia": "(max-width: 550px) 100vw, (max-width: 850px) 50vw, 230px",
  "galeria": "(max-width: 550px) 100vw, 300px",
  "corpo": "(max-width: 550px) calc(100vw - 40px), (max-width: 850px) 89vw, 740px",
@@ -540,13 +503,17 @@ def primeira_frase(t):
     t = re.sub(r"\s+", " ", t).strip()
     m = re.match(r"(.+?[.!?])(\s|$)", t)
     return m.group(1) if m else t
-def img_tag(src, alt, cls="", eager=False, extra="", tam="", corte=None):
+def img_tag(src, alt, cls="", eager=False, extra="", tam="", preservar=False, posicao=""):
+    """Redimensiona sem recortar; apenas o CSS controla o enquadramento.
+    Imagens verticais e as marcadas para preservação não sofrem recorte.
+    """
     lz = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    rc = recorte(src, *corte) if corte else None
-    if rc:
-        attrs = f'src="{e(rc[0])}" srcset="{rc[1]}" sizes="{TAM[tam]}" width="{rc[2][0]}" height="{rc[2][1]}"'
-    else:
-        attrs = f'src="{e(src)}"{resp(src, TAM[tam]) if tam else ""}{wh(src)}'
+    d = dim(src)
+    if preservar or (d and d[0] < d[1]) or src.lower().endswith((".svg", ".png")):
+        cls = (cls + " preservar").strip()
+    attrs = f'src="{e(src)}"{resp(src, TAM[tam]) if tam else ""}{wh(src)}'
+    if posicao:
+        extra += f' style="object-position:{e(posicao)}"'
     return f'<img {attrs} alt="{e(alt)}"{lz} decoding="async"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}{extra}>'
 
 _d = INICIO.get("destaque") or {}
@@ -565,17 +532,17 @@ usadas_inicio = [dest_img]
 
 def cartao_novo(a):
     src = foto_de(a); usadas_inicio.append(src)
-    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao", corte=(.5, .5))}'
+    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao", preservar=a.get("preservar_capa", False), posicao=enquadramento(a.get("enquadramento_capa")))}'
             f'<span class="eyebrow">{e(SEC[a["secao"]][1])}</span><h3>{e(a["titulo"])}</h3></a></article>')
 def cartao_guia(g):
     a = POR.get(g.get("slug"))
     if not a: return ""
     src = g.get("imagem") or foto_de(a); usadas_inicio.append(src)
-    return (f'<article class="ini-guia"><a href="{pag_artigo(a)}">{img_tag(src, ALTS.get(chave_img(src)) or a["titulo"], tam="guia", corte=(.5, .5))}'
+    return (f'<article class="ini-guia"><a href="{pag_artigo(a)}">{img_tag(src, ALTS.get(chave_img(src)) or a["titulo"], tam="guia", preservar=g.get("preservar", False), posicao=enquadramento(g.get("enquadramento")))}'
             f'<h3>{e(g.get("titulo") or a["titulo"])}</h3><p>{e(g.get("texto") or primeira_frase(a["resumo"]))}</p></a></article>')
 def foto_oficina(o):
     usadas_inicio.append(o["imagem"])
-    return f'<a href="galeria.html">{img_tag(o["imagem"], o.get("alt") or o.get("legenda", ""), tam="cartao", corte=(.5, .5))}<span>{e(o.get("legenda", ""))}</span></a>'
+    return f'<a href="galeria.html">{img_tag(o["imagem"], o.get("alt") or o.get("legenda", ""), tam="cartao", preservar=o.get("preservar", False), posicao=enquadramento(o.get("enquadramento")))}<span>{e(o.get("legenda", ""))}</span></a>'
 familias = "".join(
     f'<div class="ini-familia"><h3>{e(nome)}</h3><ul>'
     + "".join(f'<li><a href="{pag_secao(s)}">{e(SEC[s][1])}<span aria-hidden="true">→</span></a></li>' for s in ss if s in SEC)
@@ -601,7 +568,7 @@ bloco_creditos = f'<p class="creditos">Créditos das imagens desta página: {"; 
 inicio = f"""<div class="wrap">
 <h1 class="sr">Serras &amp; Formas: artigos e técnicas de marcenaria em português</h1>
 <section class="ini-destaque" aria-labelledby="destaque-t">
- <a class="ini-destaque-foto" href="{pag_artigo(dest)}" tabindex="-1" aria-hidden="true">{img_tag(dest_img, ALTS.get(chave_img(dest_img)) or dest["titulo"], eager=True, extra=f' style="object-position:{dest_enq}"' if dest_enq else "", tam="destaque", corte=foco(dest_enq))}</a>
+ <a class="ini-destaque-foto" href="{pag_artigo(dest)}" tabindex="-1" aria-hidden="true">{img_tag(dest_img, ALTS.get(chave_img(dest_img)) or dest["titulo"], eager=True, tam="destaque", preservar=_d.get("preservar", False) or dest.get("preservar_capa", False), posicao=dest_enq)}</a>
  <div class="ini-destaque-txt"><span class="eyebrow">Em destaque · {e(SEC[dest["secao"]][1])}</span>
   <h2 class="manchete {classe_tamanho(dest_titulo, 42, 64)}" id="destaque-t"><a href="{pag_artigo(dest)}">{e(dest_titulo)}</a></h2>
   <p class="ini-desc">{e(dest_chamada)}</p>
@@ -811,7 +778,7 @@ for _o in A:
             _REL[host["slug"]][-1] = _o; break
 def relacionados(a, n=3): return _REL[a["slug"]][:n]
 def bloco_leia(a):
-    cs = "".join(f'<a href="{pag_artigo(b)}">{img_tag(miniatura(b), b["titulo"], tam="leia", corte=(.5, .5))}<span class="lt-sec">{e(SEC[b["secao"]][1])}</span><strong>{e(b["titulo"])}</strong></a>' for b in relacionados(a))
+    cs = "".join(f'<a href="{pag_artigo(b)}">{img_tag(miniatura(b), b["titulo"], tam="leia", preservar=b.get("preservar_capa", False), posicao=enquadramento(b.get("enquadramento_capa")))}<span class="lt-sec">{e(SEC[b["secao"]][1])}</span><strong>{e(b["titulo"])}</strong></a>' for b in relacionados(a))
     return f'<aside class="leia-tambem" aria-label="Leia também"><h2>Leia também</h2><div class="lt-grade">{cs}</div></aside>'
 
 # ---- artigos: livro técnico ilustrado (manual, seção 6) ----
@@ -857,7 +824,7 @@ for a in A:
     capa_html = ""
     if cp:
         src, alt, leg = cp
-        capa_html = f'<figure class="capa">{img_tag(src, alt, eager=True, tam="capa", corte=(.5, .45))}{f"<figcaption>{leg}</figcaption>" if leg else ""}</figure>'
+        capa_html = f'<figure class="capa">{img_tag(src, alt, eager=True, tam="capa", preservar=True)}{f"<figcaption>{leg}</figcaption>" if leg else ""}</figure>'
     capa = foto_de(a)
     url_a = DOM.rstrip("/") + "/" + pag_artigo(a)
     imgs_a = [url_abs(u) for u in re.findall(r'<img src="([^"]+)"', a["corpo"])][:6]
@@ -997,12 +964,6 @@ w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
   "".join(f"  <url><loc>{base}{p}</loc>{('<lastmod>' + DATA_PAG[p] + '</lastmod>') if p in DATA_PAG else ''}</url>\n" for p in paginas) + "</urlset>\n")
 w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
 
-# versões reduzidas que nenhuma página usa mais (foto trocada, recorte mudado) saem da pasta media/derivadas/
-_usadas = {v for v in _SRCSET.values() for v in re.findall(r"(media/derivadas/[^ ,]+)", v)} | \
-          {x for r in _RECORTE.values() if r for x in re.findall(r"(media/derivadas/[^ ,]+)", r[1])}
-_pasta = os.path.join(OUT, DERIVADAS)
-if os.path.isdir(_pasta) and _usadas:
-    for _f in os.listdir(_pasta):
-        if f"{DERIVADAS}/{_f}" not in _usadas: os.remove(os.path.join(_pasta, _f))
-
+# Durante a revisão, não apagar derivados antigos: auditar referências e dimensões
+# antes de qualquer limpeza, que deve ser aprovada separadamente.
 print("ok", len(os.listdir(OUT)), "arquivos na raiz")

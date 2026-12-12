@@ -84,3 +84,7 @@ Busca visível sob a chamada do destaque, encaminhando a palavra-chave à Biblio
 
 ### Mestres e escolas — apresentação na página inicial
 Preservar a fotografia documental de Morito Ebine (Rafael Mollica). Ao lado, apresentar seis mestres e cinco instituições de ensino, sem repetir os mesmos nomes nas duas listas. Perfis e cursos do mesmo mestre são associados por links; não duplicar biografias. Rodapé: assinatura reduzida em 20%, de 190/195 px para 152/156 px; manter o restante da identidade.
+
+
+### Protocolo de fotografia e auditoria contínua
+Preferir fotografia própria e acervo CC0/domínio público, com registro da origem mesmo quando não exigido. Pinterest é apenas referência: não republicar sem comprovação. Em novos artigos, aplicar luz lateral difusa e neutra levemente quente, enquadramento contextual e detalhe macro, profundidade de campo suficiente, lado longo preferencial de 1600 px sem ampliação artificial, WebP responsivo e créditos junto de cada figura. Não trocar diagramas cotados ou de segurança por imagens geradas. Identificar visualização de IA como ilustração; nunca fingir documentação de peça construída ou mestre real. Ver relatório `_fonte/AUDITORIA_FOTOGRAFICA_2026-12-12.md` para triagem dos 71 artigos.

@@ -3056,11 +3056,195 @@ def mt_cunhas():
     return frame_cp(title, H, "".join(b))[0]
 
 
+# ---------- Martelo: fibra, anéis e o sentido do golpe (acréscimo de 12/12/2026) ----------
+# Três esquemas que explicam a frase "sarrafo de fibra reta, anéis no sentido do golpe" (seção 2 do artigo).
+# Mesma identidade Carvalho e Papel; Terracota só nas cotas, na linha de corte e nos pontos críticos.
+ANEL = ' stroke-opacity=".9"'
+
+
+def mt_aneis_rect(cx, cy, raios, x0, y0, x1, y1, cor=NOGUEIRA, sw=1.3):
+    """Anéis (círculos de centro cx, cy, abaixo do retângulo) recortados no topo de uma tábua ou sarrafo."""
+    g = []
+    for R in raios:
+        trechos, atual = [], []
+        for k in range(241):
+            a = math.pi + math.pi * k / 240
+            x, y = cx + R * math.cos(a), cy + R * math.sin(a)
+            if x0 + 1 <= x <= x1 - 1 and y0 + 1 <= y <= y1 - 1:
+                atual.append((x, y))
+            elif atual:
+                trechos.append(atual); atual = []
+        if atual:
+            trechos.append(atual)
+        for tr in trechos:
+            if len(tr) > 1:
+                g.append(p("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in tr), stroke=cor, sw=sw, extra=ANEL))
+    return "".join(g)
+
+
+def mt_cota_h(x0, x1, y, texto):
+    return (p(f"M{x0:g} {y:g} L{x1:g} {y:g} M{x0:g} {y-5:g} L{x0:g} {y+5:g} M{x1:g} {y-5:g} L{x1:g} {y+5:g}", stroke=TERRACOTA, sw=1.5)
+            + t((x0 + x1) / 2, y - 7, texto, 12, 600, TERRACOTA))
+
+
+def mt_cota_v(x, y0, y1, texto):
+    return (p(f"M{x:g} {y0:g} L{x:g} {y1:g} M{x-5:g} {y0:g} L{x+5:g} {y0:g} M{x-5:g} {y1:g} L{x+5:g} {y1:g}", stroke=TERRACOTA, sw=1.5)
+            + t(x + 9, (y0 + y1) / 2 + 4, texto, 12, 600, TERRACOTA, anchor="start"))
+
+
+def mt_tabua():
+    title = "Do tronco ao sarrafo do cabo"
+    b = [t(20, 100, "1 · A tábua tangencial", 16, 600, anchor="start")]
+    cx, cy = 104, 196
+    b.append(c(cx, cy, 72, fill=NOGUEIRA, stroke=GRAFITE, sw=2))
+    b.append(c(cx, cy, 65, fill=AREIA, stroke="none", sw=0))
+    for rr in (11, 21, 31, 41, 51, 60):
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{NOGUEIRA}" stroke-width="1.1" stroke-opacity=".7"/>')
+    b.append(c(cx, cy, 3, fill=NOGUEIRA, stroke=NOGUEIRA, sw=1))
+    b.append(r(cx - 42, cy - 48, 84, 16, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1, extra=' fill-opacity=".9"'))
+    b.append(p(f"M{cx+46} {cy-40} L190 {cy-40}", stroke=AREIA, sw=1.2))
+    b.append(t(196, cy - 44, "tábua tangencial", 14, 600, anchor="start"))
+    b.append(t(196, cy - 27, "serrada de lado no tronco", 12, fill=NOGUEIRA, anchor="start", italic=True))
+    b.append(p(f"M{cx+5} {cy} L190 {cy}", stroke=AREIA, sw=1.2))
+    b.append(t(196, cy + 4, "medula", 12, fill=NOGUEIRA, anchor="start", italic=True))
+    b.append(p(f"M{cx+49.3:.1f} {cy+13.2:.1f} L190 {cy+24}", stroke=AREIA, sw=1.2))
+    b.append(t(196, cy + 28, "anéis de crescimento", 12, fill=NOGUEIRA, anchor="start", italic=True))
+    b.append(p(f"M{cx+52.1:.1f} {cy+43.7:.1f} L190 {cy+48}", stroke=AREIA, sw=1.2))
+    b.append(t(196, cy + 52, "casca", 12, fill=NOGUEIRA, anchor="start", italic=True))
+    # o topo da tábua, ampliado, com o sarrafo tirado do meio da largura
+    b.append(t(20, 300, "o topo da tábua, ampliado", 12.5, fill=NOGUEIRA, anchor="start", italic=True))
+    b.append(r(24, 312, 352, 56, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1))
+    b.append(mt_aneis_rect(200, 536, (180, 200, 220, 240, 260), 24, 312, 376, 368))
+    b.append(r(161.5, 315.5, 77, 49, fill="none", stroke=TERRACOTA, sw=2, rx=0, extra=' stroke-dasharray="5 3"'))
+    b.append(t(200, 390, "no meio da largura, os anéis quase não inclinam:", 12.5))
+    b.append(t(200, 408, "é dali que sai o sarrafo do cabo", 12.5))
+    b.append(linha_div(428))
+    b.append(t(20, 462, "2 · O topo do sarrafo", 16, 600, anchor="start"))
+    x0, y0, w, h = 117.5, 507.5, 165, 105
+    b.append(r(x0, y0, w, h, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1))
+    b.append(mt_aneis_rect(200, 1012, (412, 428, 444, 460, 476, 492), x0, y0, x0 + w, y0 + h))
+    b.append(f'<ellipse cx="200" cy="560" rx="42" ry="33" fill="none" stroke="{GRAFITE}" stroke-width="2" stroke-dasharray="6 4"/>')
+    b.append(mt_cota_h(x0, x0 + w, 494, "55 mm"))
+    b.append(mt_cota_v(296, y0, y0 + h, "35 mm"))
+    b.append(seta(130, 634, 270, 634, color=NOGUEIRA, sw=2.4, head=7))
+    b.append(t(200, 654, "golpe", 12.5, 600, NOGUEIRA))
+    b.append(t(200, 684, "o lado maior do oval e os anéis", 12.5))
+    b.append(t(200, 702, "correm no mesmo sentido do golpe", 12.5))
+    H = H_(724, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def mt_golpe():
+    title = "Os anéis seguem o golpe"
+    b = [t(20, 100, "1 · O machado, visto de cima", 16, 600, anchor="start")]
+    b.append(p("M36 134 L116 134 L356 154 L356 158 L116 178 L36 178 Z", fill=ACO, stroke=GRAFITE, sw=2))
+    ex, ey = 76, 156
+    b.append(f'<ellipse cx="{ex}" cy="{ey}" rx="26" ry="13" fill="{MADEIRA_CLARA}" stroke="{GRAFITE}" stroke-width="1.6"/>')
+    for dy in (-8, -3, 2, 7):
+        hw = 26 * math.sqrt(1 - (dy / 13) ** 2) - 2
+        b.append(p(f"M{ex-hw:.1f} {ey+dy} Q{ex} {ey+dy-2} {ex+hw:.1f} {ey+dy}", stroke=NOGUEIRA, sw=1.3, extra=ANEL))
+    b.append(t(ex, 122, "topo do cabo", 12, fill=NOGUEIRA, italic=True))
+    b.append(p(f"M{ex} 126 L{ex} 141", stroke=NOGUEIRA, sw=1))
+    b.append(t(346, 178, "gume", 12, 600, NOGUEIRA))
+    b.append(seta(96, 198, 336, 198, color=NOGUEIRA, sw=2.4, head=7))
+    b.append(t(216, 218, "golpe", 12.5, 600, NOGUEIRA))
+    b.append(t(200, 244, "no topo do cabo, os anéis seguem o gume", 12.5))
+    b.append(linha_div(264))
+    b.append(t(20, 298, "2 · O martelo, visto de cima", 16, 600, anchor="start"))
+    b.append(r(120, 322, 160, 100, fill=IPE, stroke=GRAFITE, sw=2, rx=4))
+    b.append(r(176, 360, 48, 24, fill=GUA, stroke=GRAFITE, sw=1.6, rx=1))
+    for yy in (364.5, 369.5, 374.5, 379.5):
+        b.append(p(f"M179 {yy} Q200 {yy-1.5} 221 {yy}", stroke=NOGUEIRA, sw=1.3, extra=ANEL))
+    b.append(t(120, 440, "face abaulada", 12, 600, NOGUEIRA, anchor="start"))
+    b.append(t(280, 440, "face plana", 12, 600, NOGUEIRA, anchor="end"))
+    b.append(seta(130, 462, 270, 462, color=NOGUEIRA, sw=2.4, head=7))
+    b.append(t(200, 482, "golpe", 12.5, 600, NOGUEIRA))
+    b.append(t(200, 508, "os anéis correm de uma face à outra", 12.5))
+    b.append(linha_div(528))
+    b.append(t(20, 562, "3 · Por quê: um maço de réguas", 16, 600, anchor="start"))
+    # réguas deitadas: na flexão, escorregam e as pontas desencontram
+    pontas_e, pontas_d = [], []
+    for k in range(4):
+        y0 = 600 + k * 9; s = (3 - k) * 4
+        d = f"M{40+s} {y0+26} Q110 {y0-14} {180-s} {y0+26}"
+        b.append(p(d, stroke=GRAFITE, sw=8, extra=' stroke-linecap="butt"'))
+        b.append(p(d, stroke=MADEIRA_CLARA, sw=5.5, extra=' stroke-linecap="butt"'))
+        pontas_e.append((40 + s, y0 + 26)); pontas_d.append((180 - s, y0 + 26))
+    for pts in (pontas_e, pontas_d):
+        b.append(p("M" + " L".join(f"{x:g} {y:g}" for x, y in pts), stroke=TERRACOTA, sw=1.5, extra=' stroke-dasharray="3 2"'))
+    # réguas de cutelo: dobram juntas, pontas alinhadas
+    for k in range(4):
+        dx = (3 - k) * 4; dy = -dx; y0 = 604
+        b.append(p(f"M{220+dx} {y0+22+dy} Q{290+dx} {y0-18+dy} {360+dx} {y0+22+dy} L{360+dx} {y0+48+dy} "
+                   f"Q{290+dx} {y0+8+dy} {220+dx} {y0+48+dy} Z", fill=MADEIRA_CLARA, stroke=GRAFITE, sw=1.5))
+    b.append(t(110, 684, "deitadas", 13.5, 600))
+    b.append(t(110, 702, "escorregam e abrem", 12, fill=TERRACOTA))
+    b.append(t(290, 684, "de cutelo", 13.5, 600))
+    b.append(t(290, 702, "dobram juntas", 12, fill=NOGUEIRA))
+    b.append(t(200, 734, "os anéis são as réguas: no sentido do golpe,", 12.5))
+    b.append(t(200, 752, "ficam de cutelo e não descolam", 12.5))
+    H = H_(774, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
+def mt_sarrafo():
+    title = "Do sarrafo ao cabo"
+    b = [t(20, 100, "1 · Risque a curva na face larga", 16, 600, anchor="start")]
+    b.append(t(210, 126, "borda estreita: linhas retas", 12, fill=NOGUEIRA, italic=True))
+    b.append(p("M210 130 L210 141", stroke=NOGUEIRA, sw=1))
+    b.append(p("M44 150 L354 150 L376 134 L66 134 Z", fill=AREIA, stroke=GRAFITE, sw=2))
+    for tt in (0.33, 0.67):
+        b.append(p(f"M{44+22*tt:.1f} {150-16*tt:.1f} L{354+22*tt:.1f} {150-16*tt:.1f}", stroke=NOGUEIRA, sw=1, extra=ANEL))
+    b.append(r(44, 150, 310, 54, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=0))
+    b.append(p("M354 150 L376 134 L376 188 L354 204 Z", fill=CARVALHO, stroke=GRAFITE, sw=2))
+    for tt in (0.25, 0.5, 0.75):
+        xx = 354 + 22 * tt
+        b.append(p(f"M{xx:.1f} {150-16*tt:.1f} Q{xx+2.5:.1f} {177-16*tt:.1f} {xx:.1f} {204-16*tt:.1f}", stroke=NOGUEIRA, sw=1.3, extra=ANEL))
+    # perfil do cabo: espiga reta e cabo com a ponta 20 mm afastada da linha do olho
+    tab = [(0, 26), (0.04, 25.5), (0.17, 22), (0.62, 28), (1, 30)]
+    _, pc, pb = mt_cabo_horizontal(104, 167, 322, tab, -20)
+    pts = [(56, 155), (104, 155)] + pc + pb[::-1] + [(104, 179), (56, 179)]
+    b.append(p("M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z", stroke=TERRACOTA, sw=1.8, extra=' stroke-dasharray="5 3"'))
+    b.append(seta(24, 154, 24, 200, color=NOGUEIRA, sw=2.2, head=6))
+    b.append(t(24, 218, "golpe", 12, 600, NOGUEIRA))
+    b.append(p("M170 224 L170 185", stroke=NOGUEIRA, sw=1))
+    b.append(t(170, 236, "face larga: risque e serre a curva", 12.5))
+    b.append(p("M365 244 L365 176", stroke=NOGUEIRA, sw=1))
+    b.append(t(380, 256, "topo: anéis no sentido do golpe", 12.5, anchor="end"))
+    b.append(t(200, 286, "riscada na face dos anéis deitados, a curva", 12.5))
+    b.append(t(200, 304, "deixa o topo com os anéis no sentido do golpe,", 12.5))
+    b.append(t(200, 322, "e o mesmo anel corre pelo meio do cabo", 12.5))
+    b.append(linha_div(342))
+    b.append(t(20, 376, "2 · Confira a fibra antes de riscar", 16, 600, anchor="start"))
+    b.append(r(30, 396, 340, 32, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1))
+    for yy in (404, 412, 420):
+        b.append(p(f"M34 {yy} L366 {yy}", stroke=NOGUEIRA, sw=1.2, extra=ANEL))
+    b.append(t(200, 448, "fibra reta: linhas paralelas às arestas", 12.5, 600))
+    yt, yb = 468, 500
+    b.append(r(30, yt, 340, yb - yt, fill=MADEIRA_CLARA, stroke=GRAFITE, sw=2, rx=1))
+    for y0 in range(472, 537, 8):
+        xa = max(31, 30 + (y0 - (yb - 1)) / 0.1)
+        xb = min(369, 30 + (y0 - (yt + 1)) / 0.1)
+        if xb > xa:
+            b.append(p(f"M{xa:.1f} {y0-0.1*(xa-30):.1f} L{xb:.1f} {y0-0.1*(xb-30):.1f}", stroke=NOGUEIRA, sw=1.2, extra=ANEL))
+    b.append(p(f"M230 {yt} L236 {yt+8} L231 {yt+14} L238 {yt+22}", stroke=TERRACOTA, sw=1.8))
+    b.append(t(200, 520, "fibra que escapa: a linha sai pela borda", 12.5, 600))
+    b.append(t(200, 538, "e é ali que o cabo racha", 12, fill=TERRACOTA))
+    b.append(r(20, 556, 360, 52, fill=AREIA, stroke=AREIA, sw=1.2, rx=4))
+    b.append(t(200, 577, "numa tora, rache o sarrafo com cunha:", 13, 600))
+    b.append(t(200, 595, "a racha segue a fibra, que não escapa", 13))
+    H = H_(630, title)
+    return frame_cp(title, H, "".join(b), nota="sem escala")[0]
+
+
 DIAGRAMAS_MT = {
     "mt-pecas": mt_pecas,
     "mt-cabeca": mt_cabeca,
     "mt-cabo": mt_cabo,
     "mt-cunhas": mt_cunhas,
+    "mt-tabua": mt_tabua,
+    "mt-golpe": mt_golpe,
+    "mt-sarrafo": mt_sarrafo,
 }
 
 DIAGRAMAS = {

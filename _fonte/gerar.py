@@ -251,6 +251,7 @@ CURSO_MORITO = {"media/plaina-stanley-morito.webp", "media/morito-retrato-plaina
                 "media/cunhas-espiga-passante.webp"}
 # capas desenhadas para o site (vetor, por código), sem legenda no corpo: identificadas como ilustrativas
 ORIGEM_CAPA = {
+ "media/moveis-americanos-capa.webp": "Ilustração: Serras &amp; Formas · cadeira de travessas à maneira dos Shakers e banco de borda viva à maneira de Nakashima, desenhados para o site; não é foto.",
  "media/solventes-capa.webp": "Ilustração: Serras &amp; Formas · imagem ilustrativa, desenhada para o site; não é foto.",
  "media/solventes-uso-capa.webp": "Ilustração: Serras &amp; Formas · imagem ilustrativa, desenhada para o site; não é foto.",
  "media/tambor-ou-roda-flap.webp": "Ilustração: Serras &amp; Formas · esquema didático, sem escala.",

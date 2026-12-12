@@ -81,3 +81,6 @@ Link no cabeçalho desktop, menu móvel, rodapé e página de fabricantes. Canai
 
 ### Refinamento da homepage e rodapé
 Busca visível sob a chamada do destaque, encaminhando a palavra-chave à Biblioteca. Novos no acervo: miniaturas 3:2. Da oficina: miniaturas 4:3. As duas grades usam `object-fit: cover` e pontos focais quando necessário, sem barras nem distorção. Originais permanecem íntegros em artigos e galeria. Aviso de segurança com fundo claro e moldura terracota, créditos separados. Rodapé com fundo carvalho suave, três colunas em desktop, marca à esquerda, navegação e retorno ao topo no centro geométrico e autoria com assinatura ampliada à direita; no celular, marca, navegação e autoria em coluna centralizada.
+
+### Mestres e escolas — apresentação na página inicial
+Preservar a fotografia documental de Morito Ebine (Rafael Mollica). Ao lado, apresentar seis mestres e cinco instituições de ensino, sem repetir os mesmos nomes nas duas listas. Perfis e cursos do mesmo mestre são associados por links; não duplicar biografias. Rodapé: assinatura reduzida em 20%, de 190/195 px para 152/156 px; manter o restante da identidade.

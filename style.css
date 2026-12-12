@@ -365,18 +365,20 @@ h3.fab-cat{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:upp
 
 .contato-enviar:disabled{opacity:.55;cursor:not-allowed}
 
-/* Rodapé editorial: a assinatura ocupa o centro geométrico. */
-.rodape{width:100%;margin:56px 0 0;padding:32px max(5.5%,calc((100% - 1280px)/2)) 36px;box-sizing:border-box;background:#f0e7d8;border-top:1px solid var(--carvalho);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:20px;font-size:14px}
-.rodape .rod-assina{align-items:center;text-align:center;justify-self:center;width:100%;gap:9px;color:var(--nogueira-escura)}
+/* Rodapé editorial: marca à esquerda, navegação no centro, autoria à direita. */
+.rodape{width:100%;margin:56px 0 0;padding:32px max(5.5%,calc((100% - 1280px)/2)) 36px;box-sizing:border-box;background:#f0e7d8;border-top:1px solid var(--carvalho);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:'marca links autoria';align-items:start;gap:20px;font-size:14px}
+.rodape .rod-marca{grid-area:marca;min-width:0}
+.rodape .rod-assina{grid-area:autoria;align-items:flex-end;text-align:right;justify-self:end;min-width:0;width:100%;gap:9px;color:var(--nogueira-escura)}
 .rodape .rod-assina small{font-size:13px;font-weight:600;color:var(--grafite);max-width:300px;line-height:1.5}
 .rodape .rod-assina .assinatura{height:auto;width:190px;max-width:100%;color:var(--nogueira-escura)}
-.rodape .rod-links{min-width:0;text-align:right}
+ .rodape .rod-links{grid-area:links;min-width:0;text-align:center}
+.rodape .rod-links nav{justify-content:center}
 .rodape .rod-links nav a{font-size:14px;min-height:32px}
 .rodape .rod-links>span{display:block;font-size:13px}
 .rodape .rod-topo{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:9px;padding:3px 12px;border:1px solid var(--nogueira);font-weight:600;font-size:14px;line-height:1.4}
 .rodape .rod-topo:hover{background:var(--fundo-2)}
 .rodape .rod-topo:focus-visible{outline:2px solid var(--nogueira);outline-offset:3px}
-@media(max-width:850px){.rodape{grid-template-columns:1fr;text-align:center;gap:24px;padding:28px 20px 32px}.rodape .rod-links{text-align:center}.rodape nav{justify-content:center}.rodape .rod-links nav a{min-height:44px}.rodape .rod-assina .assinatura{width:195px}}
+@media(max-width:850px){.rodape{grid-template-columns:1fr;grid-template-areas:'marca' 'links' 'autoria';text-align:center;gap:24px;padding:28px 20px 32px}.rodape .rod-assina{align-items:center;text-align:center;justify-self:center}.rodape .rod-links{text-align:center}.rodape nav{justify-content:center}.rodape .rod-links nav a{min-height:44px}.rodape .rod-assina .assinatura{width:195px}}
 @media print{.rodape .rod-topo{display:none}}
 
 /* =====================================================================

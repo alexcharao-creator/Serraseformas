@@ -4,6 +4,13 @@
    e os diagramas ficam visíveis no próprio artigo. */
 (function () {
   'use strict';
+  /* Compatibilidade com páginas anteriores à atualização do rodapé. */
+  var rodLinks = document.querySelector('.rodape .rod-links');
+  if (rodLinks && !rodLinks.querySelector('.rod-topo')) {
+    var topo = document.createElement('a');
+    topo.className = 'rod-topo'; topo.href = '#'; topo.textContent = 'Voltar ao topo da página ↑';
+    rodLinks.appendChild(topo);
+  }
 
   /* ---- Buscar: abre a busca do cabeçalho (usa a busca real da Biblioteca) ---- */
   var form = document.getElementById('busca-topo');

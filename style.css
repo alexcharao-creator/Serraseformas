@@ -365,6 +365,20 @@ h3.fab-cat{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:upp
 
 .contato-enviar:disabled{opacity:.55;cursor:not-allowed}
 
+/* Rodapé editorial: a assinatura ocupa o centro geométrico. */
+.rodape{width:100%;margin:56px 0 0;padding:32px max(5.5%,calc((100% - 1280px)/2)) 36px;box-sizing:border-box;background:#f0e7d8;border-top:1px solid var(--carvalho);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:20px;font-size:14px}
+.rodape .rod-assina{align-items:center;text-align:center;justify-self:center;width:100%;gap:9px;color:var(--nogueira-escura)}
+.rodape .rod-assina small{font-size:13px;font-weight:600;color:var(--grafite);max-width:300px;line-height:1.5}
+.rodape .rod-assina .assinatura{height:auto;width:190px;max-width:100%;color:var(--nogueira-escura)}
+.rodape .rod-links{min-width:0;text-align:right}
+.rodape .rod-links nav a{font-size:14px;min-height:32px}
+.rodape .rod-links>span{display:block;font-size:13px}
+.rodape .rod-topo{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:9px;padding:3px 12px;border:1px solid var(--nogueira);font-weight:600;font-size:14px;line-height:1.4}
+.rodape .rod-topo:hover{background:var(--fundo-2)}
+.rodape .rod-topo:focus-visible{outline:2px solid var(--nogueira);outline-offset:3px}
+@media(max-width:850px){.rodape{grid-template-columns:1fr;text-align:center;gap:24px;padding:28px 20px 32px}.rodape .rod-links{text-align:center}.rodape nav{justify-content:center}.rodape .rod-links nav a{min-height:44px}.rodape .rod-assina .assinatura{width:195px}}
+@media print{.rodape .rod-topo{display:none}}
+
 /* =====================================================================
    Página inicial — "Revista editorial dinâmica" (manual v2.0, seção 5)
    Ordem: destaque → Novos no acervo → Comece por aqui → Explore por
@@ -495,3 +509,25 @@ h3.fab-cat{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:upp
 .ini-destaque-foto img,.ini-card img,.ini-guia img,.ini-oficina-grade img,.ini-cultura-foto img{max-width:100%;height:auto;background:none}
 @media(max-width:740px){.ini-cultura-foto{margin-inline:auto}}
 @media(max-width:380px){.ini-cab{gap:8px}.ini-cab h2{font-size:27px}.ini-cab>a{max-width:110px}.ini-destaque-txt .manchete{font-size:32px}}
+
+/* Refinamento: busca visível, grades alinhadas e segurança. */
+.ini-busca{width:100%;max-width:470px;margin-top:14px;padding-top:18px;border-top:1px solid var(--areia)}
+.ini-busca label{display:block;font:600 15px/1.4 var(--sans);color:var(--grafite);margin-bottom:9px}
+.ini-busca-linha{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.ini-busca input{min-width:0;width:100%;min-height:46px;border:1px solid var(--carvalho);border-radius:0;padding:10px 12px;background:#fff;color:var(--grafite);font:16px/1.4 var(--sans)}
+.ini-busca input::placeholder{color:var(--legenda)}
+.ini-busca button{min-height:46px;padding:0 15px;border:1px solid var(--nogueira-escura);border-radius:0;background:var(--nogueira-escura);color:#fff;font:600 14px/1.3 var(--sans);cursor:pointer}
+.ini-busca button:hover{background:var(--grafite)}
+.ini-busca input:focus-visible,.ini-busca button:focus-visible{outline:2px solid var(--nogueira);outline-offset:2px}
+.ini-busca p{font:13px/1.5 var(--sans);color:var(--texto-2);margin-top:9px}
+.ini-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center}
+.ini-oficina-grade img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.ini-card a[href="artigo-tirar-marcas-da-serra-de-fita-na-furadeira-vertical.html"] img{object-position:50% 54%}
+.ini-oficina-grade img[src*="oficina-mesa-colagem"]{object-position:50% 68%}
+.ini-seguranca{border:1.5px solid var(--terracota);border-left:4px solid var(--terracota);background:#fffaf8;padding:22px 26px;margin:8px 0 12px;grid-template-columns:minmax(150px,190px) minmax(0,1fr);align-items:start;gap:26px}
+.ini-seguranca h2{font:700 12px/1.5 var(--sans);color:#9a352b;letter-spacing:.13em}
+.ini-seguranca p{font-size:15px;color:var(--grafite)}
+.ini-creditos{font:12px/1.6 var(--sans);color:var(--legenda);margin:0 0 18px;overflow-wrap:anywhere}
+.ini-creditos a{color:inherit}
+@media(max-width:850px){.ini-busca{max-width:none;margin-top:10px;padding-top:16px}}
+@media(max-width:740px){.ini-seguranca{grid-template-columns:1fr;gap:10px;padding:18px}.ini-busca button{padding-inline:12px}}

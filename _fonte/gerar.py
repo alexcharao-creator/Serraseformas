@@ -340,7 +340,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 <footer class="rodape">
 <div class="rod-marca"><strong>Serras &amp; Formas</strong><span>A arte de trabalhar a madeira</span><span>Petrópolis, Serra Fluminense</span></div>
 <div class="rod-assina"><small>Um projeto pessoal de compartilhamento de conhecimento, por</small>{ASSINATURA}</div>
-<div class="rod-links"><nav aria-label="Rodapé"><a href="biblioteca.html">Biblioteca</a><a href="escolas.html">Escolas</a><a href="referencias.html">Referências</a><a href="fabricantes.html">Fabricantes</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span></div>
+<div class="rod-links"><nav aria-label="Rodapé"><a href="biblioteca.html">Biblioteca</a><a href="escolas.html">Escolas</a><a href="referencias.html">Referências</a><a href="fabricantes.html">Fabricantes</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span><a class="rod-topo" href="#">Voltar ao topo da página <span aria-hidden="true">↑</span></a></div>
 </footer>
 </body>
 </html>
@@ -570,7 +570,7 @@ usadas_inicio = [dest_img]
 
 def cartao_novo(a):
     src = foto_de(a); usadas_inicio.append(src)
-    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao", corte=(*foco(enquadramento(a.get("enquadramento_capa"))), 1.5), preservar=a.get("preservar_capa", False))}'
+    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao")}'
             f'<span class="eyebrow">{e(SEC[a["secao"]][1])}</span><h3>{e(a["titulo"])}</h3></a></article>')
 def cartao_guia(g):
     a = POR.get(g.get("slug"))
@@ -580,7 +580,7 @@ def cartao_guia(g):
             f'<h3>{e(g.get("titulo") or a["titulo"])}</h3><p>{e(g.get("texto") or primeira_frase(a["resumo"]))}</p></a></article>')
 def foto_oficina(o):
     usadas_inicio.append(o["imagem"])
-    return f'<a href="galeria.html">{img_tag(o["imagem"], o.get("alt") or o.get("legenda", ""), tam="cartao", corte=(*foco(enquadramento(o.get("enquadramento"))), 4/3), preservar=o.get("preservar", False))}<span>{e(o.get("legenda", ""))}</span></a>'
+    return f'<a href="galeria.html">{img_tag(o["imagem"], o.get("alt") or o.get("legenda", ""), tam="cartao")}<span>{e(o.get("legenda", ""))}</span></a>'
 familias = "".join(
     f'<div class="ini-familia"><h3>{e(nome)}</h3><ul>'
     + "".join(f'<li><a href="{pag_secao(s)}">{e(SEC[s][1])}<span aria-hidden="true">→</span></a></li>' for s in ss if s in SEC)
@@ -601,7 +601,7 @@ if any(u in CURSO_MORITO for u in usadas_inicio):
 for u in dict.fromkeys(usadas_inicio):
     c = credito_html(u)
     if u not in CURSO_MORITO and c and c not in creditos: creditos.append(c)
-bloco_creditos = f'<p class="creditos">Créditos das imagens desta página: {"; ".join(creditos)}.</p>' if creditos else ""
+bloco_creditos = f'<p class="ini-creditos">Créditos das imagens desta página: {"; ".join(creditos)}.</p>' if creditos else ""
 
 inicio = f"""<div class="wrap">
 <h1 class="sr">Serras &amp; Formas: artigos e técnicas de marcenaria em português</h1>
@@ -610,7 +610,8 @@ inicio = f"""<div class="wrap">
  <div class="ini-destaque-txt"><span class="eyebrow">Em destaque · {e(SEC[dest["secao"]][1])}</span>
   <h2 class="manchete {classe_tamanho(dest_titulo, 42, 64)}" id="destaque-t"><a href="{pag_artigo(dest)}">{e(dest_titulo)}</a></h2>
   <p class="ini-desc">{e(dest_chamada)}</p>
-  <a class="cta" href="{pag_artigo(dest)}" aria-label="Ler o artigo: {e(dest["titulo"])}">Ler o artigo →</a></div>
+  <a class="cta" href="{pag_artigo(dest)}" aria-label="Ler o artigo: {e(dest["titulo"])}">Ler o artigo →</a>
+  <form class="ini-busca" action="biblioteca.html" method="get" role="search" aria-label="Buscar na biblioteca"><label for="ini-q">Buscar no acervo</label><div class="ini-busca-linha"><input id="ini-q" name="q" type="search" placeholder="Ex.: plaina, encaixe, Nakashima…" required><button type="submit">Buscar</button></div><p>Pesquise por técnica, ferramenta, autor ou palavra-chave.</p></form></div>
 </section>
 
 <section class="ini-sec ini-novos" aria-labelledby="novos-t">
@@ -654,8 +655,9 @@ inicio = f"""<div class="wrap">
 
 <aside class="ini-seguranca" id="seguranca" aria-labelledby="seguranca-t">
  <h2 id="seguranca-t">Atenção à segurança</h2>
- <div><p>{SEGURANCA}</p>{bloco_creditos}</div>
+ <div><p>{SEGURANCA}</p></div>
 </aside>
+{bloco_creditos}
 </div>"""
 
 LD_SITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "Serras & Formas", "url": DOM.rstrip("/") + "/", "inLanguage": "pt-BR",

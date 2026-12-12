@@ -14,14 +14,77 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pillow
-      - name: Aplicar revisão e gerar
+      - name: Aplicar revisão exata e gerar
         run: |
-          git apply --check _fonte/revisao-cp2.patch
-          git apply _fonte/revisao-cp2.patch
+          python - <<'PY'
+          import base64,gzip,json,hashlib
+          from pathlib import Path
+          expected = {
+            "README.md": ("654577d83a8d1c0a934c3d73651db7e772be8ae2700b25bcba7f9d3aa0195a3e","d6a5d14d3e731161076094f46cae64415037dba29ace713dfc93b94d1579bf73"),
+            "_fonte/inicio.css": ("fb65cc176f387cc9876c91745ee1f9b10d85ef9ed39519fe56ad233da968ded3","5e684797ebf756b7d7e1b5d3c8a606921ad9f0dd9371d907339666a58a13b2aa"),
+            "_fonte/MANUAL_IDENTIDADE_VISUAL.md": ("65d6305a3aa700f7f630151ac1379e09861b8c99163963d4cfe4c60c29b3365b","4da6b914c9196341905d7ba3ac4f7b0b09bb2d247fe51281e136960496afa8b7"),
+            "_fonte/estilo.css": ("5da8318679b67ad03a140c0cb4c2d968b5f0b5939622b0fdde8a7e4063433ab5","5cd93d4b6bb9bea502bbd1dc5e93bf43269e1d2d645f39e937c9a6ea5352786d"),
+            "_fonte/inicio.json": ("826ccd40e0d8e2a0493c97c8ef26b1ac74493ee0dad06f243afec181b9804da8","104033aa6afc2e063fe8d630e098644a79ec9a1abd186eb2309731f6fbf85d8e"),
+            "_fonte/site.js": ("ae6b14858ca157d926799fe78660f21e739a7feaed83949a7fbb5eecf6cd585f","da70c05337a8bb44e2d6960a04c650a263fdfe0e642374e50f0bdda52a97ec97"),
+            "_fonte/gerar.py": ("79ac8f0088592ed2811a4fa67e1fd855fa4b67cd85ae75e790e429b6a760eb45","235f37db88c4e0dab0f8f0f8c4ab08953d1491230c923deb195e0f124d33a745"),
+          }
+          digest=lambda data:hashlib.sha256(data).hexdigest()
+          edits=json.loads(gzip.decompress(base64.b64decode(Path("_fonte/revisao-cp2.patch").read_text())))
+          assert set(edits)==set(expected)
+          for name,ops in edits.items():
+              path=Path(name)
+              assert digest(path.read_bytes())==expected[name][0],name
+              lines=path.read_text().splitlines(True)
+              for start,end,repl in reversed(ops):
+                  lines[start:end]=[repl]
+              data="".join(lines).encode()
+              assert digest(data)==expected[name][1],name
+              path.write_bytes(data)
+          path=Path("_fonte/artigos.json")
+          assert digest(path.read_bytes())=="f097459820adff4d38eeddefbbd6d6f15e7b1496611e598fabf5739759658c3b"
+          a=json.loads(path.read_text())
+          slugs={"martelo-de-madeira-inspirado-no-zen-wu-f-4","tirar-marcas-da-serra-de-fita-na-furadeira-vertical","chaves-sempre-a-mao-organizar-a-marcenaria"}
+          assert len(a)==71
+          for item in a:
+              if item["slug"] in slugs: item["preservar_capa"]=True
+          path.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
+          assert digest(path.read_bytes())=="6d1eb2ab1637ef24fb2ab6e7513ee59f596288fdace26cb92528aa4328b47367"
+          print("Fontes verificadas por SHA-256")
+          PY
           python -m py_compile _fonte/gerar.py
           python _fonte/gerar.py
           test -f contato.html
           test "$(find . -maxdepth 1 -name 'artigo-*.html' | wc -l)" -eq 71
+      - name: Validar imagens e referências
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          from html.parser import HTMLParser
+          from urllib.parse import unquote,urlsplit
+          class Parser(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  for key in ('href','src'):
+                      v=a.get(key,'')
+                      if not v or v.startswith(('#','//')): continue
+                      u=urlsplit(v)
+                      if u.scheme or u.netloc: continue
+                      p=unquote(u.path).lstrip('/')
+                      if p: assert Path(p).exists(), (tag,p)
+                  for candidate in a.get('srcset','').split(','):
+                      v=candidate.strip().split()
+                      if len(v)==2 and v[1].endswith('w') and not urlsplit(v[0]).scheme:
+                          p=Path(unquote(v[0]))
+                          with Image.open(p) as im: assert im.width==int(v[1][:-1]),p
+          for p in Path('.').glob('*.html'):
+              Parser().feed(p.read_text())
+          for p in Path('media/derivadas').glob('*.webp'):
+              with Image.open(p) as im: im.verify()
+          assert "5521992845525" in Path('contato.html').read_text()
+          assert "alexcharao@gmail.com" in Path('contato.html').read_text()
+          print("Verificação aprovada")
+          PY
       - name: Salvar versão de teste
         run: |
           git config user.name 'github-actions[bot]'

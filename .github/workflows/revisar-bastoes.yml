@@ -1,0 +1,102 @@
+name: Revisar bastões e pernas arredondadas
+on:
+  push:
+    branches: [revisao-bastoes-pernas-2026-12-12]
+    paths: ['.github/workflows/revisar-bastoes.yml']
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      - name: Revisar fontes e regenerar
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          p=Path('_fonte/artigos.json')
+          a=json.loads(p.read_text())
+          assert len(a)==71
+          by={x['slug']:x for x in a}
+          b=by['bloco-em-v']; s=by['do-sarrafo-ao-bastao-berco-em-v']
+          def sub(x,old,new):
+              assert old in x['corpo'],old
+              x['corpo']=x['corpo'].replace(old,new)
+          b['resumo']=b['descricao']='Construa um gabarito em V de 90° para apoiar sarrafos e peças redondas, como bastões e pernas de cadeiras ou mesas laterais, durante o trabalho de bancada.'
+          b['palavras']='bloco em V gabarito sarrafo bastão pernas arredondadas cadeira mesa lateral plaina chanfro furação arredondamento'
+          sub(b,'Uma cavilha deitada sobre a bancada','Um bastão deitado sobre a bancada')
+          sub(b,'uma cavilha cilíndrica','um bastão cilíndrico')
+          sub(b,'Uma cavilha apoiada','Um bastão apoiado')
+          sub(b,'um sarrafo quadrado e uma cavilha','um sarrafo quadrado e um bastão')
+          sub(b,'um bloco em V e uma cavilha','um bloco em V e um bastão')
+          sub(b,'em uma cavilha.','em uma peça cilíndrica.')
+          sub(b,'Nunca segure uma cavilha','Nunca segure uma peça cilíndrica')
+          sub(b,'<h2 id="s1">Por que funciona?</h2>','<p>Este artigo ensina a construir o próprio gabarito: um apoio longitudinal que impede que o sarrafo role e facilita o trabalho de bancada. Ele é útil para preparar bastões, cabos e pernas de cadeiras ou mesas laterais com seção arredondada, mesmo sem torno. Para peças longas, dimensione o apoio de acordo com seu comprimento. O passo a passo de arredondar a madeira, do quadrado ao círculo, está no artigo <a href="artigo-do-sarrafo-ao-bastao-berco-em-v.html">Do sarrafo ao bastão: pernas arredondadas sem torno</a>.</p><h2 id="s1">Por que funciona?</h2>')
+          s['titulo']='Do sarrafo ao bastão: pernas arredondadas sem torno'
+          s['data']='2026-09-12'
+          s['resumo']=s['descricao']='Como transformar um sarrafo quadrado em um bastão ou perna arredondada de cadeira ou mesa lateral, com plaina manual e berço em V: do octógono ao círculo, sem torno.'
+          s['palavras']='bastão perna arredondada pernas de cadeira mesa lateral cabo redondo sem torno sarrafo octógono oitavar dezesseis lados berço em V gabarito plaina batente spar gauge riscador de mastro 7-10-7'
+          sub(s,'Um cabo de ferramenta, uma cavilha grossa numa madeira que não se acha pronta, um bastão, uma vara de cortina: tudo isso nasce de um sarrafo quadrado.','Um bastão, um cabo de ferramenta ou uma perna arredondada de cadeira ou mesa lateral: todas essas peças podem nascer de um sarrafo quadrado. É possível obter uma seção circular semelhante à de uma peça torneada sem usar o torno, embora o processo aqui seja de aplainamento manual, e não de torneamento.')
+          sub(s,'que não tinha torno e precisava de cavilhas de carvalho e nogueira','que não tinha torno e precisava produzir peças cilíndricas de carvalho e nogueira')
+          sub(s,'Para uma cavilha que vai entrar num furo, ou para um par de bastões que precisam ficar iguais','Para um conjunto de pernas de cadeira ou de mesa lateral que precisam ficar iguais')
+          sub(s,'Aqui, o assunto é o que se faz com ele: levar um sarrafo de 30 mm ao redondo só com a plaina.','Aqui, o assunto é a técnica: levar um sarrafo de 30 mm ao redondo só com a plaina. Esse exemplo produz um cilindro de diâmetro constante; uma perna cônica requer traçado próprio e conferência dos diâmetros ao longo do comprimento.')
+          sub(s,'<h2>Conferir e fazer peças longas</h2>','<h2>Conferir e fazer peças longas</h2>')
+          sub(s,'Um paquímetro, girando em volta da peça, mostra onde ficou uma face a mais.','Um paquímetro, medindo a peça em várias direções e posições ao longo do comprimento, ajuda a conferir o diâmetro. Para um jogo de pernas, compare as peças nas mesmas posições. Preserve as extremidades de seção quadrada quando o projeto exigir encaixes nessa forma. Em pernas cônicas, confira os diâmetros previstos pelo desenho em vez de procurar um único diâmetro constante.')
+          for x in (b,s):
+              assert not re.search(r'cavilh',x['corpo']+x['resumo']+x['descricao']+x['palavras'],re.I),x['slug']
+          assert b['data']=='2026-12-12'
+          p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+'\n')
+          print('Fontes corrigidas; 71 artigos preservados.')
+          PY
+          python -m py_compile _fonte/gerar.py
+          python _fonte/gerar.py
+      - name: Conferir publicação
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,re
+          from html.parser import HTMLParser
+          from urllib.parse import unquote,urlsplit
+          from PIL import Image
+          a=json.loads(Path('_fonte/artigos.json').read_text())
+          assert len(a)==len(set(x['slug'] for x in a))==71
+          assert len(list(Path('.').glob('artigo-*.html')))==71
+          h=Path('index.html').read_text()
+          recentes=re.search(r'<section class="ini-sec ini-novos".*?</section>',h,re.S)[0]
+          assert 'artigo-bloco-em-v.html' in recentes and 'artigo-do-sarrafo-ao-bastao-berco-em-v.html' not in recentes
+          for slug in ('bloco-em-v','do-sarrafo-ao-bastao-berco-em-v'):
+              doc=Path('artigo-'+slug+'.html').read_text()
+              assert not re.search('cavilh',doc,re.I),slug
+          assert '12 de setembro de 2026' in Path('artigo-do-sarrafo-ao-bastao-berco-em-v.html').read_text()
+          c=Path('contato.html').read_text()
+          assert 'tel:' not in c and 'wa.me/5521992845525' in c and 'mailto:alexcharao@gmail.com' in c
+          class Check(HTMLParser):
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  for k in ('href','src'):
+                      v=a.get(k,'')
+                      if not v or v.startswith(('#','//')): continue
+                      u=urlsplit(v)
+                      if u.scheme or u.netloc: continue
+                      p=unquote(u.path).lstrip('/')
+                      if p: assert Path(p).exists(),(tag,p)
+                  for v in a.get('srcset','').split(','):
+                      t=v.strip().split()
+                      if len(t)==2 and t[1].endswith('w') and not urlsplit(t[0]).scheme:
+                          with Image.open(unquote(t[0])) as im: assert im.width==int(t[1][:-1]),t
+          for p in Path('.').glob('*.html'): Check().feed(p.read_text())
+          print('Homepage, datas, contato e referências locais verificados.')
+          PY
+      - name: Salvar revisão
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git reset -- .github/workflows/revisar-bastoes.yml _fonte/__pycache__
+          git commit -m 'Distingue fabricação do gabarito e arredondamento de pernas'
+          git push origin HEAD:revisao-bastoes-pernas-2026-12-12

@@ -129,8 +129,9 @@
   "u": "https://studiocarvas.com.br/",
   "em": "Site e cursos",
   "imagem": {
-   "encaixe": 8,
-   "alt": "Travessa presa com chave de madeira"
+   "src": "https://studiocarvas.com.br/cac/wp-content/uploads/2023/05/imagem_2023-05-15_135616647.png",
+   "alt": "Bancada com ferramentas manuais do Studio Carvas",
+   "credito": "Studio Carvas"
   }
  },
  {

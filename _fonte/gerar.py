@@ -324,7 +324,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 <link rel="stylesheet" href="style.css">
 {'<script src="fotos.js"></script>' if re.search(r'<img[^>]+src="https?://', corpo) else ""}
 <script src="site.js" defer></script>
-{'<link rel="stylesheet" href="escolas-fotos.css?v=2"><script defer src="escolas-fotos.js"></script>' if nome == 'escolas.html' else ''}
+{'<link rel="stylesheet" href="escolas-fotos.css?v=2"><script defer src="escolas-fotos.js?v=2"></script>' if nome == 'escolas.html' else ''}
 </head>
 <body{f' class="{classe}"' if classe else ""}>
 {simbolos}

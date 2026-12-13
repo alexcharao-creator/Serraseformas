@@ -746,7 +746,7 @@ for sid, nome, desc in SECOES:
     corpo = f'<div class="wrap"><div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / <a href="biblioteca.html">Biblioteca</a> / Seção</div><span class="eyebrow" style="margin-bottom:10px">{e(FAMILIA_DE.get(sid, ""))}</span><h1>{nome}</h1><p>{desc}</p></div>'
     extra = ""
     if sid == "formacao":
-        extra = f'<li data-s="formacao"><a href="escolas.html"><h2>Escolas de marcenaria no Brasil</h2><p>Mestres e escolas brasileiras com cursos presenciais: {len(ESCOLAS)} endereços, de Porto Alegre (RS) a Nova Friburgo (RJ). Lista completa, separada por estado.</p><span class="meta"><b>Formação</b>Lista por estado</span></a></li>'
+        extra = f'<li data-s="formacao"><a href="escolas.html"><h2>Escolas de marcenaria no Brasil</h2><p>Mestres e escolas brasileiras com cursos presenciais: {len(ESCOLAS)} opções em oito estados, de Porto Alegre a Recife. Consulte os cursos por estado.</p><span class="meta"><b>Formação</b>Lista por estado</span></a></li>'
     corpo += (f'<p class="contagem">{plural(len(lista) + (1 if extra else 0),"item","itens") if extra else plural(len(lista),"artigo","artigos")}</p><ul class="lista">{extra}{"".join(item_lista(a) for a in lista)}</ul>' if lista
               else '<div class="vazio">Esta seção ainda não tem artigos. Os primeiros chegam em breve.</div>') + "</div>"
     lds = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -931,7 +931,7 @@ w("referencias.html", pagina("referencias.html", "Referências de marcenaria: ca
   "Canais de YouTube, sites e cursos online, livros, editoras, revistas e lojas de marcenaria do Brasil, EUA, Inglaterra, Japão, França e outros países.", refs, "referencias", classe="pg-lista"))
 
 # ---- escolas ----
-UFS = {"SP": "São Paulo", "RJ": "Rio de Janeiro", "SC": "Santa Catarina", "RS": "Rio Grande do Sul", "MG": "Minas Gerais", "PR": "Paraná"}
+UFS = {"SP": "São Paulo", "RJ": "Rio de Janeiro", "SC": "Santa Catarina", "RS": "Rio Grande do Sul", "MG": "Minas Gerais", "PR": "Paraná", "BA": "Bahia", "PE": "Pernambuco"}
 por_uf = {}
 for x in ESCOLAS:
     uf = x["local"].rsplit(",", 1)[-1].strip()
@@ -948,7 +948,7 @@ for u in ordem:
     esc += "</div></section>"
 esc += '<p class="lede" style="margin:28px 0 0">No exterior: escolas nos <a href="artigo-escolas-de-marcenaria-eua.html">Estados Unidos</a>, no <a href="artigo-escolas-de-marcenaria-canada.html">Canadá</a>, na <a href="artigo-escolas-de-marcenaria-reino-unido.html">Inglaterra e Escócia</a>, na <a href="artigo-escolas-de-marcenaria-franca.html">França</a>, na <a href="artigo-escolas-de-marcenaria-espanha.html">Espanha</a> e <a href="artigo-escolas-de-marcenaria-pelo-mundo.html">pelo mundo</a>.</p></div>'
 w("escolas.html", pagina("escolas.html", "Escolas e cursos de marcenaria no Brasil — Serras & Formas",
-  "Escolas e mestres de marcenaria com cursos presenciais no Brasil, separados por estado: São Paulo, Rio de Janeiro, Rio Grande do Sul e Santa Catarina.", esc, "cursos", classe="pg-lista"))
+  "Onde aprender marcenaria no Brasil? Consulte escolas, oficinas compartilhadas e cursos presenciais em SP, RJ, SC, RS, BA, MG, PR e PE, com links para as turmas.", esc, "cursos", classe="pg-lista"))
 
 # ---- fabricantes ----
 FAB = json.load(open(os.path.join(FONTE, "fabricantes.json"), encoding="utf-8"))

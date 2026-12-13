@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-label="Dois retalhos com as bordas inferiores alinhadas e os riscos à mesma distância dessas bordas">
+<rect width="680" height="330" fill="#f8f4ec"/>
+<g fill="#e7d8bf" stroke="#806044" stroke-width="2">
+<rect x="48" y="62" width="287" height="180"/><rect x="345" y="92" width="287" height="150"/>
+</g>
+<g stroke="#c6a477" stroke-width="1.6" fill="none">
+<path d="M49 112Q162 94 229 111T334 107M49 125Q166 106 225 121T334 120M49 214Q170 196 230 206T334 209M346 125Q438 116 507 128T631 127M346 218Q470 204 513 216T631 212"/>
+</g>
+<path d="M48 173H632" stroke="#913c25" stroke-width="3"/>
+<path d="M33 242H647" stroke="#292923" stroke-width="5"/>
+<g fill="#292923" stroke="#292923" stroke-width="2">
+<path d="M91 181V234 M86 186L91 176L96 186Z M86 229L91 239L96 229Z"/>
+<path d="M589 181V234 M584 186L589 176L594 186Z M584 229L589 239L594 229Z"/>
+</g>
+<g fill="#292923" font-family="Inter, sans-serif" font-size="21" text-anchor="middle">
+<text x="340" y="39">A mesma distância nas duas peças</text>
+<text x="340" y="286">Borda de referência</text>
+<text x="192" y="155" fill="#813923">Risco</text><text x="488" y="155" fill="#813923">Risco</text>
+</g></svg>

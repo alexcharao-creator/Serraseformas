@@ -1025,3 +1025,6 @@ w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
 # Derivados anteriores são preservados. Uma auditoria de referências pode listar
 # os que não são mais utilizados, sem remover originais ou arquivos por engano.
 print("ok", len(os.listdir(OUT)), "arquivos na raiz")
+
+from descoberta import aplicar
+aplicar(OUT, DOM)

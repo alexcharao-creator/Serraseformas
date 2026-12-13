@@ -87,7 +87,10 @@
   var svgs = Array.prototype.filter.call(document.querySelectorAll('.corpo figure svg'), function (s) {
     return !s.parentElement.closest('svg') && !s.closest('button');
   });
-  if (!svgs.length || typeof HTMLDialogElement !== 'function') return;
+  var fotos = Array.from(document.querySelectorAll('.mast .capa img, .corpo figure img')).filter(function (f) {
+    return !f.closest('a,button,.video-yt,.manual') && Number(f.getAttribute('width')) >= 400;
+  });
+  if ((!svgs.length && !fotos.length) || typeof HTMLDialogElement !== 'function') return;
   var dlg = document.createElement('dialog');
   dlg.className = 'diagrama-janela';
   dlg.setAttribute('aria-label', 'Diagrama ampliado');
@@ -176,7 +179,17 @@
   window.addEventListener('resize', function () { if (dlg.open && ajustado) ajustar(); });
 
   function abrir(svg, i, botao) {
+    var foto = svg.tagName === 'IMG';
     var copia = svg.cloneNode(true);
+    dlg.setAttribute('aria-label', foto ? 'Imagem ampliada' : 'Diagrama ampliado');
+    rola.setAttribute('aria-label', 'Arraste para mover a imagem');
+    if (foto) {
+      copia.removeAttribute('loading');
+      copia.removeAttribute('sizes');
+      copia.removeAttribute('srcset');
+      copia.removeAttribute('class');
+      copia.draggable = false;
+    }
     // ids únicos dentro da cópia (marcadores, gradientes, máscaras)
     copia.querySelectorAll('[id]').forEach(function (el) {
       var velho = el.id, novo = 'amp' + i + '-' + velho;
@@ -189,19 +202,35 @@
       });
     });
     var vb = svg.viewBox && svg.viewBox.baseVal;
-    if (vb && vb.width) { vbW = vb.width; vbH = vb.height; }
+    if (foto) {
+      vbW = Number(svg.getAttribute('width')) || svg.naturalWidth;
+      vbH = Number(svg.getAttribute('height')) || svg.naturalHeight;
+    } else if (vb && vb.width) { vbW = vb.width; vbH = vb.height; }
     else { var r = svg.getBoundingClientRect(); vbW = r.width || 760; vbH = r.height || 400; }
     copia.removeAttribute('width'); copia.removeAttribute('height');
     copia.style.maxWidth = 'none';
     palco.replaceChildren(copia);
     atual = copia;
     var fig = svg.closest('figure'), leg = fig && fig.querySelector('figcaption strong');
-    dlg.querySelector('.jan-tit').textContent = (leg ? leg.textContent.replace(/\.$/, '') : (svg.getAttribute('aria-label') || 'Diagrama ampliado'));
+    dlg.querySelector('.jan-tit').textContent = foto ? svg.alt : (leg ? leg.textContent.replace(/\.$/, '') : (svg.getAttribute('aria-label') || 'Diagrama ampliado'));
     origem = botao;
     dlg.showModal();
     ajustar();
     dlg.querySelector('.jan-fechar').focus();
   }
+  fotos.forEach(function (img, i) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sf-ampliar';
+    btn.textContent = 'Ampliar imagem';
+    btn.setAttribute('aria-label', 'Ampliar imagem · ' + img.alt);
+    function mostrar() { abrir(img, i, btn); }
+    img.classList.add('sf-foto');
+    img.after(btn);
+    img.addEventListener('click', mostrar);
+    btn.addEventListener('click', mostrar);
+    img.addEventListener('error', function () { btn.remove(); });
+  });
   svgs.forEach(function (svg, i) {
     var btn = document.createElement('button');
     btn.type = 'button';

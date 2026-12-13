@@ -6,7 +6,7 @@
   "u": "https://www.fernandobelchior.com.br/cursospresenciais",
   "imagem": {
    "src": "https://static.wixstatic.com/media/984a23_ce89a0fc91a44337b2ab60a99747d06a~mv2.jpg/v1/fit/w_384,h_384,al_c,q_82/984a23_ce89a0fc91a44337b2ab60a99747d06a~mv2.jpg",
-   "alt": "Ateliê de Fernando Belchior",
+   "alt": "Fernando Belchior trabalhando em uma peça de madeira",
    "credito": "Fernando Belchior"
   }
  },
@@ -38,7 +38,7 @@
   "u": "https://www.feitosnobosque.com/marcenaria",
   "imagem": {
    "src": "https://static.wixstatic.com/media/46755a_cb5cd5b03cb54608be758b3e458c352d~mv2.jpg/v1/fit/w_384,h_384,al_c,q_82/46755a_cb5cd5b03cb54608be758b3e458c352d~mv2.jpg",
-   "alt": "Marcenaria do Bosque, em Campo Alegre",
+   "alt": "Ferramentas manuais da Marcenaria do Bosque",
    "credito": "Marcenaria do Bosque"
   }
  },
@@ -71,7 +71,7 @@
   "u": "https://www.ctt.com.br/",
   "imagem": {
    "src": "https://www.ctt.com.br/gallery_gen/bf7d2b1729960250cbf0f1271d2d671d_176x111.jpg",
-   "alt": "Oficina da CTT",
+   "alt": "Trabalho de marchetaria na CTT",
    "credito": "CTT Cursos de Marcenaria"
   }
  },
@@ -94,8 +94,8 @@
   "u": "https://sabercomasmaos.com/",
   "em": "Site e agenda",
   "imagem": {
-   "src": "https://sabercomasmaos.com/wp-content/uploads/2021/03/img-20191108-wa0034.jpg?w=1160",
-   "alt": "Ateliê Saber com as Mãos",
+   "src": "https://sabercomasmaos.com/wp-content/uploads/2021/03/img-20191108-wa0034.jpg?w=580",
+   "alt": "Demonstração do professor na oficina Saber com as Mãos",
    "credito": "Saber com as Mãos"
   }
  },
@@ -119,7 +119,8 @@
   "imagem": {
    "src": "https://images.sympla.com.br/68dd2091ea162-lg.jpg",
    "alt": "Instrutor e turma do Polo Maker",
-   "credito": "Polo Maker"
+   "credito": "Polo Maker",
+   "pos": "92% 50%"
   }
  },
  {
@@ -129,9 +130,10 @@
   "u": "https://studiocarvas.com.br/",
   "em": "Site e cursos",
   "imagem": {
-   "src": "https://studiocarvas.com.br/cac/wp-content/uploads/2023/05/imagem_2023-05-15_135616647.png",
-   "alt": "Bancada com ferramentas manuais do Studio Carvas",
-   "credito": "Studio Carvas"
+   "src": "https://studiocarvas.com.br/cac/wp-content/uploads/2023/11/Imagem-do-WhatsApp-de-2023-11-16-as-13.51.51_be3865ac.jpg",
+   "alt": "Vinícius Carvas com uma cadeira de madeira",
+   "credito": "Studio Carvas",
+   "pos": "55% 12%"
   }
  },
  {

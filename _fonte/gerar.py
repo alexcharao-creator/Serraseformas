@@ -19,6 +19,7 @@ A = sorted(ler("artigos"), key=lambda a: a["data"], reverse=True)  # sort estáv
 R, F = ler("referencias"), ler("fotos")
 INICIO = ler("inicio")
 sys.path.insert(0, FONTE)
+from revisao import revisar
 # O fundo de madeira com amostras ("xiloteca", _fonte/xiloteca.py) saiu na identidade Carvalho e Papel:
 # o manual pede fundo papel, sem texturas. O módulo continua na pasta, mas não é mais aplicado.
 
@@ -895,7 +896,7 @@ for a in A:
 </div>
 </div>
 </article></div>"""
-    w(pag_artigo(a), pagina(pag_artigo(a), f"{a['titulo']} — Serras & Formas", a.get("descricao") or a["resumo"], corpo, "biblioteca", imagem=capa, tipo="article", ld=[ld, trilha], publicado=a["data"], classe="pg-artigo"))
+    w(pag_artigo(a), revisar(a["slug"], pagina(pag_artigo(a), f"{a['titulo']} — Serras & Formas", a.get("descricao") or a["resumo"], corpo, "biblioteca", imagem=capa, tipo="article", ld=[ld, trilha], publicado=a["data"], classe="pg-artigo")))
 
 # ---- referências ----
 CATS = [("canais","Canais do YouTube","Para assistir: quem ensina em vídeo.",("Canal",)),

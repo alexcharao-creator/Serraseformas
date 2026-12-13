@@ -1031,3 +1031,6 @@ aplicar(OUT, DOM)
 
 from listagem import publicar as publicar_listas
 publicar_listas(OUT)
+
+from busca import revisar_acervo
+revisar_acervo(OUT, DOM)

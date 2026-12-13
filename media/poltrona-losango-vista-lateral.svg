@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 800 600">
+ <defs><linearGradient id="wood" x2="1" y2=".3"><stop stop-color="#ac8059"/><stop offset=".5" stop-color="#d3aa7c"/><stop offset="1" stop-color="#bc8d5c"/></linearGradient>
+ <linearGradient id="paper" x2=".4" y2="1"><stop stop-color="#f6f0e6"/><stop offset="1" stop-color="#e8dac6"/></linearGradient>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#806044" stroke-opacity=".13"/></pattern></defs>
+ <rect width="800" height="600" fill="url(#paper)"/><rect x="30" y="30" width="740" height="540" fill="url(#grid)"/>
+ <g fill="none" stroke="#806044" stroke-width="1.5"><path d="M30 56V30H56M744 30H770V56M770 544V570H744M56 570H30V544"/></g><g fill="none" stroke="#806044" stroke-width="1.2" stroke-dasharray="5 7"><path d="M400 42V558M58 300H742M128 79H672V521H128Z"/><path d="M128 300L400 79L672 300L400 521Z" stroke="#63472f" stroke-width="3"/></g>
+ <path d="M128 300L400 79L672 300L400 521Z" fill="#fcfbf7" fill-opacity=".38" stroke="#674326" stroke-width="37" stroke-linejoin="bevel" transform="translate(0,9)"/>
+ <path d="M128 300L400 79L672 300L400 521Z" fill="none" stroke="url(#wood)" stroke-width="36" stroke-linejoin="bevel"/>
+ <path d="M128 300L400 79L672 300L400 521Z" stroke="#6e4b32" fill="none" opacity=".6"/><g fill="#63472f"><circle cx="128" cy="300" r="5"/><circle cx="400" cy="79" r="5"/><circle cx="672" cy="300" r="5"/><circle cx="400" cy="521" r="5"/></g></svg>

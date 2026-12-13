@@ -1028,3 +1028,6 @@ print("ok", len(os.listdir(OUT)), "arquivos na raiz")
 
 from descoberta import aplicar
 aplicar(OUT, DOM)
+
+from listagem import publicar as publicar_listas
+publicar_listas(OUT)

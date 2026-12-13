@@ -324,7 +324,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 <link rel="stylesheet" href="style.css">
 {'<script src="fotos.js"></script>' if re.search(r'<img[^>]+src="https?://', corpo) else ""}
 <script src="site.js" defer></script>
-{'<link rel="stylesheet" href="escolas-fotos.css">' if nome == 'escolas.html' else ''}
+{'<link rel="stylesheet" href="escolas-fotos.css?v=2"><script defer src="escolas-fotos.js"></script>' if nome == 'escolas.html' else ''}
 </head>
 <body{f' class="{classe}"' if classe else ""}>
 {simbolos}
@@ -938,7 +938,9 @@ def texto_escola(x):
         return e(x["d"])
     alt = e(foto["alt"])
     if "src" in foto:
-        img = f'<img class="escola-foto" loading="lazy" decoding="async" src="{e(foto["src"])}" alt="{alt}" title="{alt}">'
+        origem = e(foto.get("credito", "Acervo Serras & Formas"))
+        pos = e(foto.get("pos", "50% 50%"))
+        img = f'<img class="escola-foto" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="{e(foto["src"])}" alt="{alt}" title="{alt} · {origem}" style="object-position:{pos}">'
     else:
         linha, coluna = divmod(foto["encaixe"], 4)
         pos = f'--x:{(coluna*1.025+.0125)/3.1*100:.3f}%;--y:{(linha*1.025+.0125)/3.1*100:.3f}%'
@@ -946,11 +948,7 @@ def texto_escola(x):
     return img + e(x["d"])
 
 def paragrafo_escola(x):
-    n = len(x["d"])
-    inicio = 1 if n < 340 else 2 if n < 420 else 3
-    classe = " curto" if n < 340 else ""
-    return f'<p class="escola-texto{classe}" style="--inicio:{inicio}">{texto_escola(x)}</p>'
-
+    return f'<p class="escola-texto">{texto_escola(x)}</p>'
 
 UFS = {"SP": "São Paulo", "RJ": "Rio de Janeiro", "SC": "Santa Catarina", "RS": "Rio Grande do Sul", "MG": "Minas Gerais", "PR": "Paraná", "BA": "Bahia", "PE": "Pernambuco"}
 por_uf = {}
@@ -960,7 +958,7 @@ for x in ESCOLAS:
 ordem = sorted(por_uf, key=lambda u: (-len(por_uf[u]), UFS.get(u, u)))
 esc = f'<div class="wrap"><div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / Escolas e cursos</div><h1>Escolas e cursos de marcenaria no Brasil</h1><p>Nenhum livro, nenhum vídeo substitui a mão de um mestre corrigindo a sua. Minha recomendação mais importante para quem começa é ter aulas práticas com orientação de profissionais. Aqui estão {len(ESCOLAS)} escolas e mestres, separados por estado. Confirme diretamente com cada um as turmas, os requisitos e a disponibilidade.</p></div>'
 esc += '<div class="paises claro" style="margin-bottom:12px">' + "".join(f'<a href="#{u.lower()}">{UFS.get(u, u)}</a>' for u in ordem) + "</div>"
-esc += '<p class="nota-escolas">A foto com Morito Ebine é do curso que fiz em seu ateliê. As outras fotos mostram minha oficina em Petrópolis. Os encaixes com a marca IA são ilustrações e não representam trabalhos das escolas.</p>'
+esc += '<p class="nota-escolas">As fotos de divulgação vêm das páginas das escolas e dos cursos. A foto com Morito Ebine é do meu acervo. As imagens marcadas com IA ilustram encaixes e não são registros das aulas.</p>'
 for u in ordem:
     esc += f'<section class="ref-cat" id="{u.lower()}"><h2>{UFS.get(u, u)}</h2><div class="refs">'
     for x in por_uf[u]:
@@ -1056,4 +1054,5 @@ publicar_listas(OUT)
 
 from busca import revisar_acervo
 revisar_acervo(OUT, DOM)
+
 

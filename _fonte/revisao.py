@@ -34,7 +34,31 @@ def dimensionar(m):
         return tag
     return tag.replace('<img ', f'<img width="{d[0]}" height="{d[1]}" ', 1)
 
+ESTUDOS = {
+    'do-sarrafo-ao-bastao-berco-em-v': ('sarrafo','Quatro peças alinhadas, da seção quadrada à circular, com duas etapas facetadas entre elas.','Acompanhe o topo de cada peça, da esquerda para a direita. À medida que as quinas desaparecem, as faces ficam mais estreitas.'),
+    'martelo-de-madeira-inspirado-no-zen-wu-f-4': ('martelo','Cabeça cilíndrica escura, cabo claro com espiga e duas cunhas de madeira arroxeada sobre a bancada.','As quatro peças antes da montagem. Para conferir o encaixe e as medidas, use os desenhos do projeto.'),
+    'tabuas-de-corte': ('tabuas','Cinco tábuas vistas de cima, com xadrez, canaleta, alça, cubos em perspectiva e uma faixa azul de resina.','Na fileira de cima, o xadrez, a canaleta e a alça. Abaixo, o desenho de cubos e o rio de resina.'),
+}
+
+def estudo(slug,pagina):
+    nome, alt, leg = ESTUDOS[slug]
+    foto=f'media/estudo-{nome}-1440.webp'
+    srcset=', '.join(f'media/estudo-{nome}-{w}.webp {w}w' for w in (480,960,1440))
+    nova=f'<figure class="capa"><img src="{foto}" srcset="{srcset}" sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 850px) 89vw, 610px" width="1440" height="960" alt="{alt}" fetchpriority="high" decoding="async"><figcaption>{leg} <span class="credito">Ilustração gerada por IA para Serras &amp; Formas, sem escala.</span></figcaption></figure>'
+    head,body=pagina.split('</head>',1)
+    old=re.search(r'<figure class="capa"><img [^>]*?src="([^"]+)"',body)
+    if not old:
+        return pagina
+    base='https://www.serraseformas.com.br/'
+    anterior=html.unescape(old[1])
+    if not anterior.startswith('https://'):
+        anterior=base+anterior
+    head=head.replace(anterior,base+foto)
+    return head+'</head>'+re.sub(r'<figure class="capa">.*?</figure>',lambda m:nova,body,count=1,flags=re.S)
+
 def revisar(slug, pagina):
+    if slug in ESTUDOS:
+        pagina = estudo(slug,pagina)
     if slug == 'bloco-em-v':
         pagina = pagina.replace('Representação de um bastão cilíndrico apoiada no canal longitudinal de um bloco em V.', 'Bastão cilíndrico apoiado no canal longitudinal de um bloco em V.')
     if slug == 'curso-cadeiras-adrian-ferrazzutti-fernando-belchior' and 'Casey levou' in pagina:

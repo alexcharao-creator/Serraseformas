@@ -2,139 +2,223 @@
  {
   "nome": "Fernando Belchior",
   "local": "Cruzeiro, SP",
-  "d": "Diante da Serra da Mantiqueira, o ateliê de Fernando Belchior ensina marcenaria fina como ela merece ser ensinada: sem pressa e com a mão do mestre por perto. As turmas são acompanhadas por ele e por um instrutor assistente, em dias inteiros de oficina, e a hospedagem no local está incluída, conforme disponibilidade. São três cursos em sequência: o Banquinho com Marchetaria, só com ferramentas manuais, é a porta de entrada; a Mesa de Centro ensina as máquinas estacionárias com segurança; e a Cadeira do Capitão, para quem já tem experiência, trabalha curvas e ângulos. O ateliê também recebe mestres convidados, como o canadense Adrian Ferrazzutti, num curso de cadeiras.",
-  "u": "https://www.fernandobelchior.com.br/cursospresenciais"
+  "d": "Em Cruzeiro, na Serra da Mantiqueira, Fernando Belchior e um instrutor acompanham as turmas em dias inteiros de oficina. O primeiro projeto é o Banquinho com Marchetaria, feito só com ferramentas manuais. Na Mesa de Centro, o aluno aprende a usar máquinas estacionárias. Já a Cadeira do Capitão exige experiência para trabalhar curvas e ângulos. A hospedagem está incluída conforme a disponibilidade. Foi aqui que fiz o curso de cadeiras com Fernando e o canadense Adrian Ferrazzutti.",
+  "u": "https://www.fernandobelchior.com.br/cursospresenciais",
+  "imagem": {
+   "src": "media/escolas/bancada-pecas-cadeira.webp",
+   "alt": "Peças curvas de cadeira na bancada de Alexandre em Petrópolis"
+  }
  },
  {
   "nome": "Morito Ebine",
   "local": "Santo Antônio do Pinhal, SP",
-  "d": "Morito Ebine nasceu em Tochigi, no Japão, aprendeu o ofício no ateliê Oak Village, em Gifu, e veio para o Brasil em meados dos anos 1990. No ateliê na serra de Santo Antônio do Pinhal, une os encaixes japoneses ao gosto brasileiro: aqui, as juntas não se escondem, tornam-se parte do desenho. Ensina desde 2015, com cursos de afiação, mini cadeira, mesa de centro e gabinete com porta, todos em madeira maciça e com uma atenção à precisão que se mede em décimos de milímetro. É o mestre do método de afiação descrito aqui no site.",
-  "u": "https://www.moritoebine.com/register-list.php?param=cursos"
+  "d": "Nascido em Tochigi, no Japão, Morito Ebine aprendeu o ofício no ateliê Oak Village, em Gifu. Veio para o Brasil nos anos 1990. Em Santo Antônio do Pinhal, trabalha com madeira maciça e deixa os encaixes à vista como parte do desenho. Desde 2015, ensina afiação e a construção de peças como a minicadeira, a mesa de centro e o gabinete com porta. Foi com ele que aprendi o método de afiação que descrevo aqui no site.",
+  "u": "https://www.moritoebine.com/register-list.php?param=cursos",
+  "imagem": {
+   "src": "media/escolas/morito-curso-capa.webp",
+   "alt": "Alexandre e Morito Ebine com a minicadeira feita no curso"
+  }
  },
  {
   "nome": "Ricardo Graham Ferreira – O Ebanista",
   "local": "Nova Friburgo, RJ",
   "d": "Nas montanhas de Nova Friburgo, Ricardo Graham Ferreira ensina desde 2015 a marcenaria das ferramentas manuais, na sua própria oficina. As turmas são pequenas, de 8 a 10 alunos, e ninguém sai de mãos vazias: banquinho com rabos de andorinha, banco de três pés, caixa de ferramentas, mesa lateral, uma xiloteca com dez madeiras ou dois dias só de prática de encaixes. Não exige experiência; vale levar suas próprias ferramentas, mas há empréstimo na oficina.",
-  "u": "https://www.oebanista.com.br/workshops/"
+  "u": "https://www.oebanista.com.br/workshops/",
+  "imagem": {
+   "encaixe": 5,
+   "alt": "Fura e espiga antes da montagem"
+  }
  },
  {
   "nome": "Marcenaria do Bosque · Lucas Puttini",
   "local": "Campo Alegre, SC",
   "d": "No planalto norte catarinense, a cerca de uma hora de Joinville e duas de Curitiba, Campo Alegre abriga uma oficina e escola de marcenaria tradicional. Lucas Puttini trabalha com madeira desde 2016, cria peças próprias e dá cursos presenciais ao longo do ano, abertos a todos os níveis, com o trabalho manual no centro de tudo. O site também oferece um curso online completo e gratuito, além de um documentário sobre a oficina.",
-  "u": "https://www.feitosnobosque.com/marcenaria"
+  "u": "https://www.feitosnobosque.com/marcenaria",
+  "imagem": {
+   "encaixe": 1,
+   "alt": "Espiga travada com cunha transversal"
+  }
  },
  {
   "nome": "Escola da Marcenaria · Leo Madeiras",
   "local": "Barueri, SP",
   "d": "Aqui a marcenaria é profissão. A unidade de ensino da rede Leo Madeiras, em Barueri, forma quem quer trabalhar com móveis planejados, e diz já ter formado mais de 10 mil profissionais. Os cursos têm certificado e carga horária definida: marcenaria para iniciantes (38 h), ferragens (51 h), montador de planejados (75 h) e projetista em Promob, além de formações completas de mais de 160 horas e cursos online de projeto e gestão. Boa opção para quem pensa em profissão ou negócio próprio.",
-  "u": "https://escola.leomadeiras.com.br/cursos/"
+  "u": "https://escola.leomadeiras.com.br/cursos/",
+  "imagem": {
+   "encaixe": 2,
+   "alt": "Duas cavilhas estriadas"
+  }
  },
  {
   "nome": "Stopa Lab · Letícia Saba",
   "local": "São Paulo, SP",
   "d": "Uma escola que nasceu de uma viagem. Fundada por Daniel Stopa, o marceneiro e pedagogo que percorreu o Brasil para registrar como o país faz marcenaria, é hoje conduzida por Letícia Saba. Oferece oficinas e cursos presenciais em São Paulo, além de cursos online, com a agenda publicada no Sympla. É também a curadora do Espaço Maker da ForMóbile, onde marceneiros trabalham ao vivo durante a feira.",
-  "u": "https://www.sympla.com.br/produtor/stopalab"
+  "u": "https://www.sympla.com.br/produtor/stopalab",
+  "imagem": {
+   "encaixe": 3,
+   "alt": "Cruzamento a meia madeira"
+  }
  },
  {
   "nome": "CTT Cursos de Marcenaria",
   "local": "Lapa, São Paulo, SP",
   "d": "Desde 1987, na Lapa, uma das escolas mais antigas de São Paulo ensina marcenaria quase de mestre para aluno. Por ser assim, quase individual, os cursos começam a qualquer momento, sem esperar formar turma. A marcenaria básica (cerca de 80 h) constrói três peças em madeira maciça, e a profissional (cerca de 130 h) acrescenta móveis de marcenaria de obra. Há ainda marchetaria, torno e lustração, e uma oficina livre para desenvolver projetos próprios.",
-  "u": "https://www.ctt.com.br/"
+  "u": "https://www.ctt.com.br/",
+  "imagem": {
+   "encaixe": 4,
+   "alt": "Canto com dentes retos"
+  }
  },
  {
   "nome": "Sesc Pompeia · Cadu Valadão",
   "local": "Pompeia, São Paulo, SP",
   "d": "Entre o concreto e o tijolo de Lina Bo Bardi, o ateliê de marcenaria das Oficinas de Criatividade do Sesc Pompeia é um dos centros de cursos livres mais tradicionais de São Paulo, com preços acessíveis e prioridade para quem tem a credencial do Sesc. Com Cadu Valadão, o curso de técnicas tradicionais de marcenaria, em módulos básico e avançado, ensina encaixes como o rabo de andorinha e o furo e espiga com cunha. A programação muda a cada semestre: confira as inscrições no site do Sesc.",
   "u": "https://www.sescsp.org.br/programacao/tecnicas-tradicionais-de-marcenaria-avancado/",
-  "em": "Programação do Sesc"
+  "em": "Programação do Sesc",
+  "imagem": {
+   "encaixe": 0,
+   "alt": "Canto em rabo de andorinha"
+  }
  },
  {
   "nome": "Saber com as Mãos · Thiago Endrigo",
   "local": "São Paulo, SP",
   "d": "O nome já diz tudo. O projeto de Thiago Endrigo e Giulia Ciavatta pesquisa e valoriza os ofícios tradicionais. Thiago trabalha com madeira há cerca de vinte anos, construindo e restaurando instrumentos musicais e móveis. Os cursos, no ateliê do Brooklin ou em parceiros como a Forjaria Escola, ensinam a construir plainas, banquetas de três pés e a cadeira anarquista dos livros de Christopher Schwarz, com móveis estaqueados. Também há aulas para crianças e um curso online de construção de plainas.",
   "u": "https://sabercomasmaos.com/",
-  "em": "Site e agenda"
+  "em": "Site e agenda",
+  "imagem": {
+   "encaixe": 6,
+   "alt": "Perna torneada encaixada no assento"
+  }
  },
  {
   "nome": "Craftwerk · Mik Biersack",
   "local": "Gamboa, Rio de Janeiro, RJ",
   "d": "Num casarão centenário da Praça da Harmonia, na Gamboa, funciona um espaço maker com sotaque alemão. Mik Biersack é designer de produto formado pela Universidade de Kassel, com formação em serralheria e marcenaria, e mora no Brasil desde 2005. Os cursos são curtos, para iniciantes, e todo mundo sai com a peça pronta; o destaque é o Banco Max Bill, feito num fim de semana, que ensina encaixe tradicional, ergonomia e o uso de gabaritos.",
-  "u": "https://www.craftwerk.com.br/"
+  "u": "https://www.craftwerk.com.br/",
+  "imagem": {
+   "encaixe": 7,
+   "alt": "Meia-esquadria com reforços escuros"
+  }
  },
  {
   "nome": "Polo Maker",
   "local": "Rio de Janeiro, RJ",
   "d": "Para quem não tem espaço nem máquinas, uma bancada de aluguel pode ser o começo de tudo. A oficina compartilhada no Rio Comprido aluga bancada e ferramentas e oferece cursos de marcenaria básica para iniciantes, além de aulas individuais de tornearia em madeira, aos sábados de manhã, com um torneiro de Petrópolis. É um bom lugar para continuar praticando depois de um curso.",
   "u": "https://www.sympla.com.br/polomaker",
-  "em": "Agenda no Sympla"
+  "em": "Agenda no Sympla",
+  "imagem": {
+   "src": "media/escolas/oficina-vista-fundo.webp",
+   "alt": "Vista da oficina de Alexandre em Petrópolis"
+  }
  },
  {
   "nome": "Studio Carvas · Vinícius Carvas",
   "local": "Jardim Oceânico, Barra da Tijuca, Rio de Janeiro, RJ",
-  "d": "Uma escola de marcenaria tradicional à beira-mar, no Jardim Oceânico. Vinícius Carvas trabalha com madeira desde 2008. As turmas têm no máximo seis alunos, cada um com sua bancada, numa sala climatizada. Há curso regular, com uma aula de 3 horas por semana e lista de espera, e cursos intensivos de fim de semana, de 8 a 16 horas. Os módulos vão da introdução e afiação à teoria dos encaixes, aplainamento, máquinas estacionárias, marcenaria moderna em MDF e acabamento, além de oficinas como mesa de centro e tornearia de garrafas e cumbucas. A escola valoriza madeira de demolição e certificada.",
+  "d": "No Jardim Oceânico, as turmas de Vinícius Carvas têm até seis alunos, cada um com sua bancada. O curso regular tem uma aula de três horas por semana. Os intensivos de fim de semana duram de oito a 16 horas. A programação inclui afiação, encaixes, aplainamento, máquinas estacionárias, MDF, acabamento e tornearia de garrafas e cumbucas. Foi aqui que aprendi a construir a mesa Ban, que se desmonta inteira. A escola valoriza madeira de demolição e certificada.",
   "u": "https://studiocarvas.com.br/",
-  "em": "Site e cursos"
+  "em": "Site e cursos",
+  "imagem": {
+   "encaixe": 8,
+   "alt": "Travessa presa com chave de madeira"
+  }
  },
  {
   "nome": "Fabrique Escola de Marcenaria",
   "local": "Porto Alegre, RS",
-  "d": "Madeira maciça do começo ao fim: restauro, técnicas de encaixe, afiação, plaina e a bancada de marceneiro, o primeiro móvel de toda oficina.",
-  "u": "https://www.fabrique.cc/"
+  "d": "A Fabrique trabalha com madeira maciça. A própria bancada de marceneiro, primeiro móvel de uma oficina, é um dos temas da escola. Para quem quer aprender a trabalhar à mão, a programação inclui afiação, uso da plaina e técnicas de encaixe. Há também opções de restauro para quem prefere começar por um móvel antigo.",
+  "u": "https://www.fabrique.cc/",
+  "imagem": {
+   "src": "media/escolas/oficina-bancada.webp",
+   "alt": "Bancada e ferramentas na oficina de Alexandre"
+  }
  },
  {
   "nome": "Madeira Prima · Cleber Saydelles",
   "local": "Porto Alegre, RS",
-  "d": "Onde o móvel antigo ganha uma segunda vida: ateliê de restauração com curso de 24 horas de restauro de móveis e objetos de madeira.",
+  "d": "Para quem prefere recuperar um móvel antigo, o ateliê de Cleber Saydelles oferece um curso de 24 horas sobre restauração de móveis e objetos de madeira. Antes de se inscrever, vale perguntar quais peças serão trabalhadas e se é possível levar um objeto de casa. Consulte o ateliê para saber as datas da próxima turma.",
   "u": "https://www.madeiraprimaloja.com.br/pd-95fd45-curso-de-restauracao-de-moveis-e-objetos-de-madeira.html",
-  "em": "Turmas a confirmar"
+  "em": "Turmas a confirmar",
+  "imagem": {
+   "encaixe": 9,
+   "alt": "Gravata de madeira sobre uma fenda"
+  }
  },
  {
   "nome": "Madeira Viva · Celso Yamamoto",
   "local": "Jabaquara, São Paulo, SP",
-  "d": "Desde 2000, a meio quilômetro do metrô Jabaquara, uma escola trata a madeira como arte, hobby e terapia, tudo ao mesmo tempo. Quem a dirige e dá as aulas é Celso Yamamoto, engenheiro que passou 25 anos no Metrô de São Paulo antes de trocar os trilhos pela bancada. Não há pré-requisito nem espera por turma: o acompanhamento é individual, em turmas pequenas e mistas, com uma a três aulas de duas horas e meia por semana, de manhã, à tarde, à noite ou aos sábados. Além de móveis e encaixes, ensina torno, entalhe e escultura, marchetaria, restauração, bambu e mosaico, e peças que juntam a madeira ao vidro, à resina e ao metal. A primeira visita é gratuita, com hora marcada.",
+  "d": "A meio quilômetro do metrô Jabaquara, Celso Yamamoto ensina marcenaria desde 2000. Engenheiro, trocou os trilhos pela bancada depois de 25 anos no Metrô de São Paulo. Em turmas pequenas, cada aluno recebe orientação individual e pode começar sem experiência. São de uma a três aulas semanais de duas horas e meia, inclusive aos sábados. Além de móveis e encaixes, há torno, entalhe, escultura, marchetaria, restauração, bambu e mosaico. A primeira visita é gratuita, com hora marcada.",
   "u": "https://www.madeiraviva.com/",
-  "em": "Site e visita agendada"
+  "em": "Site e visita agendada",
+  "imagem": {
+   "encaixe": 10,
+   "alt": "Emenda longitudinal em bisel"
+  }
  },
  {
   "nome": "Oficina Garapuvu",
   "local": "Florianópolis, SC",
   "d": "No Centro de Florianópolis, a Garapuvu reúne marcenaria e serralheria numa oficina compartilhada. Uma mulher comanda a marcenaria e a escola oferece uma turma de introdução para mulheres. Nela, as alunas comparam madeira maciça, compensado e MDF e constroem a própria peça. Há também oficinas de tábuas de cozinha e bancadas para quem quer desenvolver um projeto com orientação.",
   "u": "https://www.oficinagarapuvu.com.br/",
-  "em": "Cursos e oficina compartilhada"
+  "em": "Cursos e oficina compartilhada",
+  "imagem": {
+   "src": "media/escolas/broca-35mm-furo.webp",
+   "alt": "Furação de uma tábua de madeira na oficina de Alexandre"
+  }
  },
  {
   "nome": "SENAI Itajaí · Móveis sob medida",
   "local": "Itajaí, SC",
   "d": "Para quem quer começar pelos móveis planejados, o curso básico de Marcenaria de Móveis Sob Medida combina teoria e prática. Com a supervisão de um instrutor, o aluno aprende a fabricar móveis simples a partir das medidas de cada projeto. A página do curso informa o turno e o calendário da turma de Itajaí.",
   "u": "https://cursos.sesisenai.org.br/cursos-profissionalizantes/marcenaria-de-moveis-sob-medida-basico/itajai/238/130648",
-  "em": "Consultar a turma de Itajaí"
+  "em": "Consultar a turma de Itajaí",
+  "imagem": {
+   "encaixe": 12,
+   "alt": "Prateleira encaixada em um rasgo"
+  }
  },
  {
   "nome": "Oficina.cc",
   "local": "Belo Horizonte, MG",
   "d": "No bairro Bonfim, a Oficina.cc ocupa um galpão de 600 m² onde se encontram marceneiros, serralheiros, arquitetos, designers e artistas. A escola livre oferece cursos e mentorias. Para quem já tem um móvel em mente e precisa de ajuda para passar do desenho à bancada, vale conhecer a modalidade de acompanhamento de projetos.",
   "u": "https://www.oficina.cc/",
-  "em": "Cursos e mentorias"
+  "em": "Cursos e mentorias",
+  "imagem": {
+   "encaixe": 11,
+   "alt": "Junção de montante e travessa"
+  }
  },
  {
   "nome": "SENAI Paraná · Marceneiro de Móveis Finos",
   "local": "Curitiba, PR",
   "d": "No Jardim Botânico, a formação de Marceneiro de Móveis Finos acompanha o trabalho da fabricação à montagem e à instalação. O programa de 160 horas combina teoria e prática e tem foco profissional. A turma anunciada já encerrou as inscrições. Consulte o SENAI para saber quando haverá uma nova edição.",
   "u": "https://www.sistemafiep.org.br/cursos-rapidos/cursos/Course33553content474778.shtml",
-  "em": "Programa e contato para novas turmas"
+  "em": "Programa e contato para novas turmas",
+  "imagem": {
+   "encaixe": 14,
+   "alt": "Pinos quadrados em um montante"
+  }
  },
  {
   "nome": "Oficina Samambaia · Oficina Chapadinho",
   "local": "Recife, PE",
   "d": "Nunca trabalhou com madeira? A Oficina Chapadinho, da Samambaia, foi pensada para quem vai começar do zero. Os encontros são presenciais no Recife. A oficina prevê duas edições por ano e mantém um formulário para receber sugestões e avisar os interessados assim que abrir uma nova turma.",
   "u": "https://www.oficinasamambaia.com/oficinas/",
-  "em": "Conhecer a oficina e registrar interesse"
+  "em": "Conhecer a oficina e registrar interesse",
+  "imagem": {
+   "encaixe": 13,
+   "alt": "Tábuas com perfis de encaixe"
+  }
  },
  {
   "nome": "Curso de Marceneiro · Pernambués",
   "local": "Salvador, BA",
   "d": "Em quatro sábados, o professor mostra como montar armários de cozinha e de quarto usando MDF já cortado e com as bordas revestidas. Entre os exemplos estão um nicho para micro-ondas e um armário com portas de correr. O curso é demonstrativo. O aluno recebe os projetos para praticar em casa.",
   "u": "https://marceloantonio10.wixsite.com/cursodemarceneiro",
-  "em": "Programa e contato"
+  "em": "Programa e contato",
+  "imagem": {
+   "encaixe": 15,
+   "alt": "Biscoito de madeira em rasgo lateral"
+  }
  }
 ]

@@ -324,6 +324,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 <link rel="stylesheet" href="style.css">
 {'<script src="fotos.js"></script>' if re.search(r'<img[^>]+src="https?://', corpo) else ""}
 <script src="site.js" defer></script>
+{'<link rel="stylesheet" href="escolas-fotos.css">' if nome == 'escolas.html' else ''}
 </head>
 <body{f' class="{classe}"' if classe else ""}>
 {simbolos}
@@ -931,6 +932,26 @@ w("referencias.html", pagina("referencias.html", "Referências de marcenaria: ca
   "Canais de YouTube, sites e cursos online, livros, editoras, revistas e lojas de marcenaria do Brasil, EUA, Inglaterra, Japão, França e outros países.", refs, "referencias", classe="pg-lista"))
 
 # ---- escolas ----
+def texto_escola(x):
+    foto = x.get("imagem")
+    if not foto:
+        return e(x["d"])
+    alt = e(foto["alt"])
+    if "src" in foto:
+        img = f'<img class="escola-foto" loading="lazy" decoding="async" src="{e(foto["src"])}" alt="{alt}" title="{alt}">'
+    else:
+        linha, coluna = divmod(foto["encaixe"], 4)
+        pos = f'--x:{(coluna*1.025+.0125)/3.1*100:.3f}%;--y:{(linha*1.025+.0125)/3.1*100:.3f}%'
+        img = f'<span class="escola-foto escola-encaixe" style="{pos}" role="img" aria-label="Ilustração por IA. {alt}" title="{alt} · Ilustração por IA"></span>'
+    return img + e(x["d"])
+
+def paragrafo_escola(x):
+    n = len(x["d"])
+    inicio = 1 if n < 340 else 2 if n < 420 else 3
+    classe = " curto" if n < 340 else ""
+    return f'<p class="escola-texto{classe}" style="--inicio:{inicio}">{texto_escola(x)}</p>'
+
+
 UFS = {"SP": "São Paulo", "RJ": "Rio de Janeiro", "SC": "Santa Catarina", "RS": "Rio Grande do Sul", "MG": "Minas Gerais", "PR": "Paraná", "BA": "Bahia", "PE": "Pernambuco"}
 por_uf = {}
 for x in ESCOLAS:
@@ -939,12 +960,13 @@ for x in ESCOLAS:
 ordem = sorted(por_uf, key=lambda u: (-len(por_uf[u]), UFS.get(u, u)))
 esc = f'<div class="wrap"><div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / Escolas e cursos</div><h1>Escolas e cursos de marcenaria no Brasil</h1><p>Nenhum livro, nenhum vídeo substitui a mão de um mestre corrigindo a sua. Minha recomendação mais importante para quem começa é ter aulas práticas com orientação de profissionais. Aqui estão {len(ESCOLAS)} escolas e mestres, separados por estado. Confirme diretamente com cada um as turmas, os requisitos e a disponibilidade.</p></div>'
 esc += '<div class="paises claro" style="margin-bottom:12px">' + "".join(f'<a href="#{u.lower()}">{UFS.get(u, u)}</a>' for u in ordem) + "</div>"
+esc += '<p class="nota-escolas">A foto com Morito Ebine é do curso que fiz em seu ateliê. As outras fotos mostram minha oficina em Petrópolis. Os encaixes com a marca IA são ilustrações e não representam trabalhos das escolas.</p>'
 for u in ordem:
     esc += f'<section class="ref-cat" id="{u.lower()}"><h2>{UFS.get(u, u)}</h2><div class="refs">'
     for x in por_uf[u]:
         href = e(x["u"]) if x["u"] else "#"
         alvo = ' target="_blank" rel="noopener"' if x["u"] else ""
-        esc += f'<a href="{href}"{alvo}><span class="tipo">{e(x["local"])}</span><strong>{e(x["nome"])}</strong><p>{e(x["d"])}</p><em>{e(x.get("em") or ("Site e cursos" if x["u"] else "Agenda a confirmar"))}</em></a>'
+        esc += f'<a href="{href}"{alvo}><span class="tipo">{e(x["local"])}</span><strong>{e(x["nome"])}</strong>{paragrafo_escola(x)}<em>{e(x.get("em") or ("Site e cursos" if x["u"] else "Agenda a confirmar"))}</em></a>'
     esc += "</div></section>"
 esc += '<p class="lede" style="margin:28px 0 0">No exterior: escolas nos <a href="artigo-escolas-de-marcenaria-eua.html">Estados Unidos</a>, no <a href="artigo-escolas-de-marcenaria-canada.html">Canadá</a>, na <a href="artigo-escolas-de-marcenaria-reino-unido.html">Inglaterra e Escócia</a>, na <a href="artigo-escolas-de-marcenaria-franca.html">França</a>, na <a href="artigo-escolas-de-marcenaria-espanha.html">Espanha</a> e <a href="artigo-escolas-de-marcenaria-pelo-mundo.html">pelo mundo</a>.</p></div>'
 w("escolas.html", pagina("escolas.html", "Escolas e cursos de marcenaria no Brasil — Serras & Formas",
@@ -1034,3 +1056,4 @@ publicar_listas(OUT)
 
 from busca import revisar_acervo
 revisar_acervo(OUT, DOM)
+

@@ -30,3 +30,10 @@ jobs:
             .github/**
             _fonte/**
             README.md
+      - name: Notificar IndexNow após FTP
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 .github/indexnow.py

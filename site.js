@@ -244,3 +244,81 @@
     svg.addEventListener('click', function () { abrir(svg, i, btn); });
   });
 })();
+
+
+// Estatísticas opcionais. Nenhum contato com o Google antes da escolha.
+(function () {
+  'use strict';
+  if (location.hostname !== 'www.serraseformas.com.br' || document.querySelector('#sf-medicao')) return;
+  const id = 'G-ZXP31382DD';
+  const pref = 'sf-estatisticas-v1';
+  function choice() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(pref));
+      if (stored && stored.until > Date.now()) return stored.allow;
+    } catch (_) {}
+  }
+  const panel = document.createElement('aside');
+  panel.id = 'sf-medicao';
+  panel.setAttribute('aria-label', 'Privacidade e estatísticas');
+  panel.style.cssText = 'position:fixed;z-index:9999;bottom:12px;left:12px;width:min(440px,calc(100% - 24px));box-sizing:border-box;max-height:65vh;overflow:auto;background:#fcfbf7;color:#292923;border:1px solid #c6a477;box-shadow:0 4px 20px #2929231f;padding:16px;font:14px/1.5 Inter, sans-serif;text-align:left';
+  panel.innerHTML = '<strong>Estatísticas de leitura</strong><div style="margin:6px 0 12px">Com sua permissão, usamos cookies do Google Analytics para saber quais páginas você visita e quanto tempo passa nelas. Guardamos sua escolha por 180 dias. Você pode alterá-la no rodapé. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener noreferrer" style="color:#654831;text-decoration:underline">Como o Google usa os dados</a></div>';
+  const manage = document.createElement('button');
+  manage.type = 'button';
+  manage.textContent = 'Preferências de cookies';
+  manage.style.cssText = 'display:block;margin:0 auto;font:14px Inter,sans-serif;color:inherit;border:0;background:transparent;text-decoration:underline;cursor:pointer;padding:12px';
+  (document.querySelector('footer .rod-links') || document.querySelector('footer') || document.body).append(manage);
+  document.body.append(panel);
+  const active = choice() === true;
+  panel.hidden = choice() !== undefined;
+  function stop() {
+    window['ga-disable-' + id] = true;
+    for (const pair of document.cookie.split(';')) {
+      const name = pair.trim().split('=')[0];
+      if (name === '_ga' || name === '_ga_' + id.slice(2)) {
+        for (const attr of ['', ';domain=serraseformas.com.br', ';domain=www.serraseformas.com.br'])
+          document.cookie = name + '=;Max-Age=0;path=/' + attr;
+      }
+    }
+  }
+  let started = false;
+  function measure() {
+    if (started) return;
+    started = true;
+    window['ga-disable-' + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    function tag() { window.dataLayer.push(arguments); }
+    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    tag('js', new Date());
+    tag('config',id,{cookie_expires:15552000,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false,
+      page_location:location.origin + location.pathname,
+      page_referrer:document.referrer ? new URL(document.referrer).origin : ''});
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'origin';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+  }
+  for (const allow of [false,true]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = allow ? 'Aceitar' : 'Recusar';
+    button.style.cssText = 'width:48%;margin:0 1%;padding:10px 0;background:#654831;color:#fcfbf7;border:0;cursor:pointer;font:600 14px/1.6 Inter,sans-serif';
+    button.onclick = function () {
+      try { localStorage.setItem(pref, JSON.stringify({allow,until:Date.now()+180*86400000})); } catch (_) {}
+      panel.hidden = true;
+      if (allow) measure();
+      else { stop(); if (started) location.reload(); }
+    };
+    panel.append(button);
+  }
+  manage.onclick = function () {
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) panel.querySelector('button').focus();
+  };
+  window.addEventListener('storage', function (e) {
+    if ((e.key === pref || e.key === null) && choice() !== true && started) { stop(); location.reload(); }
+  });
+  if (active) measure();
+  else stop();
+})();

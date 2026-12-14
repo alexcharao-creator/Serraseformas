@@ -26,10 +26,15 @@ def pages(xml):
     return result
 
 
+def before_first_test():
+    # Repete apenas o teste inicial interrompido antes do POST.
+    return os.getenv("BEFORE") == "11d8fbc85520a849d72b75e4d2b33774362fbd9b"
+
+
 def select(old, new, changed):
     urls = set(old.values()) ^ set(new.values())
     urls.update(new[path] for path in changed if path in new)
-    if KEY_FILE in changed:
+    if KEY_FILE in changed or before_first_test():
         urls.add(ROOT)
     return sorted(urls)
 
@@ -44,11 +49,13 @@ def notify(urls):
         return
     for attempt in range(4):
         try:
-            with urlopen(ROOT + KEY_FILE, timeout=12) as response:
+            request = Request(ROOT + KEY_FILE, headers={"User-Agent": "Mozilla/5.0 (compatible; SerrasFormas/1.0; +https://www.serraseformas.com.br/)"})
+            with urlopen(request, timeout=12) as response:
                 if response.status == 200 and response.read(256).strip() == KEY.encode():
                     break
-        except OSError:
-            pass
+                print("Resposta inesperada", response.status, response.headers.get("Content-Type"))
+        except OSError as error:
+            print("Falha na consulta pública:", error)
         if attempt == 3:
             raise RuntimeError("Chave pública indisponível. Envio cancelado.")
         time.sleep(5)

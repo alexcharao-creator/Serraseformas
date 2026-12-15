@@ -17,6 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar imagens responsivas e conferir o acervo
+        run: |
+          python3 -m pip install --only-binary=:all: 'Pillow>=11.3,<14' || echo "::warning::Usando imagens originais se Pillow estiver indisponível"
+          python3 .github/miniaturas.py
       - name: Enviar arquivos por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

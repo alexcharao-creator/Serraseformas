@@ -4,8 +4,7 @@ const disponiveis = Array.from({length:16}, (_,i)=>i).filter(i=>i!==14);
 for (const foto of vistas) {
   function alternativa() {
     if (!foto.isConnected) return;
-    const i = disponiveis.shift();
-    if (i === undefined) { foto.remove(); return; }
+    const i = disponiveis[vistas.indexOf(foto) % disponiveis.length];
     const pos = n => (n*1.025+.0125)*100/3.1+'%';
     const detalhe = document.createElement('span');
     detalhe.className = 'escola-foto escola-encaixe';

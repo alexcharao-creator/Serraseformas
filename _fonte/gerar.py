@@ -940,7 +940,7 @@ def texto_escola(x):
     if "src" in foto:
         origem = e(foto.get("credito", "Acervo Serras & Formas"))
         pos = e(foto.get("pos", "50% 50%"))
-        img = f'<img class="escola-foto" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="{e(foto["src"])}" alt="{alt}" title="{alt} · {origem}" style="object-position:{pos}">'
+        img = f'<img class="escola-foto" width="144" height="144" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="{e(foto["src"])}" alt="{alt}" title="{alt} · {origem}" style="object-position:{pos}">'
     else:
         linha, coluna = divmod(foto["encaixe"], 4)
         pos = f'--x:{(coluna*1.025+.0125)/3.1*100:.3f}%;--y:{(linha*1.025+.0125)/3.1*100:.3f}%'

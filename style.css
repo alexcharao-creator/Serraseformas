@@ -594,6 +594,8 @@ h3.fab-cat{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:upp
 .lista .sf-item .meta{grid-column:3;align-self:center;padding:0;white-space:normal}
 .lista .sf-mini{grid-column:2;grid-row:1/3;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--fundo-2)}
 .lista .sf-mini.integral{object-fit:contain}
+.lista .extenso{display:block}
+.lista .sf-item p,.lista .extenso,.lista .breve{min-height:3lh}
 .lista .breve{display:none}
 @media(max-width:1180px){
  .lista a.sf-item{grid-template-columns:minmax(0,1fr) clamp(136px,18vw,194px);column-gap:22px}

@@ -54,7 +54,7 @@ def prepare(m):
             if page.name == 'biblioteca.html':
                 before += Path(src).stat().st_size
                 after += Path(small).stat().st_size
-            sizes = '(max-width:550px) 25vw, (max-width:740px) 35vw, 195px'
+            sizes = '(max-width:550px) 25vw, (max-width:760px) 35vw, (max-width:875px) 120px, (max-width:1180px) 194px, 206px'
             tag = re.sub(r' (srcset|sizes)="[^"]*"', '', tag)
             candidates = ', '.join(f'{url} {width}w' for width, url in sorted(choices.items()))
             return tag.replace(match[0], f' src="{small}" srcset="{candidates}" sizes="{sizes}"')

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.serraseformas.com.br/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/derivadas/sf-tupia-fresas-gabarito-091b41ff-cp2-43-r50-38-864.webp</image:loc>
     </image:image>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/biblioteca.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/referencias.html</loc>
@@ -171,7 +171,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/secao-mestres.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-bloco-em-v.html</loc>
@@ -1119,7 +1119,33 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/mapa-do-site.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url><loc>https://www.serraseformas.com.br/artigo-martelo-de-marcenaria-com-lastro-interno.html</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/martelo-lastro-capa.svg</image:loc></image:image></url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-lina-bo-bardi-vida-e-historia.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-lina-bo-bardi-arte-de-sentar.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-lina-bo-bardi-beleza-do-essencial.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-sergio-rodrigues-conforto-e-madeira.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/sergio-rodrigues-conforto-e-madeira-capa.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-jorge-zalszupin-madeira-moldada.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/jorge-zalszupin-madeira-moldada-capa.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-joaquim-tenreiro-leveza-da-madeira.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
 </urlset>

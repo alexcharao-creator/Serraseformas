@@ -1055,4 +1055,9 @@ publicar_listas(OUT)
 from busca import revisar_acervo
 revisar_acervo(OUT, DOM)
 
+# Revisão final de SEO, GEO e AEO: metadados, dados estruturados, feed.xml,
+# llms.txt e robots.txt. Também roda no GitHub Actions antes do FTP.
+from seo import aplicar as aplicar_seo
+aplicar_seo(OUT)
+
 

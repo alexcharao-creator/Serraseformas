@@ -1,0 +1,172 @@
+# Serras & Formas
+
+> Biblioteca brasileira de marcenaria em português, escrita por Alexandre Charão, aprendiz de marcenaria desde 2020, a partir da sua oficina em Petrópolis (RJ). Ferramentas manuais, afiação, máquinas, encaixes, madeiras, acabamento, projetos e história do mobiliário.
+
+Site independente e sem fins comerciais. Cada artigo traz, no final, as fontes consultadas e os créditos das imagens. Ao citar um texto, indique o título do artigo e o endereço da página.
+
+## Comece por aqui
+
+- [Marcenaria para iniciantes](https://www.serraseformas.com.br/marcenaria-para-iniciantes.html): Por onde começar na marcenaria? Siga um roteiro de leitura sobre como escolher a madeira, conhecer as ferramentas e experimentar o primeiro encaixe.
+- [Qual plaina usar?](https://www.serraseformas.com.br/guia-de-plainas.html): Comece pela escolha da plaina de bancada, conheça a numeração dos modelos e avance para a afiação, a regulagem e os exercícios na madeira.
+- [Biblioteca](https://www.serraseformas.com.br/biblioteca.html): Pesquise artigos de marcenaria por assunto. Encontre projetos de móveis, técnicas de encaixe, guias de ferramentas e relatos de cursos no Brasil.
+- [Vocabulário da marcenaria em português e inglês](https://www.serraseformas.com.br/artigo-glossario-portugues-ingles.html): Formão é chisel e plaina é plane. O glossário reúne 86 termos de ferramentas, afiação, máquinas, encaixes, madeira e acabamento em inglês e português.
+- [Alexandre Charão](https://www.serraseformas.com.br/sobre.html): Comecei na marcenaria em janeiro de 2020. Conheça minha oficina em Petrópolis, os cursos que fiz e como preparo os artigos do Serras & Formas.
+
+## Afiação
+
+Seção: [Afiação](https://www.serraseformas.com.br/secao-afiacao.html). Pedras, ângulos e métodos para um fio que entra na fibra sem esforço. 4 artigos em português, com fontes e fotos.
+
+- [A afiação de Paul Sellers: formões e plainas](https://www.serraseformas.com.br/artigo-afiacao-paul-sellers-formoes-e-plainas.html): Paul Sellers trabalha à mão livre com três placas diamantadas e finaliza no couro. O movimento produz um bisel convexo em formões e ferros de plaina.
+- [Afiação de formões e plainas pelo método do Morito](https://www.serraseformas.com.br/artigo-afiacao-metodo-morito.html): Começo pelas costas da lâmina, preparo o bisel a 30° e faço o microbisel um grau acima. O relato mostra as pedras e a ordem que aprendi no curso.
+- [Gabaritos de afiação: comprados, caseiros e a tábua de ângulos](https://www.serraseformas.com.br/artigo-gabaritos-de-afiacao.html): Compare o Eclipse, o Veritas Mk.II e soluções caseiras. Veja como uma tábua com batentes permite repetir o ângulo do bisel sem medir a cada afiação.
+- [Pegue um formão emprestado e descubra como ele foi afiado](https://www.serraseformas.com.br/artigo-ler-o-bisel-escolas-de-afiacao.html): Uma concavidade sugere o uso do esmeril. A face plana pode indicar um gabarito, e uma curva convexa pode resultar da afiação à mão livre.
+
+## Ferramentas manuais
+
+Seção: [Ferramentas manuais](https://www.serraseformas.com.br/secao-ferramentas.html). Uma a uma: anatomia, escolha, uso e cuidado de cada ferramenta. 8 artigos em português, com fontes e fotos.
+
+- [Chaves de boca e chaves estrela: por que a porca tem seis lados](https://www.serraseformas.com.br/artigo-chaves-de-boca-e-chaves-estrela.html): A chave pode voltar a encaixar a cada 60° de giro, em vez dos 90° de uma porca quadrada. A diferença conta quando há pouco espaço para mover o cabo.
+- [Como afiar, regular e usar sua plaina de bancada](https://www.serraseformas.com.br/artigo-como-afiar-regular-e-usar-sua-plaina.html): O fio é só uma parte do ajuste. Verifique o contato do contraferro, a abertura da boca e quanto da lâmina se projeta além da sola.
+- [Entendendo a numeração das plainas: quais as diferenças entre a nº 4, a nº 164 e a nº 604?](https://www.serraseformas.com.br/artigo-plaina-n4-e-plaina-164-bisel-para-baixo-ou-para-cima.html): Entenda a numeração das plainas Stanley, compare os modelos Bailey e Bedrock e veja como a posição do bisel interfere no corte.
+- [O formão: anatomia, tipos e como escolher](https://www.serraseformas.com.br/artigo-formao-anatomia-e-tipos.html): Conheça o cabo e a lâmina dos formões ocidentais e japoneses. Veja por que as larguras de 6, 12, 19 e 25 mm formam um jogo inicial versátil.
+- [O graminho: tipos, como usar, como escolher e quatro exercícios](https://www.serraseformas.com.br/artigo-graminho-tipos-uso-e-exercicios.html): Compare graminhos de pino, faca e roda. Aprenda a repetir uma medida a partir da mesma borda e pratique a marcação em quatro exercícios.
+- [Plainas antigas: como identificar, escolher e restaurar](https://www.serraseformas.com.br/artigo-plainas-antigas-identificar-escolher-e-restaurar.html): Comece pela condição da sola, do corpo e das peças de regulagem. A ferrugem superficial e a falta de componentes têm pesos diferentes na restauração.
+- [Plainas de metal: princípio, história, regulagem e manutenção](https://www.serraseformas.com.br/artigo-plainas-de-metal-guia.html): Entenda como uma plaina de metal corta a madeira, o que distingue Bailey e Bedrock e como a sola, a boca e o contraferro afetam a apara.
+- [Que plaina comprar no Brasil: novas, antigas e importadas](https://www.serraseformas.com.br/artigo-que-plaina-comprar-no-brasil.html): Compare plainas novas, antigas e importadas. Três marceneiros explicam por que começar pela nº 4 e o que examinar antes de comprar.
+
+## Máquinas
+
+Seção: [Máquinas](https://www.serraseformas.com.br/secao-maquinas.html). Regulagem, manutenção e segurança das máquinas estacionárias. 6 artigos em português, com fontes e fotos.
+
+- [Como tirar as marcas da serra de fita… na furadeira vertical](https://www.serraseformas.com.br/artigo-tirar-marcas-da-serra-de-fita-na-furadeira-vertical.html): Ao lixar uma curva, o esforço atua de lado no eixo da furadeira. Essa diferença em relação à furação é o ponto crítico ao avaliar o uso de um tambor ou disco.
+- [Desempenadeira: afiar e reinstalar as facas](https://www.serraseformas.com.br/artigo-desempenadeira-afiar-e-reinstalar-as-facas.html): A afiação deve preservar a linha reta do fio. Na montagem, a altura das facas em relação à mesa de saída também influencia o resultado do corte.
+- [Manual da serra de fita Harvey HW-616](https://www.serraseformas.com.br/artigo-manual-serra-de-fita-harvey-hw616.html): O guia organiza as especificações dos modelos HW614 e HW616, identifica as partes da serra de fita e reúne os problemas descritos no manual em uma tabela.
+- [Os 5 erros mais comuns ao usar a serra de fita](https://www.serraseformas.com.br/artigo-cinco-erros-mais-comuns-ao-usar-a-serra-de-fita.html): A escolha da lâmina, a tensão, o alinhamento, as guias e o esquadro da mesa influenciam o corte. Um mesmo sintoma pode ter mais de uma causa.
+- [Regulagem da serra de fita, do volante às guias](https://www.serraseformas.com.br/artigo-regulagem-serra-de-fita.html): A tensão influencia a posição da lâmina no volante. Como as guias tomam a lâmina por referência, uma mudança de posição altera as folgas.
+- [Serra de fita: volantes, tensão e alinhamento de uma Harvey HW616](https://www.serraseformas.com.br/artigo-serra-de-fita-harvey-hw616-manutencao.html): Depois de 15 anos de uso, a revisão abrange a borracha dos volantes, a coplanaridade, a tensão da lâmina e as guias. O artigo inclui um calendário de cuidados.
+
+## Técnicas e encaixes
+
+Seção: [Técnicas e encaixes](https://www.serraseformas.com.br/secao-encaixes.html). Espiga e furo, exercícios de plaina, curvas na tupia e os cuidados de cada encaixe. 6 artigos em português, com fontes e fotos.
+
+- [Bloco em V: um pequeno gabarito de grandes utilidades](https://www.serraseformas.com.br/artigo-bloco-em-v.html): Construa um gabarito de 90° para apoiar sarrafos, bastões e pernas de cadeira. Veja como as duas faces do V mantêm a peça centrada.
+- [Cinco exercícios para aprender a usar a plaina](https://www.serraseformas.com.br/artigo-cinco-exercicios-plaina.html): A primeira meta é tirar uma apara contínua. Nos exercícios seguintes, o controle da passada é posto à prova até que a superfície chegue à linha marcada.
+- [Cuidados de A a Z ao fabricar seus móveis, de acordo com a Oficina Domum](https://www.serraseformas.com.br/artigo-cuidados-de-a-a-z-ao-fabricar-seus-moveis-oficina-domum.html): A madeira troca umidade com o ar. Na Oficina Domum, a aclimatação das peças e a escolha da cola fazem parte do planejamento da montagem.
+- [Do sarrafo ao bastão: pernas arredondadas sem torno](https://www.serraseformas.com.br/artigo-do-sarrafo-ao-bastao-berco-em-v.html): Transforme um sarrafo quadrado em bastão ou perna de cadeira. Veja como apoiar a peça em V e passar do octógono ao círculo com uma plaina manual.
+- [Espiga e furo: o encaixe que sustenta a marcenaria](https://www.serraseformas.com.br/artigo-espiga-e-furo.html): Entenda as proporções da espiga, a ordem de execução do encaixe e como testar o ajuste a seco antes de colar um móvel.
+- [Tábuas de corte com curvas acentuadas: gabaritos e tupia laminadora](https://www.serraseformas.com.br/artigo-tabuas-de-corte-curvas-tupia.html): Um gabarito de MDF define o contorno. O rolamento da fresa copiadora acompanha essa borda e permite reproduzir o desenho em outras tábuas de corte.
+
+## Madeiras
+
+Seção: [Madeiras](https://www.serraseformas.com.br/secao-madeiras.html). Espécies brasileiras e estrangeiras, com nome científico, secagem e madeira de demolição. 5 artigos em português, com fontes e fotos.
+
+- [Como escolher madeira para marcenaria](https://www.serraseformas.com.br/artigo-escolher-armazenar-madeira.html): Saiba onde procurar rachaduras, empenos e outros defeitos, como examinar o topo de uma prancha e o que conferir com um medidor de umidade.
+- [Como secar e armazenar madeira](https://www.serraseformas.com.br/artigo-secar-e-armazenar-madeira.html): Aprenda a empilhar pranchas com separadores, proteger os topos e acompanhar a umidade da madeira antes de começar um móvel.
+- [Jacarandá-da-bahia: a madeira que o Brasil quase esgotou](https://www.serraseformas.com.br/artigo-jacaranda-da-bahia-dalbergia-nigra.html): Dalbergia nigra, a árvore da Mata Atlântica que fez os móveis mais finos do país, hoje é protegida por lei e por tratado internacional.
+- [Madeira de demolição: jequitibá, peroba, maçaranduba e caixeta](https://www.serraseformas.com.br/artigo-madeiras-de-demolicao.html): O guia compara maçaranduba, peroba-rosa, jequitibá e caixeta. Cada espécie tem características que pesam na escolha de tábuas para um novo móvel.
+- [O mistério da madeira albina](https://www.serraseformas.com.br/artigo-o-misterio-da-madeira-albina.html): A broca encontrou uma lingueta de caixeta escondida na junta. A diferença de cor entre as madeiras deu a primeira pista para entender o reparo.
+
+## Acabamento
+
+Seção: [Acabamento](https://www.serraseformas.com.br/secao-acabamento.html). Lixas, óleos, ceras e vernizes: quando a madeira revela o seu desenho. 6 artigos em português, com fontes e fotos.
+
+- [Como lixar para o acabamento: grãos e as escolas francesa, inglesa, canadense e americana](https://www.serraseformas.com.br/artigo-como-lixar-acabamento-quatro-escolas.html): Para verniz, laca ou goma-laca, o guia sugere parar entre os grãos 180 e 240 na madeira crua. Teste o acabamento num retalho da mesma madeira.
+- [Do que é feita uma lixa e como é fabricada](https://www.serraseformas.com.br/artigo-do-que-e-feita-uma-lixa.html): Conheça o suporte, o adesivo e os grãos abrasivos. Veja como a deposição eletrostática orienta os grãos e qual é o papel do estearato na lixa.
+- [Lixar com óleo: lixar e dar acabamento ao mesmo tempo, o que aprendi com Morito Ebine](https://www.serraseformas.com.br/artigo-metodo-morito-ebine-lixamento-a-oleo.html): O pó fino se mistura ao óleo e forma uma pasta que preenche os poros. É o princípio do acabamento que aprendi com Morito Ebine.
+- [Lixas: grãos, abrasivos e a sequência que economiza tempo](https://www.serraseformas.com.br/artigo-lixas-graos-e-sequencia.html): Veja o que muda entre os grãos 40 e 400, como reconhecer riscos da lixa anterior e quando encerrar o lixamento antes do acabamento.
+- [Thinner, aguarrás e querosene: o que são e de onde vêm](https://www.serraseformas.com.br/artigo-thinner-aguarras-querosene-origens-e-quimica.html): A composição de cada líquido influencia o que ele consegue dissolver e a velocidade de evaporação. O nome thinner pode designar misturas diferentes.
+- [Thinner, aguarrás ou querosene: qual usar em cada acabamento](https://www.serraseformas.com.br/artigo-solventes-thinner-aguarras-querosene.html): A resina e a formulação do acabamento determinam a escolha. Consulte a indicação do fabricante antes de diluir o produto ou escolher como limpar o pincel.
+
+## Oficina
+
+Seção: [Oficina](https://www.serraseformas.com.br/secao-oficina.html). Bancadas, gabaritos, acessórios e máquinas feitas em casa. 4 artigos em português, com fontes e fotos.
+
+- [Chaves sempre à mão: como organizar as chaves junto das máquinas](https://www.serraseformas.com.br/artigo-chaves-sempre-a-mao-organizar-a-marcenaria.html): Identifique a chave com o nome da máquina e reserve um ponto fixo para ela. A frequência de uso ajuda a decidir entre um gancho, um ímã e uma gaveta.
+- [Como montar sua oficina de marcenaria: o exemplo de uma garagem de 17 m²](https://www.serraseformas.com.br/artigo-como-montar-sua-oficina.html): Veja a planta de uma oficina em Petrópolis e as escolhas de posição das máquinas, bancada, iluminação e coleta de pó para trabalhar em 17 m².
+- [Lixadeira de fuso oscilante: como funciona a oscilação](https://www.serraseformas.com.br/artigo-lixadeira-de-fuso-oscilante-caseira.html): Um came, um conjunto de biela e manivela ou um jugo escocês podem produzir a oscilação. Os diagramas comparam o movimento dos três mecanismos.
+- [Tambor de lixar para furadeira de bancada](https://www.serraseformas.com.br/artigo-tambor-de-lixar-furadeira-de-bancada.html): O diâmetro limita a curva interna que o tambor alcança. A altura útil e a medida da haste também entram na comparação entre os modelos de lixador.
+
+## Projetos
+
+Seção: [Projetos](https://www.serraseformas.com.br/secao-projetos.html). Peças construídas e projetos em andamento, com medidas. 5 artigos em português, com fontes e fotos.
+
+- [Construção de uma pequena mesa: decisões de projeto](https://www.serraseformas.com.br/artigo-construcao-pequena-mesa.html): Acompanhe as escolhas de uma mesa pequena, das medidas dos aventais à fixação do tampo com botões que permitem o movimento da madeira.
+- [O peso invisível: martelo de marcenaria com lastro interno](https://www.serraseformas.com.br/artigo-martelo-de-marcenaria-com-lastro-interno.html): O martelo de maçaranduba tem cabo de guatambu e dois discos de aço que juntos pesam cerca de 200 g. Seis desenhos mostram o projeto, ainda sem teste na bancada.
+- [Projeto em andamento: a poltrona losango](https://www.serraseformas.com.br/artigo-poltrona-losango.html): Vista de lado, a estrutura desenha um losango. O diário do projeto mostra como essa silhueta orienta as proporções e as medidas de uma peça ainda em estudo.
+- [Tábuas de corte: madeiras, estilos e acabamento](https://www.serraseformas.com.br/artigo-tabuas-de-corte.html): A espécie de madeira, a orientação das fibras e o acabamento influenciam a escolha. O guia apresenta cinco desenhos e discute trincas e empenos.
+- [Um martelo todo de madeira, inspirado no Zen-Wu F-4](https://www.serraseformas.com.br/artigo-martelo-de-madeira-inspirado-no-zen-wu-f-4.html): O projeto combina um cabo levemente curvo, uma cabeça com ponta de oito faces e duas cunhas. O desafio é fazer o martelo ficar de pé sobre a bancada.
+
+## Traduções
+
+Seção: [Traduções](https://www.serraseformas.com.br/secao-traducoes.html). Textos clássicos e atuais de outras línguas, resumidos e comentados em português. 1 artigo em português, com fontes e fotos.
+
+- [Um rabo de andorinha por dia: o método de prática de Christopher Schwarz](https://www.serraseformas.com.br/artigo-um-rabo-de-andorinha-por-dia.html): Christopher Schwarz propõe fazer um rabo de andorinha por noite durante 30 dias. A repetição permite comparar os encaixes e testar correções de espaçamento.
+
+## Formação
+
+Seção: [Formação](https://www.serraseformas.com.br/secao-formacao.html). Escolas e cursos presenciais, no Brasil e no exterior: onde ir para ter aula. 7 artigos em português, com fontes e fotos.
+
+- [Escolas de marcenaria na Espanha](https://www.serraseformas.com.br/artigo-escolas-de-marcenaria-espanha.html): A Escola Massana e a escola de Encinas Reales são dois pontos de partida. O roteiro também inclui a tradição dos tetos de madeira mudéjares.
+- [Escolas de marcenaria na França](https://www.serraseformas.com.br/artigo-escolas-de-marcenaria-franca.html): O termo francês ébénisterie ajuda a localizar cursos de marcenaria fina. Compare a École Boulle, o liceu de Revel, os Compagnons e a escola de Avignon.
+- [Escolas de marcenaria na Inglaterra e na Escócia](https://www.serraseformas.com.br/artigo-escolas-de-marcenaria-reino-unido.html): Na Inglaterra, conheça o Building Crafts College, West Dean e Rowden Atelier. Na Escócia, a Chippendale School é outra referência para comparar cursos.
+- [Escolas de marcenaria no Canadá](https://www.serraseformas.com.br/artigo-escolas-de-marcenaria-canada.html): Inside Passage, Rosewood Studio, Camosun, Sheridan e a escola de Victoriaville oferecem caminhos distintos. Compare o idioma, os projetos e o tempo de formação.
+- [Escolas de marcenaria nos Estados Unidos](https://www.serraseformas.com.br/artigo-escolas-de-marcenaria-eua.html): Há formações profissionais longas e imersões em ateliês de madeira. Compare a North Bennet Street, a Port Townsend e outras dez escolas dos Estados Unidos.
+- [Escolas de marcenaria pelo mundo](https://www.serraseformas.com.br/artigo-escolas-de-marcenaria-pelo-mundo.html): O roteiro reúne escolas do Brasil, Estados Unidos, Canadá, Reino Unido, França, Espanha, Suécia, Japão e Austrália, com leituras por país.
+- [Feiras e encontros de marcenaria e hobbismo no Brasil](https://www.serraseformas.com.br/artigo-feiras-e-encontros-de-marcenaria-no-brasil.html): O Na.Serra é um encontro de marcenaria em Petrópolis, no estado do Rio de Janeiro. Reúne marceneiros, arquitetos, designers e fornecedores da região.
+
+## História
+
+Seção: [História](https://www.serraseformas.com.br/secao-historia.html). A origem das ferramentas, dos fabricantes e dos ofícios: séculos de bancada. 9 artigos em português, com fontes e fotos.
+
+- [Dos Shakers a Nakashima: a evolução da marcenaria americana](https://www.serraseformas.com.br/artigo-dos-shakers-a-nakashima.html): Dos Shakers a George Nakashima: a evolução da marcenaria americana vista pela madeira, pelos encaixes e pela relação entre a mão e a máquina.
+- [Joseph Moxon e a morsa de dois fusos](https://www.serraseformas.com.br/artigo-joseph-moxon-e-a-morsa-de-dois-fusos.html): A morsa de dois fusos já existia quando Joseph Moxon a descreveu. O nome atual homenageia o autor que documentou a ferramenta nos Mechanick Exercises.
+- [Móveis dinamarqueses vintage: o garimpo e a restauração da Lanoba Design](https://www.serraseformas.com.br/artigo-moveis-dinamarqueses-vintage-lanoba-design.html): Lars Noah Balderskilde e David Singh garimpam móveis em casas dinamarquesas e levam as peças a Nova Jersey, onde recuperam mesas e outros móveis de época.
+- [O móvel dinamarquês do pós-guerra: Wegner, Mogensen, Juhl e Jacobsen](https://www.serraseformas.com.br/artigo-design-de-moveis-dinamarques.html): Na Dinamarca do pós-guerra, designers e marceneiros desenvolveram cadeiras juntos. O trabalho de bancada ajudou a resolver proporções, apoios e encaixes.
+- [O móvel finlandês: de Aalto e Tapiovaara à Ball Chair](https://www.serraseformas.com.br/artigo-design-de-moveis-finlandes.html): A bétula curvada de Alvar Aalto e a fibra de vidro da Ball Chair de Eero Aarnio mostram dois caminhos para criar formas curvas no mobiliário finlandês.
+- [O móvel moderno brasileiro: de Tenreiro a Zanini de Zanine](https://www.serraseformas.com.br/artigo-design-de-moveis-brasileiro-modernismo.html): Joaquim Tenreiro, Lina Bo Bardi, Zanine Caldas e Sergio Rodrigues estão entre os nomes que exploraram madeiras brasileiras e novas formas de sentar.
+- [O móvel sueco: de Malmsten e Mathsson à Lamino e além](https://www.serraseformas.com.br/artigo-design-de-moveis-sueco.html): Carl Malmsten buscava formas suaves no móvel tradicional sueco. Bruno Mathsson estudava como o corpo se apoia e usava faia laminada e curvada nas cadeiras.
+- [Roubo, L'Art du Menuisier e a bancada que leva o seu nome](https://www.serraseformas.com.br/artigo-roubo-l-art-du-menuisier-e-a-bancada.html): A prancha 11 de L’Art du Menuisier registra a bancada que inspirou o modelo atual. As gravuras ajudam a entender o tampo e a estrutura de apoio.
+- [The Smile: a mesa que sorri, de Johannes Andersen](https://www.serraseformas.com.br/artigo-the-smile-a-mesa-que-sorri-de-johannes-andersen.html): As pontas da abertura sobem em uma curva que lembra um sorriso. A fenda também dá acesso a uma prateleira na mesa de centro de Johannes Andersen.
+
+## Glossário
+
+Seção: [Glossário](https://www.serraseformas.com.br/secao-glossario.html). Vocabulário da marcenaria em português e inglês. 1 artigo em português, com fontes e fotos.
+
+- [Vocabulário da marcenaria em português e inglês](https://www.serraseformas.com.br/artigo-glossario-portugues-ingles.html): Formão é chisel e plaina é plane. O glossário reúne 86 termos de ferramentas, afiação, máquinas, encaixes, madeira e acabamento em inglês e português.
+
+## Mestres e leituras
+
+Seção: [Mestres e leituras](https://www.serraseformas.com.br/secao-mestres.html). Perfis de marceneiros, autores e canais, e resenhas de livros. 21 artigos em português, com fontes e fotos.
+
+- [Anna Maria Niemeyer: quem mobiliou os palácios de Brasília](https://www.serraseformas.com.br/artigo-anna-maria-niemeyer-os-interiores-dos-palacios-de-brasilia.html): A filha de Oscar Niemeyer desenhou móveis, escolheu tapeçarias e decidiu o interior do Alvorada e de outros palácios da nova capital.
+- [Beauty and Bread: a marcenaria de Casey Herring e a beleza tanto quanto o pão](https://www.serraseformas.com.br/artigo-beauty-and-bread-woodshop-casey-herring-john-muir.html): O nome da oficina de Casey Herring vem de uma frase de John Muir sobre a necessidade de beleza. Em Vancouver, Washington, ele faz móveis de madeira maciça.
+- [Bernardo Figueiredo: o carioca que mobiliou o Itamaraty](https://www.serraseformas.com.br/artigo-bernardo-figueiredo-o-carioca-que-mobiliou-o-itamaraty.html): Do Desenho Brasileiro de Ipanema às cadeiras dos Arcos: jacarandá, couro e palhinha na obra de um arquiteto que desenhou dezenas de móveis.
+- [Canal Create: André Göbel e a madeira curvada no vapor](https://www.serraseformas.com.br/artigo-create-andre-gobel-madeira-curvada-no-vapor.html): André Göbel usa vapor no banco de nogueira e freixo. Para recriar a cadeira Panton, ele parte de 532 pedaços de lenha e constrói a forma por partes.
+- [Daniel Stopa, o Stopa Lab e a websérie Marcenarias do Brasil](https://www.serraseformas.com.br/artigo-daniel-stopa-stopa-lab-marcenarias-do-brasil.html): Daniel Stopa percorreu mais de 30 cidades em oito estados para registrar oficinas e maneiras de trabalhar a madeira. A série permite comparar práticas regionais.
+- [ISHITANI FURNITURE: o canal que se assiste pelo som e a cama sem cola, pregos ou parafusos](https://www.serraseformas.com.br/artigo-ishitani-furniture-canal-e-cama-kigumi.html): As peças se unem por encaixes de madeira, sem cola, pregos ou parafusos. Os diagramas mostram como as partes do encaixe japonês se combinam.
+- [James Krenov: o marceneiro “impraticável” que ensinou a olhar a madeira](https://www.serraseformas.com.br/artigo-james-krenov-o-marceneiro-impraticavel.html): O desenho dos veios orientava a escolha e a posição de cada tábua. Essa atenção à madeira marcou os armários, os livros e o ensino de Krenov em Fort Bragg.
+- [Jean Gillon: o romeno que fez a Jangada brasileira](https://www.serraseformas.com.br/artigo-jean-gillon-o-romeno-que-fez-a-jangada.html): Nasceu em Iași, passou por Paris, Viena e Londres e fez no Brasil, em jacarandá, couro e rede de corda, alguns dos móveis mais desejados do modernismo.
+- [Joaquim Tenreiro: a leveza que reinventou o móvel brasileiro](https://www.serraseformas.com.br/artigo-joaquim-tenreiro-leveza-da-madeira.html): Da tradição artesanal portuguesa às cadeiras de três pés e à palhinha brasileira.
+- [Jorge Zalszupin: as curvas da madeira moderna](https://www.serraseformas.com.br/artigo-jorge-zalszupin-madeira-moldada.html): A L’Atelier e a inovação no compensado moldado, nas mesas e nos assentos.
+- [Lina Bo Bardi: a arte de sentar](https://www.serraseformas.com.br/artigo-lina-bo-bardi-arte-de-sentar.html): Studio de Arte Palma, poltronas de couro, compensado e a liberdade da Bowl.
+- [Lina Bo Bardi: a beleza do essencial](https://www.serraseformas.com.br/artigo-lina-bo-bardi-beleza-do-essencial.html): As cadeiras Girafa e Frei Egídio e o mobiliário de uso coletivo do Sesc Pompeia na obra de Lina Bo Bardi.
+- [Lina Bo Bardi: da Itália ao coração do Brasil](https://www.serraseformas.com.br/artigo-lina-bo-bardi-vida-e-historia.html): A trajetória da arquiteta que aproximou a madeira, a cultura popular e o design moderno.
+- [Nick Engler: os livros Workshop Companion, o canal e os aviões dos irmãos Wright](https://www.serraseformas.com.br/artigo-nick-engler-livros-e-canal.html): Além da coleção Workshop Companion, Nick Engler ensina marcenaria em vídeo e documenta a construção de réplicas dos aviões dos irmãos Wright.
+- [Nick Pedulla, da Austrália, e um novo estilo de bancada](https://www.serraseformas.com.br/artigo-nick-pedulla-pedulla-studio-e-a-nova-bancada.html): O marceneiro australiano partiu da bancada Roubo. O projeto mostra como ele adaptou um modelo histórico ao jeito de trabalhar em seu estúdio.
+- [O artífice, de Richard Sennett: fazer é pensar](https://www.serraseformas.com.br/artigo-livro-o-artifice-richard-sennett.html): Richard Sennett investiga o desejo de fazer bem um trabalho pelo próprio prazer de fazê-lo. Na oficina, a mão também participa do raciocínio.
+- [O curso que mudou minha vida: fazer a própria cadeira com Fernando Belchior e Adrian Ferrazzutti](https://www.serraseformas.com.br/artigo-curso-cadeiras-adrian-ferrazzutti-fernando-belchior.html): No curso de cinco dias em Cruzeiro, em 2023, fiz um protótipo em escala real. Sentar nele permitiu testar as medidas e rever o desenho antes da peça final.
+- [Sam Maloof: o marceneiro das cadeiras de balanço](https://www.serraseformas.com.br/artigo-sam-maloof-o-marceneiro-das-cadeiras-de-balanco.html): As transições entre assento, pernas e braços parecem contínuas. A junta Maloof e a modelagem da madeira ajudam a explicar esse efeito.
+- [Sites de marcenaria pelo mundo](https://www.serraseformas.com.br/artigo-sites-de-marcenaria-pelo-mundo.html): A seleção reúne sites, revistas e canais em português, inglês, francês e espanhol. As notas indicam o que vale a pena estudar em cada fonte.
+- [Sérgio Rodrigues: a madeira e o jeito brasileiro de sentar](https://www.serraseformas.com.br/artigo-sergio-rodrigues-conforto-e-madeira.html): Da Oca à poltrona Mole: a madeira maciça, o couro e a palhinha no mobiliário de Sérgio Rodrigues e o conforto à brasileira.
+- [The Art of Joinery: o livro de Moxon comentado, em PDF gratuito](https://www.serraseformas.com.br/artigo-the-art-of-joinery-moxon-pdf-gratuito.html): Christopher Schwarz comenta as ferramentas e os métodos descritos por Moxon em 1678. A edição da Lost Art Press permite comparar o texto antigo com a prática atual.
+
+## Optional
+
+- [Escolas e cursos de marcenaria no Brasil](https://www.serraseformas.com.br/escolas.html): Encontre cursos presenciais de marcenaria no Rio de Janeiro, em São Paulo, Santa Catarina e Rio Grande do Sul. Consulte as escolas e os mestres por estado.
+- [Referências](https://www.serraseformas.com.br/referencias.html): Encontre livros, revistas, canais de vídeo e sites para estudar marcenaria, com referências brasileiras e internacionais reunidas por tipo de material.
+- [Fabricantes e lojas de marcenaria pelo mundo](https://www.serraseformas.com.br/fabricantes.html): Encontre fabricantes e lojas de ferramentas manuais e máquinas de marcenaria no Brasil e no exterior, de plainas e formões a serras de fita.
+- [Galeria](https://www.serraseformas.com.br/galeria.html): Veja a bancada, os encaixes, as máquinas e os projetos da oficina do Serras & Formas em Petrópolis, na Serra Fluminense.
+- [Mapa do site](https://www.serraseformas.com.br/mapa-do-site.html): Consulte todos os artigos de marcenaria por seção, os guias de leitura, a galeria da oficina, as referências e os cursos no Brasil.
+- [Entre em contato conosco](https://www.serraseformas.com.br/contato.html): Envie uma dúvida de marcenaria, sugira um tema ou indique uma correção nos artigos do Serras & Formas.
+
+Mapa completo das páginas: https://www.serraseformas.com.br/sitemap.xml · Artigos novos (RSS): https://www.serraseformas.com.br/feed.xml

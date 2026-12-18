@@ -1,0 +1,466 @@
+"""Revisão final de SEO, GEO e AEO das páginas prontas.
+
+Roda no fim do gerador (gerar.py) e outra vez no GitHub Actions, antes do envio
+por FTP, para alcançar também as páginas montadas ou editadas à mão.
+É idempotente: rodar duas vezes deixa tudo igual.
+
+O que faz:
+- corrige títulos e descrições longos ou curtos demais (TITULOS e DESCRICOES);
+- completa metadados que faltam (robots, Open Graph, Twitter, datas do artigo);
+- padroniza os dados estruturados dos artigos (autor, editora, site, datas,
+  trilha de navegação) e descreve a editora e o autor na página inicial;
+- preenche o texto alternativo das fotos a partir da legenda;
+- mantém o lastmod do sitemap igual à data de revisão de cada artigo;
+- gera feed.xml (RSS), llms.txt (mapa para assistentes de IA) e robots.txt.
+
+Uso: python3 _fonte/seo.py [pasta do site]
+"""
+import html
+import json
+import re
+import sys
+from datetime import date
+from email.utils import format_datetime
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xesc
+
+DOM = "https://www.serraseformas.com.br/"
+NOME = "Serras & Formas"
+AUTOR = "Alexandre Charão"
+SOBRE = "sobre.html"
+PESSOA_ID = DOM + SOBRE + "#autor"
+EDITORA_ID = DOM + "#editora"
+SITE_ID = DOM + "#site"
+LOGO = DOM + "media/logo-serras-formas.webp"
+LOGO_PEQ = DOM + "media/logo-96.png"
+LOCAL = "Petrópolis, RJ, Brasil"
+DESCR_SITE = ("Biblioteca brasileira de marcenaria em português: ferramentas manuais, afiação, "
+              "máquinas, encaixes, madeiras, acabamento, projetos e história do mobiliário, "
+              "com as fontes citadas em cada artigo.")
+ASSUNTOS = ["Marcenaria", "Ferramentas manuais de marcenaria", "Afiação de formões e plainas",
+            "Plainas manuais", "Encaixes de marcenaria", "Madeiras brasileiras",
+            "Secagem e armazenamento de madeira", "Acabamento de madeira", "Serra de fita",
+            "Oficina de marcenaria", "História do mobiliário", "Design de móveis"]
+ROBOTS = "index, follow, max-image-preview:large"
+FEED = "feed.xml"
+IGNORAR = re.compile(r"^(404\.html|google[0-9a-f]+\.html)$")
+BR = timezone(timedelta(hours=-3))
+
+# Títulos acima de ~60 caracteres são cortados no Google; descrições boas ficam
+# entre ~110 e 160. Estes ajustes valem para o <title>/og:title e para a
+# description/og:description e o resumo dos dados estruturados.
+TITULOS = {
+    "artigo-joaquim-tenreiro-leveza-da-madeira.html": "Joaquim Tenreiro: a leveza que reinventou o móvel brasileiro",
+    "artigo-sergio-rodrigues-conforto-e-madeira.html": "Sérgio Rodrigues: a madeira e o jeito brasileiro de sentar",
+    "secao-maquinas.html": "Máquinas de marcenaria e serra de fita | Serras & Formas",
+    "artigo-dos-shakers-a-nakashima.html": "Dos Shakers a Nakashima: a evolução da marcenaria americana",
+}
+DESCRICOES = {
+    "artigo-como-lixar-acabamento-quatro-escolas.html": "Para verniz, laca ou goma-laca, o guia sugere parar entre os grãos 180 e 240 na madeira crua. Teste o acabamento num retalho da mesma madeira.",
+    "artigo-dos-shakers-a-nakashima.html": "Dos Shakers a George Nakashima: a evolução da marcenaria americana vista pela madeira, pelos encaixes e pela relação entre a mão e a máquina.",
+    "artigo-sergio-rodrigues-conforto-e-madeira.html": "Da Oca à poltrona Mole: a madeira maciça, o couro e a palhinha no mobiliário de Sérgio Rodrigues e o conforto à brasileira.",
+    "artigo-lina-bo-bardi-beleza-do-essencial.html": "As cadeiras Girafa e Frei Egídio e o mobiliário de uso coletivo do Sesc Pompeia na obra de Lina Bo Bardi.",
+}
+
+E = lambda s: html.escape(s, quote=True)
+U = html.unescape
+ATTR = re.compile(r'([\w:-]+)\s*=\s*"([^"]*)"')
+META = re.compile(r"<meta\b[^>]*>", re.I)
+LD = re.compile(r'<script type="application/ld\+json"([^>]*)>(.*?)</script>', re.S)
+
+
+def cabeca(s):
+    i = s.find("</head>")
+    return s[:i] if i >= 0 else ""
+
+
+def ler_meta(s, chave):
+    for m in META.finditer(cabeca(s)):
+        a = dict(ATTR.findall(m[0]))
+        if a.get("name") == chave or a.get("property") == chave:
+            return U(a.get("content", ""))
+    return None
+
+
+def por_meta(s, chave, valor, tipo="name"):
+    """Atualiza o content de todas as metas com essa chave ou cria uma antes de </head>."""
+    fim = s.find("</head>")
+    if fim < 0:
+        return s
+    head, resto = s[:fim], s[fim:]
+    achou = [False]
+
+    def troca(m):
+        a = dict(ATTR.findall(m[0]))
+        if a.get("name") != chave and a.get("property") != chave:
+            return m[0]
+        achou[0] = True
+        return re.sub(r'content="[^"]*"', lambda _: 'content="' + E(valor) + '"', m[0], count=1)
+
+    head = META.sub(troca, head)
+    if not achou[0]:
+        head += f'<meta {tipo}="{chave}" content="{E(valor)}">\n'
+    return head + resto
+
+
+def script(d, ident=""):
+    attr = f' id="{ident}"' if ident else ""
+    return f'<script type="application/ld+json"{attr}>' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def blocos(s):
+    out = []
+    for m in LD.finditer(s):
+        try:
+            out.append((m, json.loads(m[2])))
+        except ValueError:
+            pass
+    return out
+
+
+def tipo(d):
+    t = d.get("@type") if isinstance(d, dict) else None
+    return t if isinstance(t, str) else (t[0] if t else None)
+
+
+def texto(fragmento):
+    return re.sub(r"\s+", " ", U(re.sub(r"<[^>]+>", " ", fragmento))).strip()
+
+
+def curto(t, n=150):
+    if len(t) <= n:
+        return t
+    t = t[:n].rsplit(" ", 1)[0]
+    return t.rstrip(",;:—– ") + "…"
+
+
+def alt_legenda(cap):
+    cap = re.sub(r'<span class="(?:credito|fig-n)"[^>]*>.*?</span>', " ", cap, flags=re.S)
+    t = texto(cap)
+    t = re.sub(r"^FIG\.\s*\d+\s*[—–-]\s*", "", t)
+    partes = [p.strip() for p in t.split(" · ") if p.strip()]
+    if not partes:
+        return ""
+    t = partes[0] if len(partes[0]) >= 12 or len(partes) == 1 else partes[0] + ", " + partes[1]
+    return curto(t)
+
+
+def preencher_alt(s):
+    """Fotos com alt vazio recebem a legenda: <figure> com <figcaption> e as placas da edição impressa."""
+    def placa(m):
+        alt = alt_legenda(m[3])
+        return m[0] if not alt else m[1] + '<img alt="' + E(alt) + '"' + m[2] + ">" + "<div>" + m[3] + "</div>"
+    s = re.sub(r'(<div class="placa">)<img alt=""([^>]*)><div>(.*?)</div>', placa, s, flags=re.S)
+
+    def figura(m):
+        f = m[0]
+        cap = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", f, re.S)
+        if not cap:
+            return f
+        alt = alt_legenda(cap[1])
+        if not alt:
+            return f
+
+        def img(i):
+            t = i[0]
+            if "sf-mini" in t or not re.search(r'\salt=""', t):
+                return t
+            return re.sub(r'\salt=""', ' alt="' + E(alt) + '"', t, count=1)
+        return re.sub(r"<img\b[^>]*>", img, f)
+    return re.sub(r"<figure\b.*?</figure>", figura, s, flags=re.S)
+
+
+def ajustar_titulo(s, titulo):
+    s = re.sub(r"<title>.*?</title>", lambda _: "<title>" + E(titulo) + "</title>", s, count=1, flags=re.S)
+    return por_meta(s, "og:title", titulo, "property")
+
+
+def ajustar_descricao(s, desc):
+    s = por_meta(s, "description", desc)
+    return por_meta(s, "og:description", desc, "property")
+
+
+def pessoa():
+    return {"@type": "Person", "@id": PESSOA_ID, "name": AUTOR, "url": DOM + SOBRE}
+
+
+def editora():
+    return {"@type": "Organization", "@id": EDITORA_ID, "name": NOME, "url": DOM,
+            "logo": {"@type": "ImageObject", "url": LOGO_PEQ}}
+
+
+def secao_da_pagina(s, secoes):
+    """Seção pelo BreadcrumbList; sem ele, pelo primeiro link para uma página de seção."""
+    for _, d in blocos(s):
+        if tipo(d) == "BreadcrumbList":
+            for it in d.get("itemListElement", []):
+                url = it.get("item", "")
+                if "/secao-" in url:
+                    return url[len(DOM):]
+    m = re.search(r'href="(secao-[a-z-]+\.html)"', s.split("</head>", 1)[-1])
+    return m[1] if m and m[1] in secoes else None
+
+
+def ajustar_pagina(nome, s, secoes):
+    if "</head>" not in s:
+        return s, None
+    url = DOM + ("" if nome == "index.html" else nome)
+    if nome in TITULOS:
+        s = ajustar_titulo(s, TITULOS[nome])
+    elif nome.startswith("artigo-") and "<title>" in s:
+        # Título longo de artigo: o Google já mostra o nome do site, então o sufixo sai.
+        atual = texto(re.search(r"<title>(.*?)</title>", s, re.S)[1])
+        sufixo = " | " + NOME
+        if len(atual) > 62 and atual.endswith(sufixo):
+            s = re.sub(r"<title>.*?</title>", lambda _: "<title>" + E(atual[:-len(sufixo)]) + "</title>", s, count=1, flags=re.S)
+    if nome in DESCRICOES:
+        s = ajustar_descricao(s, DESCRICOES[nome])
+
+    robots = ler_meta(s, "robots")
+    if robots is None:
+        s = por_meta(s, "robots", ROBOTS)
+        robots = ROBOTS
+    indexavel = "noindex" not in robots
+    desc = ler_meta(s, "description") or ""
+    titulo = texto(re.search(r"<title>(.*?)</title>", s, re.S)[1]) if "<title>" in s else NOME
+
+    # Open Graph e Twitter mínimos
+    if indexavel:
+        for chave, valor in (("og:site_name", NOME), ("og:locale", "pt_BR"), ("og:url", url),
+                             ("og:title", titulo), ("og:description", desc)):
+            if ler_meta(s, chave) is None and valor:
+                s = por_meta(s, chave, valor, "property")
+        if ler_meta(s, "twitter:card") is None:
+            s = por_meta(s, "twitter:card", "summary_large_image")
+        if "application/rss+xml" not in cabeca(s):
+            s = s.replace("</head>", f'<link rel="alternate" type="application/rss+xml" title="{E(NOME)} — artigos novos" href="{FEED}">\n</head>', 1)
+
+    # Dados estruturados
+    info = None
+    secao = secao_da_pagina(s, secoes) if nome.startswith("artigo-") else None
+    tem_trilha = False
+    for m, d in reversed(blocos(s)):
+        t = tipo(d)
+        novo = d
+        if t == "BreadcrumbList":
+            tem_trilha = True
+        if t in ("Article", "BlogPosting", "NewsArticle"):
+            novo = dict(d)
+            novo["author"] = pessoa()
+            novo.setdefault("publisher", editora())
+            novo["isPartOf"] = {"@id": SITE_ID}
+            novo["mainEntityOfPage"] = url
+            novo.setdefault("url", url)
+            novo.setdefault("inLanguage", "pt-BR")
+            if desc:
+                novo["description"] = desc
+            pub = novo.get("datePublished") or ler_meta(s, "article:published_time") or ""
+            mod = max(x for x in (novo.get("dateModified") or "", ler_meta(s, "article:modified_time") or "", pub) if x is not None)
+            if pub:
+                novo["datePublished"] = pub
+            if mod:
+                novo["dateModified"] = mod
+            if secao and secoes.get(secao):
+                novo.setdefault("articleSection", secoes[secao]["nome"])
+            info = {"url": url, "titulo": novo.get("headline") or titulo, "desc": desc, "pub": pub, "mod": mod,
+                    "secao": secao, "imagem": ler_meta(s, "og:image")}
+        if t == "WebSite":
+            novo = dict(d)
+            novo.setdefault("@id", SITE_ID)
+            novo.setdefault("alternateName", "Serras e Formas")
+            novo.setdefault("inLanguage", "pt-BR")
+        if novo is not d:
+            s = s[:m.start()] + script(novo, re.search(r'id="([^"]+)"', m[1])[1] if 'id="' in m[1] else "") + s[m.end():]
+
+    if info:
+        if info["mod"]:
+            s = por_meta(s, "article:modified_time", info["mod"], "property")
+        if info["pub"] and ler_meta(s, "article:published_time") is None:
+            s = por_meta(s, "article:published_time", info["pub"], "property")
+        if not tem_trilha:
+            itens = [{"@type": "ListItem", "position": 1, "name": "Biblioteca", "item": DOM + "biblioteca.html"}]
+            if secao and secoes.get(secao):
+                itens.append({"@type": "ListItem", "position": 2, "name": secoes[secao]["nome"], "item": DOM + secao})
+            itens.append({"@type": "ListItem", "position": len(itens) + 1, "name": info["titulo"], "item": url})
+            trilha = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": itens}
+            s = s.replace("</head>", script(trilha, "sf-trilha") + "\n</head>", 1)
+
+    # Editora e autor descritos por completo na página inicial e na do autor
+    if nome in ("index.html", SOBRE):
+        grafo = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Organization", "@id": EDITORA_ID, "name": NOME, "alternateName": "Serras e Formas",
+             "url": DOM, "logo": {"@type": "ImageObject", "url": LOGO, "width": 1200, "height": 1200},
+             "description": DESCR_SITE, "founder": {"@id": PESSOA_ID},
+             "foundingLocation": {"@type": "Place", "name": LOCAL}, "knowsLanguage": "pt-BR"},
+            {"@type": "Person", "@id": PESSOA_ID, "name": AUTOR, "url": DOM + SOBRE,
+             "description": "Aprendiz de marcenaria desde janeiro de 2020 e autor do Serras & Formas, em Petrópolis, RJ.",
+             "homeLocation": {"@type": "Place", "name": LOCAL}, "knowsAbout": ASSUNTOS},
+        ]}
+        novo = script(grafo, "sf-entidades")
+        if 'id="sf-entidades"' in s:
+            s = re.sub(r'<script type="application/ld\+json" id="sf-entidades">.*?</script>', lambda _: novo, s, flags=re.S)
+        else:
+            s = s.replace("</head>", novo + "\n</head>", 1)
+
+    s = preencher_alt(s)
+    return s, info
+
+
+def ler_secoes(root, mapa):
+    secoes = {}
+    for loc in re.findall(r"<loc>(.*?)</loc>", mapa):
+        p = loc[len(DOM):]
+        if p.startswith("secao-") and (root / p).exists():
+            s = (root / p).read_text(encoding="utf8")
+            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+            secoes[p] = {"nome": texto(h1[1]) if h1 else p, "desc": ler_meta(s, "description") or ""}
+    return secoes
+
+
+def rfc822(d):
+    a, m, dd = (int(x) for x in d[:10].split("-"))
+    return format_datetime(datetime(a, m, dd, 12, 0, tzinfo=BR))
+
+
+def gerar_feed(root, artigos):
+    itens = sorted((a for a in artigos if a["pub"]), key=lambda a: (a["pub"], a["url"]), reverse=True)
+    ultimo = max((a["mod"] or a["pub"] for a in itens), default=str(date.today()))
+    partes = []
+    for a in itens:
+        extra = ""
+        img = a.get("imagem") or ""
+        if img.startswith(DOM):
+            arq = root / img[len(DOM):]
+            if arq.exists():
+                ext = arq.suffix.lower().lstrip(".")
+                mime = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "svg": "image/svg+xml"}.get(ext, "image/" + ext)
+                extra = f'\n      <enclosure url="{xesc(img)}" length="{arq.stat().st_size}" type="{mime}"/>'
+        cat = f"\n      <category>{xesc(a['secao_nome'])}</category>" if a.get("secao_nome") else ""
+        partes.append(f"""    <item>
+      <title>{xesc(a['titulo'])}</title>
+      <link>{xesc(a['url'])}</link>
+      <guid isPermaLink="true">{xesc(a['url'])}</guid>
+      <pubDate>{rfc822(a['pub'])}</pubDate>
+      <dc:creator>{xesc(AUTOR)}</dc:creator>{cat}
+      <description>{xesc(a['desc'])}</description>{extra}
+    </item>""")
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{xesc(NOME)}</title>
+    <link>{DOM}</link>
+    <atom:link href="{DOM}{FEED}" rel="self" type="application/rss+xml"/>
+    <description>{xesc(DESCR_SITE)}</description>
+    <language>pt-BR</language>
+    <lastBuildDate>{rfc822(ultimo)}</lastBuildDate>
+    <image>
+      <url>{LOGO_PEQ}</url>
+      <title>{xesc(NOME)}</title>
+      <link>{DOM}</link>
+    </image>
+{chr(10).join(partes)}
+  </channel>
+</rss>
+"""
+    (root / FEED).write_text(xml, encoding="utf8")
+
+
+def gerar_llms(root, artigos, secoes, paginas):
+    def item(url, t, d):
+        return f"- [{t}]({url})" + (f": {d}" if d else "")
+
+    def pag(p):
+        s = paginas.get(p)
+        if not s:
+            return None
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        t = texto(h1[1]) if h1 else texto(re.search(r"<title>(.*?)</title>", s, re.S)[1])
+        return item(DOM + ("" if p == "index.html" else p), t, ler_meta(s, "description") or "")
+
+    linhas = [f"# {NOME}", "",
+              f"> Biblioteca brasileira de marcenaria em português, escrita por {AUTOR}, aprendiz de marcenaria "
+              "desde 2020, a partir da sua oficina em Petrópolis (RJ). Ferramentas manuais, afiação, máquinas, "
+              "encaixes, madeiras, acabamento, projetos e história do mobiliário.", "",
+              "Site independente e sem fins comerciais. Cada artigo traz, no final, as fontes consultadas "
+              "e os créditos das imagens. Ao citar um texto, indique o título do artigo e o endereço da página.", "",
+              "## Comece por aqui", ""]
+    for p in ("marcenaria-para-iniciantes.html", "guia-de-plainas.html", "biblioteca.html", "artigo-glossario-portugues-ingles.html", SOBRE):
+        l = pag(p)
+        if l:
+            linhas.append(l)
+    por_secao = {}
+    for a in artigos:
+        por_secao.setdefault(a["secao"] if a["secao"] in secoes else None, []).append(a)
+    for p, info in secoes.items():
+        lst = por_secao.get(p)
+        if not lst:
+            continue
+        linhas += ["", f"## {info['nome']}", ""]
+        if info["desc"]:
+            linhas += [f"Seção: [{info['nome']}]({DOM}{p}). {info['desc']}", ""]
+        for a in sorted(lst, key=lambda a: a["titulo"].lower()):
+            linhas.append(item(a["url"], a["titulo"], a["desc"]))
+    if por_secao.get(None):
+        linhas += ["", "## Outros artigos", ""]
+        for a in sorted(por_secao[None], key=lambda a: a["titulo"].lower()):
+            linhas.append(item(a["url"], a["titulo"], a["desc"]))
+    linhas += ["", "## Optional", ""]
+    for p in ("escolas.html", "referencias.html", "fabricantes.html", "galeria.html", "mapa-do-site.html", "contato.html"):
+        l = pag(p)
+        if l:
+            linhas.append(l)
+    linhas += ["", f"Mapa completo das páginas: {DOM}sitemap.xml · Artigos novos (RSS): {DOM}{FEED}", ""]
+    (root / "llms.txt").write_text("\n".join(linhas), encoding="utf8")
+
+
+def gerar_robots(root):
+    (root / "robots.txt").write_text(
+        "# Serras & Formas\n"
+        "# Buscadores e assistentes de IA podem ler todo o conteúdo público do site.\n"
+        "User-agent: *\n"
+        "Allow: /\n\n"
+        f"Sitemap: {DOM}sitemap.xml\n"
+        f"Sitemap: {DOM}{FEED}\n", encoding="utf8")
+
+
+def atualizar_sitemap(root, mapa, artigos):
+    mod = {a["url"]: a["mod"] for a in artigos if a["mod"]}
+
+    def troca(m):
+        loc, atual = m[1], m[2]
+        nova = max(atual or "", mod.get(loc, ""))
+        return m[0] if not nova or nova == atual else m[0].replace(
+            f"<lastmod>{atual}</lastmod>", f"<lastmod>{nova}</lastmod>") if atual else m[0].replace(
+            "</loc>", f"</loc>\n    <lastmod>{nova}</lastmod>", 1)
+    novo = re.sub(r"<url>\s*<loc>([^<]+)</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?", troca, mapa)
+    if novo != mapa:
+        (root / "sitemap.xml").write_text(novo, encoding="utf8")
+
+
+def aplicar(root="."):
+    root = Path(root)
+    mapa = (root / "sitemap.xml").read_text(encoding="utf8")
+    secoes = ler_secoes(root, mapa)
+    artigos, paginas, mudou = [], {}, 0
+    for arq in sorted(root.glob("*.html")):
+        if IGNORAR.match(arq.name):
+            continue
+        s = arq.read_text(encoding="utf8")
+        novo, info = ajustar_pagina(arq.name, s, secoes)
+        paginas[arq.name] = novo
+        if novo != s:
+            arq.write_text(novo, encoding="utf8")
+            mudou += 1
+        if info and arq.name.startswith("artigo-"):
+            info["secao_nome"] = secoes.get(info["secao"], {}).get("nome")
+            artigos.append(info)
+    atualizar_sitemap(root, mapa, artigos)
+    gerar_feed(root, artigos)
+    gerar_llms(root, artigos, secoes, paginas)
+    gerar_robots(root)
+    print(f"seo: {mudou} página(s) ajustada(s), {len(artigos)} artigos no feed e no llms.txt")
+
+
+if __name__ == "__main__":
+    aplicar(sys.argv[1] if len(sys.argv) > 1 else ".")

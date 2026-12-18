@@ -1,4 +1,7 @@
+# Serras & Formas
+# Buscadores e assistentes de IA podem ler todo o conteúdo público do site.
 User-agent: *
 Allow: /
 
 Sitemap: https://www.serraseformas.com.br/sitemap.xml
+Sitemap: https://www.serraseformas.com.br/feed.xml

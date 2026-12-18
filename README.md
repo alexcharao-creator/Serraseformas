@@ -1,5 +1,7 @@
 # Serras & Formas
 
+**Site:** [www.serraseformas.com.br](https://www.serraseformas.com.br/) · [Biblioteca de artigos](https://www.serraseformas.com.br/biblioteca.html) · [Marcenaria para iniciantes](https://www.serraseformas.com.br/marcenaria-para-iniciantes.html)
+
 Biblioteca de marcenaria em língua portuguesa. Site estático (HTML, CSS e um pouco de JavaScript), publicado na hospedagem de Rodrigo Sampaio a partir deste repositório: cada push no ramo `main` dispara o workflow "Publicar no servidor (FTP)" (`.github/workflows/publicar-ftp.yml`), que envia o site por FTP e o coloca no ar automaticamente.
 
 ## Como publicar um artigo novo
@@ -61,6 +63,18 @@ Outros arquivos em `_fonte/`:
 - `gerar.py`: monta todas as páginas.
 Referências por país ficam em `_fonte/referencias.json`.
 A pasta `_fonte/` não é servida ao público (`.htaccess`).
+
+## SEO, GEO e AEO (dez/2026)
+
+`_fonte/seo.py` faz a revisão final de busca em todas as páginas prontas. Roda sozinho no fim do `gerar.py` e outra vez no GitHub Actions, antes do FTP, então também alcança páginas feitas ou editadas à mão. Pode rodar quantas vezes quiser (`python3 _fonte/seo.py .`): o resultado não muda.
+
+- Completa metadados que faltam (robots, Open Graph, Twitter, datas do artigo) e padroniza os dados estruturados (autor, editora, site, datas e trilha de navegação).
+- Corrige títulos e descrições fora do tamanho ideal pelas listas `TITULOS` e `DESCRICOES` (título até ~60 caracteres; descrição entre ~110 e 160).
+- Preenche o texto alternativo vazio das fotos com a legenda.
+- Gera `feed.xml` (RSS dos artigos), `llms.txt` (mapa do site para assistentes de IA) e `robots.txt`.
+- `.htaccess` na raiz: leva `serraseformas.com.br` e `http://` para `https://www.serraseformas.com.br/` (301) e usa a `404.html`.
+
+Ao criar uma página à mão, inclua ao menos `<title>`, `<meta name="description">`, `<link rel="canonical">` e um JSON-LD `Article` com `headline`, `datePublished` e `image`; o resto o `seo.py` completa.
 
 ## Contato e teste local
 

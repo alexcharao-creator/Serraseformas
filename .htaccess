@@ -1,0 +1,25 @@
+# Serras & Formas — regras do servidor (Apache ou LiteSpeed)
+# Enviado por FTP junto com o site. Cada bloco só vale se o módulo existir.
+
+# Página de erro própria, com status 404 de verdade.
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Um endereço só para o Google e o Bing: tudo vai para https://www.
+# (a validação dos certificados em /.well-known/ fica de fora).
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^serraseformas\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://www.serraseformas.com.br/$1 [R=301,L]
+
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://www.serraseformas.com.br/$1 [R=301,L]
+</IfModule>
+
+# Acentos corretos no llms.txt e nos demais arquivos de texto.
+<IfModule mod_mime.c>
+AddCharset utf-8 .html .txt .xml .json .css .js
+</IfModule>

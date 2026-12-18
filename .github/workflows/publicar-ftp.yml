@@ -21,6 +21,11 @@ jobs:
         run: |
           python3 -m pip install --only-binary=:all: 'Pillow>=11.3,<14' || echo "::warning::Usando imagens originais se Pillow estiver indisponível"
           python3 .github/miniaturas.py
+      - name: Revisão de SEO (metadados, feed.xml, llms.txt e robots.txt)
+        # Alcança também páginas montadas ou editadas à mão. Se falhar, o site
+        # é publicado assim mesmo, com as páginas como estão no repositório.
+        continue-on-error: true
+        run: python3 _fonte/seo.py .
       - name: Enviar arquivos por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

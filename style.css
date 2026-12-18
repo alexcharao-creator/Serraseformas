@@ -413,6 +413,13 @@ h3.fab-cat{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:upp
 .ini-card .foto-ausente{height:auto;aspect-ratio:3/2;margin-bottom:10px;padding:10px}.ini-guia .foto-ausente{height:auto;aspect-ratio:3/2;margin-bottom:13px;padding:10px}
 .ini-card .eyebrow{margin-bottom:4px}
 .ini-card h3{font-size:24px;line-height:1.12}
+/* Novos no acervo: preservar o enquadramento e evitar espaços excessivos em colunas estreitas. */
+.ini-novos .ini-card{container-type:inline-size}
+.ini-novos .ini-card :is(img,.foto-ausente){outline:1px solid #d6bc99;outline-offset:-1px}
+.ini-novos .ini-card h3{text-align:justify;text-align-last:start;text-wrap:pretty;hyphens:auto;hyphenate-limit-chars:8 4 4}
+@container (max-width:319px){
+ .ini-novos .ini-card h3{text-align:start;text-wrap:balance;hyphens:manual}
+}
 .ini-card a:hover h3,.ini-guia a:hover h3{text-decoration:underline;text-decoration-color:var(--carvalho);text-underline-offset:4px;text-decoration-thickness:1px}
 
 .ini-baixo{border-top:1px solid var(--areia);padding:42px 0 44px;margin-top:15px}

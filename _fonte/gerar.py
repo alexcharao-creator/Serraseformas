@@ -976,18 +976,27 @@ nf = sum(len(p["itens"]) for p in FAB)
 ORDEM_CAT = ["Grandes fabricantes", "Ferramentas manuais finas", "Artesãos", "Máquinas e serras de fita", "Ferramentas de corte para máquinas", "Chaves e ferramentas de aperto", "Marcas históricas", "Lojas"]
 from collections import Counter
 cc = Counter(it["cat"] for p in FAB for it in p["itens"])
+# presença no Brasil (campo "br"): nac = fabricante brasileiro, loja = loja brasileira,
+# vende = estrangeira à venda no Brasil (fábrica, filial ou lojas brasileiras), ext = compra no exterior
+PRESENCA = {"nac": "Fabricante brasileiro", "loja": "Loja brasileira", "vende": "Estrangeira, vende no Brasil", "ext": "Compra no exterior"}
+cp = Counter(it.get("br", "ext") for p in FAB for it in p["itens"])
 def cartao_fab(it):
-    miolo = f'<span class="tipo">{e(it["local"])}</span><strong>{e(it["n"])}</strong><p>{it["d"]}</p><em>{e(it["faz"])}</em>'
-    return f'<a href="{e(it["u"])}" target="_blank" rel="noopener">{miolo}</a>' if it.get("u") else f'<div class="sem-link">{miolo}</div>'
+    br = it.get("br", "ext")
+    titulo = f' title="{e(it["br_nota"])}"' if it.get("br_nota") else ""
+    selo = f'<span class="presenca p-{br}"{titulo}>{PRESENCA[br]}{(" · " + e(it["br_nota"])) if it.get("br_nota") else ""}</span>'
+    miolo = f'<span class="tipo">{e(it["local"])}</span><strong>{e(it["n"])}</strong><p>{it["d"]}</p><em>{e(it["faz"])}</em>{selo}'
+    return f'<a href="{e(it["u"])}" target="_blank" rel="noopener" data-p="{br}">{miolo}</a>' if it.get("u") else f'<div class="sem-link" data-p="{br}">{miolo}</div>'
 fab = f"""<div class="wrap"><div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / <a href="referencias.html">Referências</a> / Fabricantes</div><h1>Fabricantes e lojas de marcenaria pelo mundo</h1>
 <p>Por trás de cada boa ferramenta há uma mão que temperou o aço, afiou o fio e ajustou a sola. Este guia reúne {nf} marcas de {len(FAB)} países: do artesão paraibano que faz uma plaina por vez às fábricas que abastecem o mundo, das serras de fita de ferro fundido aos serrotes japoneses de puxar.</p></div>
 <div class="guia-fab">
 <p>A marcenaria brasileira sempre conviveu com dois mundos. De um lado, as ferramentas de loja de ferragens, fáceis de achar e às vezes boas. Do outro, as marcas que a gente só conhecia por revista estrangeira e que hoje chegam por importação. Entre os dois, há uma história nacional que vale lembrar: a Invicta, de Limeira, já foi a maior fabricante de máquinas para madeira da América do Sul, e suas serras de fita de ferro fundido ainda trabalham em muita marcenaria do interior.</p>
 <p><strong>Como ler este guia.</strong> As marcas estão separadas por país e, dentro de cada país, por tipo: <em>grandes fabricantes</em> de ferramentas elétricas e de uso geral; <em>ferramentas manuais finas</em> (plainas, formões, serrotes, instrumentos de marcação e pedras de afiar); <em>artesãos</em>; <em>máquinas e serras de fita</em>; <em>ferramentas de corte para máquinas</em> (discos, fresas e facas); <em>chaves e ferramentas de aperto</em>; <em>marcas históricas</em>, que já não existem ou mudaram de dono mas seguem vivas no mercado de usados; e <em>lojas</em>. Cada cartão leva ao site oficial quando há um.</p>
 <p><strong>Para quem está começando.</strong> Não é preciso comprar o topo de linha. Um jogo de formões Narex, uma plaina Stanley antiga bem regulada, um serrote japonês de lâmina trocável e uma boa pedra de afiar fazem quase tudo. As marcas caras pagam a si mesmas no conforto e no acabamento, não na possibilidade de fazer um bom móvel.</p>
+<p><strong>Onde comprar.</strong> Cada cartão diz também se a marca é <em>brasileira</em>, se é <em>estrangeira e vende no Brasil</em> (com fábrica, filial ou venda em lojas brasileiras) ou se, por enquanto, só se compra <em>no exterior</em>, por importação. Use os botões abaixo para ver só um desses grupos.</p>
 <p class="guia-tipos">""" + " · ".join(f"{c}: {cc[c]}" for c in ORDEM_CAT if cc[c]) + """</p>
-<p class="guia-nota">Este guia é independente: nenhuma marca pagou para aparecer, e não há links de afiliado. Informações conferidas em dezembro de 2026; preços e linhas mudam, então confirme no site de cada fabricante.</p>
+<p class="guia-nota">Este guia é independente: nenhuma marca pagou para aparecer, e não há links de afiliado. Informações conferidas em dezembro de 2026; preços, linhas e distribuidores mudam, então confirme no site de cada fabricante. "Compra no exterior" quer dizer que não encontramos fábrica, filial ou venda regular em lojas brasileiras: se a sua marca já vende aqui, avise e corrigimos.</p>
 </div>"""
+fab += '<div class="chips fab-filtro" role="group" aria-label="Filtrar por presença no Brasil"><button type="button" data-p="" aria-pressed="true">Todas (' + str(nf) + ')</button>' + "".join(f'<button type="button" data-p="{k}" aria-pressed="false">{({"nac": "Fabricantes brasileiros", "loja": "Lojas brasileiras", "vende": "Estrangeiras que vendem no Brasil", "ext": "Só no exterior"})[k]} ({cp[k]})</button>' for k in ("nac", "vende", "ext", "loja") if cp[k]) + '</div>'
 fab += '<div class="paises claro" style="margin-bottom:12px">' + "".join(f'<a href="#{p["id"]}">{p["pais"]}</a>' for p in FAB) + '<a href="#para-fabricantes">Para fabricantes e lojas</a></div>'
 for p in FAB:
     fab += f'<section class="ref-cat" id="{p["id"]}"><h2>{p["pais"]} <small>{len(p["itens"])} marcas</small></h2>'
@@ -999,8 +1008,30 @@ for p in FAB:
 fab += """<section class="ref-cat para-fab" id="para-fabricantes"><h2>Para fabricantes e lojas</h2>
 <p>Sua marca está aqui porque faz ou vende ferramentas que merecem ser conhecidas por quem trabalha madeira em português. Se algum dado estiver desatualizado, se faltar uma linha de produtos ou se você quiser indicar uma marca que ficou de fora, a correção é bem-vinda.</p>
 <p>O Serras & Formas é uma biblioteca independente e sem fins comerciais: os textos falam de técnica, história e experiência de bancada, e citam ferramentas quando elas fazem parte da explicação. Fabricantes que queiram enviar fotos, catálogos, a história da empresa ou ferramentas para avaliação honesta podem entrar em contato. As avaliações seguem a mesma regra dos artigos: o que funciona e o que não funciona.</p>
+<p><strong>Apoio e patrocínio.</strong> Marcas e lojas que queiram ajudar a manter a biblioteca no ar podem apoiar o site com um patrocínio mensal. O patrocínio aparece sempre identificado como tal e não compra nem muda o que os artigos dizem: a avaliação continua honesta, com o que funciona e o que não funciona.</p>
 <p><a href="contato.html">Entre em contato pelo formulário, e-mail ou WhatsApp →</a></p>
-</section></div>"""
+</section></div>
+<style>
+.presenca{display:inline-block;margin-top:8px;font:500 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.02em;padding:3px 8px;border:1px solid #C6A477;border-radius:2px;color:#806044;background:#FCFBF7}
+.presenca.p-nac,.presenca.p-loja{border-color:#806044}
+.presenca.p-vende{background:#E7D8BF;color:#292923}
+.presenca.p-ext{border-style:dashed}
+.fab-filtro{margin:18px 0 10px}
+.pg-lista .ref-cat[hidden],.pg-lista .ref-cat [hidden]{display:none!important}
+</style>
+<script>
+{
+const ch = document.querySelector(".fab-filtro");
+if (ch) ch.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const p = b.dataset.p;
+  ch.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".ref-cat .refs > [data-p]").forEach(c => { c.hidden = !!p && c.dataset.p !== p; });
+  document.querySelectorAll(".ref-cat .refs").forEach(r => { const vazio = ![...r.children].some(c => !c.hidden); r.hidden = vazio; const h = r.previousElementSibling; if (h && h.classList.contains("fab-cat")) h.hidden = vazio; });
+  document.querySelectorAll(".ref-cat[id]:not(#para-fabricantes)").forEach(s => { s.hidden = ![...s.querySelectorAll(".refs")].some(r => !r.hidden); });
+});
+}
+</script>"""
 w("fabricantes.html", pagina("fabricantes.html", "Fabricantes e lojas de marcenaria pelo mundo — Serras & Formas",
   f"Guia com {nf} fabricantes e lojas de marcenaria do Brasil e do mundo: plainas, formões, serrotes japoneses, serras de fita, máquinas e chaves.", fab, "referencias", classe="pg-lista"))
 

@@ -62,6 +62,13 @@ Outros arquivos em `_fonte/`:
 - `pautas.json`: os próximos artigos ("Em preparação"). Quando um deles for publicado, retire-o daqui.
 - `gerar.py`: monta todas as páginas.
 Referências por país ficam em `_fonte/referencias.json`.
+- `fabricantes.json`: cada marca tem `br` (presença no Brasil): `nac` fabricante brasileiro, `loja` loja brasileira, `vende` estrangeira à venda no Brasil (com `br_nota`: fábrica, filial ou lojas, conferido em 18/12/2026), `ext` compra no exterior. A página de fabricantes mostra o selo e os botões de filtro.
+
+**Atenção (dez/2026):** vários perfis de design (Lina Bo Bardi, Tenreiro, Zalszupin, Sergio Rodrigues, Jean Gillon, Anna Maria Niemeyer, Bernardo Figueiredo, Dos Shakers a Nakashima, jacarandá-da-bahia) foram feitos direto em HTML e não estão em `artigos.json`. Rodar `gerar.py` inteiro refaz Biblioteca, seções e página inicial sem eles. Até esses perfis entrarem no `artigos.json`, mude essas páginas com scripts pontuais (a página de fabricantes pode ser refeita só pelo trecho `# ---- fabricantes ----`).
+
+**Biblioteca:** os itens levam `data-s` (seção) e, nos artigos de design, `data-d` (`design-br` ou `design-ext`), usados pelos botões "Designers brasileiros" e "Designers estrangeiros". Designer brasileiro = quem construiu a obra no Brasil, inclusive os imigrantes (Lina, Tenreiro, Zalszupin, Gillon).
+
+**Calendário (regra de 18/12/2026):** depois da série de designers brasileiros, alternar os temas: um artigo de design nunca vem logo depois de outro de design. Exemplo de sequência: design → técnica → ferramenta → design → encaixe → máquina (serra de fita). Continua valendo: datas só em segunda, quarta ou sexta, e nunca dois artigos no mesmo dia.
 A pasta `_fonte/` não é servida ao público (`.htaccess`).
 
 ## SEO, GEO e AEO (dez/2026)

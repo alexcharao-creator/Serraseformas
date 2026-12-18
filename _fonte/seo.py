@@ -63,6 +63,44 @@ DESCRICOES = {
     "artigo-lina-bo-bardi-beleza-do-essencial.html": "As cadeiras Girafa e Frei Egídio e o mobiliário de uso coletivo do Sesc Pompeia na obra de Lina Bo Bardi.",
 }
 
+# Resposta rápida no topo do artigo (AEO): uma pergunta e a resposta em 2 ou 3
+# frases, tiradas do próprio texto. Só entra se a página ainda não tiver uma.
+RESPOSTAS = {
+    "artigo-anna-maria-niemeyer-os-interiores-dos-palacios-de-brasilia.html": (
+        "Quem mobiliou os palácios de Brasília?",
+        "Em boa parte, Anna Maria Niemeyer, filha de Oscar Niemeyer. Contratada pela Novacap em 1957, ela escolheu praticamente tudo o que entrou no Palácio da Alvorada, com o jacarandá como madeira principal, e trabalhou nos interiores do Planalto, do Congresso e do Supremo até 1973."),
+    "artigo-bernardo-figueiredo-o-carioca-que-mobiliou-o-itamaraty.html": (
+        "Quem foi Bernardo Figueiredo?",
+        "Arquiteto carioca (1934–2012) que, a convite do embaixador Wladimir Murtinho, desenhou em 1967 sofás, cadeiras e mesas para o Palácio Itamaraty, em Brasília. A peça mais conhecida é a cadeira dos Arcos, feita para o Salão de Banquetes de 120 pessoas. Sua linha Desenho Brasileiro valorizava o couro, a palhinha e o jacarandá."),
+    "artigo-jacaranda-da-bahia-dalbergia-nigra.html": (
+        "Por que o jacarandá-da-bahia é protegido?",
+        "A Dalbergia nigra, endêmica da Mata Atlântica, foi explorada por mais de 300 anos e quase não se regenera sozinha na floresta. Em 1992 entrou na lista brasileira de espécies ameaçadas e no Apêndice I da CITES, o grau mais alto de proteção no comércio internacional. O corte comercial está proibido."),
+    "artigo-jean-gillon-o-romeno-que-fez-a-jangada.html": (
+        "O que é a poltrona Jangada, de Jean Gillon?",
+        "É a peça mais famosa do designer romeno naturalizado brasileiro Jean Gillon, criada em 1968 depois de viagens pelo litoral. Sobre uma estrutura de madeira, o assento e o encosto se apoiam numa rede de corda, como a de pesca, e recebem almofadas de couro."),
+    "artigo-joaquim-tenreiro-leveza-da-madeira.html": (
+        "Por que os móveis de Joaquim Tenreiro parecem leves?",
+        "Tenreiro tirou a ornamentação, mas manteve o que aprendeu copiando móveis de época: a direção das fibras, a união escondida das peças e a espessura controlada. Na Poltrona Leve, há um espaço aberto sob o braço; nas cadeiras de palhinha, a trama deixa passar a luz."),
+    "artigo-jorge-zalszupin-madeira-moldada.html": (
+        "Como Jorge Zalszupin fazia as curvas da mesa Pétalas?",
+        "Com compensado moldado: lâminas finas são coladas sob pressão sobre um molde e conservam o perfil depois da colagem. Na Pétalas, módulos semelhantes dispostos em círculo fazem ao mesmo tempo o tampo e o pé, e a escolha das folhas de revestimento muda o desenho dos veios."),
+    "artigo-lina-bo-bardi-arte-de-sentar.html": (
+        "Como é a poltrona Bowl, de Lina Bo Bardi?",
+        "Desenhada em 1951, a Bowl tem duas partes: quatro pernas sustentam um aro metálico, e sobre ele repousa uma concha estofada em forma de meia esfera. A concha pode mudar de inclinação sobre o aro, então quem senta escolhe a própria postura. A Arper a reeditou em 2012 com o Instituto Bardi."),
+    "artigo-lina-bo-bardi-beleza-do-essencial.html": (
+        "O que é a cadeira Girafa?",
+        "É a cadeira que Lina Bo Bardi, Marcelo Ferraz e Marcelo Suzuki desenharam em 1986 para o restaurante da Casa do Benin, em Salvador. O assento circular repousa em três apoios, e um deles sobe pelas costas até uma travessa curta: esse encosto em T dá a silhueta e o nome à cadeira."),
+    "artigo-lina-bo-bardi-vida-e-historia.html": (
+        "Quem foi Lina Bo Bardi?",
+        "Arquiteta nascida em Roma em 1914, veio para o Brasil em 1946 com Pietro Maria Bardi. Em São Paulo, desenhou móveis no Studio de Arte Palma, lançou a revista Habitat em 1950 e viveu na Casa de Vidro; no MASP da Avenida Paulista, os cavaletes de vidro afastavam as pinturas das paredes. Morreu em 1992."),
+    "artigo-sergio-rodrigues-conforto-e-madeira.html": (
+        "O que é a poltrona Mole, de Sérgio Rodrigues?",
+        "Apresentada em 1957, a Mole tem uma armação de madeira grossa com correias de couro que formam uma base flexível; sobre elas, almofadas grandes se espalham além da estrutura. Em 1961, uma versão venceu o concurso internacional de mobiliário de Cantù, na Itália, onde foi produzida com o nome Sheriff."),
+    "artigo-dos-shakers-a-nakashima.html": (
+        "O que liga os Shakers, Stickley, os Greene e Nakashima?",
+        "A honestidade do material e a recusa de esconder como o móvel é feito. Os Shakers tiraram o excesso, Stickley assumiu a estrutura com espigas aparentes, os Greene e a oficina dos Hall refinaram o detalhe, e Nakashima deixou a borda natural e a chave borboleta guiarem o desenho."),
+}
+
 E = lambda s: html.escape(s, quote=True)
 U = html.unescape
 ATTR = re.compile(r'([\w:-]+)\s*=\s*"([^"]*)"')
@@ -302,6 +340,18 @@ def ajustar_pagina(nome, s, secoes):
             s = re.sub(r'<script type="application/ld\+json" id="sf-entidades">.*?</script>', lambda _: novo, s, flags=re.S)
         else:
             s = s.replace("</head>", novo + "\n</head>", 1)
+
+    if nome in RESPOSTAS and 'class="sf-resposta"' not in s:
+        q, r = RESPOSTAS[nome]
+        if '<div class="corpo">' in s:
+            caixa = f'<aside class="sf-resposta"><h2>{E(q)}</h2><p style="text-align:left;hyphens:manual">{E(r)}</p></aside>'
+            s = s.replace('<div class="corpo">', '<div class="corpo">' + caixa, 1)
+        else:
+            # Página montada à mão, sem o style.css do site: a caixa leva o próprio estilo.
+            caixa = (f'<aside class="sf-resposta" style="padding:16px 20px;border-left:3px solid #C6A477;'
+                     f'background:#F5F0E6;margin:22px 0;max-width:40em"><h2 style="margin:0 0 8px;font-size:24px;'
+                     f'line-height:1.2">{E(q)}</h2><p style="margin:0;font-size:19px;line-height:1.5">{E(r)}</p></aside>')
+            s = re.sub(r'(<p class="lede">.*?</p>)', lambda m: m[1] + caixa, s, count=1, flags=re.S)
 
     s = preencher_alt(s)
     return s, info

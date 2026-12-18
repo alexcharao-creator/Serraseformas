@@ -1125,27 +1125,32 @@
   <url>
     <loc>https://www.serraseformas.com.br/artigo-lina-bo-bardi-vida-e-historia.html</loc>
     <lastmod>2026-12-17</lastmod>
+      <image:image><image:loc>https://upload.wikimedia.org/wikipedia/commons/c/c1/Lina_Bo_Bardi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://upload.wikimedia.org/wikipedia/commons/0/0d/Cadeiras_Casa_de_Vidro%2C_Lina_Bo_Bardi.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-lina-bo-bardi-arte-de-sentar.html</loc>
     <lastmod>2026-12-17</lastmod>
+      <image:image><image:loc>https://upload.wikimedia.org/wikipedia/commons/0/0d/Cadeiras_Casa_de_Vidro%2C_Lina_Bo_Bardi.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-lina-bo-bardi-beleza-do-essencial.html</loc>
     <lastmod>2026-12-17</lastmod>
-  </url>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-sergio-rodrigues-conforto-e-madeira.html</loc>
     <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://www.serraseformas.com.br/media/sergio-rodrigues-conforto-e-madeira-capa.svg</image:loc></image:image>
-  </url>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-jorge-zalszupin-madeira-moldada.html</loc>
     <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://www.serraseformas.com.br/media/jorge-zalszupin-madeira-moldada-capa.svg</image:loc></image:image>
+      <image:image><image:loc>https://upload.wikimedia.org/wikipedia/commons/0/0f/Edificio_Mendes_Caldeira_(1975).jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-joaquim-tenreiro-leveza-da-madeira.html</loc>
     <lastmod>2026-12-17</lastmod>
+      <image:image><image:loc>https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Joaquim_Tenreiro_Designer.jpg/500px-Joaquim_Tenreiro_Designer.jpg</image:loc></image:image>
   </url>
 </urlset>

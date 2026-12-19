@@ -915,7 +915,7 @@ w("escolas.html", pagina("escolas.html", "Escolas e cursos de marcenaria no Bras
 from catalogo_fabricantes import carregar as carregar_fabricantes, conteudo as conteudo_fabricantes
 fab, descricao_fab = conteudo_fabricantes(carregar_fabricantes())
 w("fabricantes.html", pagina("fabricantes.html", "Fabricantes e marcas de marcenaria | Serras & Formas",
-  descricao_fab, fab, "referencias", classe="pg-lista").replace("</head>", '<link rel="stylesheet" href="fabricantes-guia.css?v=1">\n</head>'))
+  descricao_fab, fab, "referencias", classe="pg-lista").replace("</head>", '<link rel="stylesheet" href="fabricantes-guia.css?v=2">\n</head>'))
 
 # ---- galeria ----
 gal = '<div class="wrap"><div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / Galeria</div><h1>Galeria</h1><p>A oficina, as ferramentas e algumas peças, ainda com cheiro de serragem. Toque numa foto para abrir o artigo relacionado.</p></div><div class="fotos">'

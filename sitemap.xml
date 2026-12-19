@@ -240,7 +240,6 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/chaves/estrela-rebaixada.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/chaves/rebaixo.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/chaves-desengrosso-facas.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/chaves/grifo.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-desempenadeira-afiar-e-reinstalar-as-facas.html</loc>
@@ -250,7 +249,6 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/desempenadeira-facas-afiadas.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/desempenadeira-ranhura-limpa.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/desempenadeira-gabarito-imas.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/afiacao/degrau.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/afiacao/referencia-saida.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/afiacao/duas-pontas.webp</image:loc></image:image>
   </url>
@@ -290,6 +288,7 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/seladora-nitro.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/trinchas.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/remocao-verniz.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/exemplo-lata-thinner.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-thinner-aguarras-querosene-origens-e-quimica.html</loc>
@@ -297,7 +296,6 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/polimento-violao.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/resina-de-pinheiro.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/escamas-goma-laca.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/refinaria.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/lamparina-querosene.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/thinner-2750.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/aguarras-mineral.webp</image:loc></image:image>
@@ -410,6 +408,7 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/sarrafo-quadrado-ao-bastao-redondo-1440.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/metal-bench-plane-with-shavings-5e6d09.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-graminho-tipos-uso-e-exercicios.html</loc>
@@ -521,6 +520,7 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/globe-by-eero-aarnio-432d2b.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/karuselli-chair-by-yrjo-kukkapuro-1649dd.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/tulip-eero-saarinen-6558fb.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/aalto-estudos-madeira-curvada.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-design-de-moveis-sueco.html</loc>
@@ -811,6 +811,7 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/wood-moisture-meter-reading-for-wikipedia-f128a9.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/pau-ferro-face-topo.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-serra-de-fita-harvey-hw616-manutencao.html</loc>

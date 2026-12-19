@@ -44,7 +44,15 @@ def categoria(it):
     return "Fabricante ou marca"
 
 def cartao(it,pais,card_id):
-    nome,place=it["n"],it.get("local") or pais
+    nome=it["n"]
+    cidade,estado=it.get("cidade",""),it.get("estado","")
+    if cidade and estado:
+        local_html=f'{e(cidade)} <span class="fab-ponto" aria-hidden="true">·</span> {e(estado)}'
+    elif cidade or estado:
+        local_html=f'{e(cidade or estado)} <small>({"região" if cidade else "cidade"} não confirmada)</small>'
+    else:
+        local_html='<span class="fab-sem-base">Cidade e região não confirmadas</span>'
+    place=" ".join(x for x in (cidade,estado,it.get("local","")) if x)
     cat=it.get("cat") or "Ferramentas e materiais"
     tipo=categoria(it)
     br=it.get("br","ext")
@@ -81,20 +89,22 @@ def cartao(it,pais,card_id):
     A=[link(u,t) for u,t in RELATED.get(nome,[])]
     if site:A.append(link(site,"Site oficial da marca"))
     if contato and contato!=site:A.append(link(contato,"Canal oficial de atendimento"))
+    fonte_local=seguro(it.get("local_fonte"))
+    if fonte_local and fonte_local not in (site,contato):A.append(link(fonte_local,"Fonte da localização"))
     if fonte_logo:A.append(link(fonte_logo,it.get("logo_credito") or "Origem e direitos do logotipo"))
     if seguro(it.get("logo_licenca")):A.append(link(it["logo_licenca"],"Licença do logotipo"))
     texto=limpa(it.get("d")) or "Consulte a ficha técnica no canal oficial."
     procura=" ".join((nome,pais,place,cat,it.get("faz",""),texto)).lower()
     detalhes="<ul>"+"".join(f"<li>{x}</li>" for x in A)+"</ul>" if A else "<p>Não há um site oficial confirmado nesta ficha.</p>"
-    notas=" ".join(limpa(it.get(k)) for k in ("br_nota","nota","nota_email","contato_nota","nota_contato")).strip()
+    notas=" ".join(limpa(it.get(k)) for k in ("nota","nota_email","contato_nota","nota_contato","local_nota")).strip()
     if notas:detalhes+=f"<p>{e(notas)}</p>"
     return f'''<article class="fab-cartao" id="{e(card_id)}" data-pais="{e(pais)}" data-cat="{e(cat)}" data-br="{e(br)}" data-busca="{e(procura)}">
 <header class="fab-cab-cartao">{sinal}<div><span class="fab-tipo">{e(tipo)}</span><h3>{e(nome)}</h3></div></header>
-<p class="fab-local"><strong>Base:</strong> {e(place)} · {e(pais)}</p>
+<p class="fab-local"><strong>Cidade e região:</strong> {local_html} <span class="fab-pais-ficha">{e(pais)}</span></p>
 <p class="fab-faz"><strong>O que faz:</strong> {e(it.get("faz",""))}</p>
 <p class="fab-desc">{e(texto)}</p>
 <div class="fab-contatos"><span class="fab-contato-titulo">Contato</span><div>{canais_html}</div></div>
-<details class="fab-ficha"><summary>Abrir ficha e links</summary><p>{e(PRES.get(br,PRES["ext"]))} · {e(cat)}</p>{detalhes}<a href="#{e(card_id)}">Link desta ficha</a></details>
+<details class="fab-ficha"><summary>Abrir ficha e links</summary><p>{e(cat)}</p>{detalhes}<a href="#{e(card_id)}">Link desta ficha</a></details>
 </article>'''
 
 def conteudo(fab):
@@ -153,8 +163,9 @@ def publicar(root=BASE.parent):
     s,n=re.subn(r'(<main\b[^>]*>).*?(</main>)',lambda m:m[1]+html+m[2],s,count=1,flags=re.S)
     if n!=1:raise ValueError("Página de fabricantes sem <main>")
     s=s.replace(">Petrópolis, Serra Fluminense<",">Petrópolis - Serra Fluminense<")
-    if 'href="fabricantes-guia.css?v=1"' not in s:
-        s=s.replace("</head>",'<link rel="stylesheet" href="fabricantes-guia.css?v=1">\n</head>',1)
+    s=s.replace('fabricantes-guia.css?v=1','fabricantes-guia.css?v=2')
+    if 'href="fabricantes-guia.css?v=2"' not in s:
+        s=s.replace("</head>",'<link rel="stylesheet" href="fabricantes-guia.css?v=2">\n</head>',1)
     for prefix in ('<meta name="description" content="','<meta property="og:description" content="'):
         s=re.sub(re.escape(prefix)+r'[^"]*',lambda m:prefix+e(descricao),s,count=1)
     page.write_text(s,encoding="utf-8")

@@ -13,6 +13,12 @@ Biblioteca de marcenaria em língua portuguesa. Site estático (HTML, CSS e um p
 
 Seções válidas: afiacao, ferramentas, maquinas, encaixes, madeiras, acabamento, oficina, projetos, traducoes, formacao, historia, glossario, cronicas.
 
+## Regra permanente — serra de fita Harvey (19/12/2026)
+
+Todo artigo novo, revisão ou republicação que trate da serra de fita Harvey HW616 da oficina, do modelo HW614 (manual compartilhado), de suas regulagens, manutenção ou que remeta à documentação destes modelos deve incluir um aviso visível de créditos e tradução independente (classe `nota`, id `credito-manual-harvey`), mesmo quando o artigo se basear também em outras fontes. Não atribuir a terceiros textos ou fotografias de autoria própria nem apresentar como tradução oficial os trechos adaptados. O manual original só pode ser compartilhado ou disponibilizado para download para fins não comerciais, mantendo seus créditos e o link da fabricante, conforme autorização recebida por Alexandre Charão.
+
+Aviso-padrão: © Harvey Industries Co., Ltd. — Manual original em inglês: Instruction Manual — Woodworking Band Saw, modelos HW614 e HW616. As traduções livres e adaptações do manual publicadas no Serras & Formas foram preparadas de forma independente por Alexandre Charão, não constituem uma versão oficial da Harvey e estão sujeitas a eventuais erros de tradução ou interpretação. A fabricante autorizou o compartilhamento e a disponibilização do manual exclusivamente para fins não comerciais, com preservação dos créditos de direitos autorais e do link oficial. Em caso de dúvidas, consulte o manual original em inglês e a fabricante antes de operar, regular ou realizar manutenção na máquina. Incluir links clicáveis para [Harvey Woodworking](https://www.harveywoodworking.com/) e [Central oficial de manuais e suporte](https://harveyindustriesintl.freshdesk.com/support/solutions/folders/72000570574). Registrar no campo `corpo` de `_fonte/artigos.json` e confirmar sua presença no HTML publicado. Na ficha da fabricante, manter o mesmo crédito e aviso de tradução.
+
 ## Regra permanente para artigos novos (desde 10/12/2026)
 
 Todo artigo novo, com texto, capa, fotos e diagramas, segue o **Manual de identidade visual e editorial** v2.0, revisão fotográfica e contato (cópia em `_fonte/MANUAL_IDENTIDADE_VISUAL.md`; no projeto do Claude, doc 14). Antes de publicar, confira:

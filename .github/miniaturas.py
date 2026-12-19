@@ -5,6 +5,19 @@ import re
 import json
 import xml.etree.ElementTree as ET
 
+# O HTML da Biblioteca pode ser alterado sem rodar o gerador integral.
+# Reindexar antes de publicar também inclui artigos feitos diretamente em HTML.
+from subprocess import run
+import sys
+run([sys.executable, "_fonte/atualizar_indice_busca.py"], check=True)
+
+# Padroniza apenas o rótulo da marca, inclusive nas páginas legadas.
+for page in Path('.').glob('*.html'):
+    original = page.read_text(encoding='utf8')
+    novo = original.replace('>Petrópolis, Serra Fluminense<', '>Petrópolis - Serra Fluminense<')
+    if novo != original:
+        page.write_text(novo, encoding='utf8')
+
 ET.parse('sitemap.xml')
 for path in ('busca.json', '_fonte/artigos.json'):
     json.loads(Path(path).read_text(encoding='utf8'))

@@ -340,7 +340,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 {corpo}
 </main>
 <footer class="rodape">
-<div class="rod-marca"><strong>Serras &amp; Formas</strong><span>A arte de trabalhar a madeira</span><span>Petrópolis, Serra Fluminense</span></div>
+<div class="rod-marca"><strong>Serras &amp; Formas</strong><span>A arte de trabalhar a madeira</span><span>Petrópolis - Serra Fluminense</span></div>
 <div class="rod-assina"><small>Um projeto pessoal de compartilhamento de conhecimento, por</small>{ASSINATURA}</div>
 <div class="rod-links"><nav aria-label="Rodapé"><a href="biblioteca.html">Biblioteca</a><a href="escolas.html">Escolas</a><a href="referencias.html">Referências</a><a href="fabricantes.html">Fabricantes</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span><a class="rod-topo" href="#">Voltar ao topo da página <span aria-hidden="true">↑</span></a></div>
 </footer>
@@ -652,7 +652,7 @@ inicio = f"""<div class="wrap">
  <figure>{img_tag(FOTO_SOBRE, "O autor com o mestre Morito Ebine", tam="sobre")}</figure>
  <div><span class="eyebrow">05 · Sobre o projeto</span><h2 id="sobre-t">Um caderno aberto de marcenaria</h2>
  {"".join(f"<p>{p}</p>" for p in CARTA)}
- <div class="assina">{ASSINATURA}<span>Petrópolis, Serra Fluminense</span></div><p><a class="cta" href="contato.html">Envie uma dúvida, crítica ou sugestão →</a></p></div>
+ <div class="assina">{ASSINATURA}<span>Petrópolis - Serra Fluminense</span></div><p><a class="cta" href="contato.html">Envie uma dúvida, crítica ou sugestão →</a></p></div>
 </section>
 
 <aside class="ini-seguranca" id="seguranca" aria-labelledby="seguranca-t">
@@ -670,18 +670,6 @@ w("index.html", pagina("index.html", "Serras & Formas: marcenaria em português,
   inicio, "inicio", imagem="media/plaina-stanley-morito.webp", ld=[LD_SITE], classe="pg-inicio"))
 
 # ---- biblioteca (lista completa + busca no navegador) ----
-# Busca com relevância: título > palavras-chave > descrição e resumo > corpo; empate pela data (mais recente
-# primeiro; a palavra exata no título vale 1 ponto a mais que o plural). Sem busca, a lista fica em ordem cronológica. Palavras-chave = campo opcional "palavras" do
-# artigo + palavras do endereço (slug) + seção + intertítulos (h2/h3).
-def _palavras_chave(a):
-    inter = " ".join(sem_tags(x) for x in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", re.sub(r"<svg\b.*?</svg>", " ", a["corpo"], flags=re.S), flags=re.S))
-    extra = a.get("palavras") or ""
-    if isinstance(extra, list): extra = " ".join(extra)
-    return " ".join([extra, a["slug"].replace("-", " "), SEC[a["secao"]][1], html.unescape(inter)])
-_limpa = lambda t: re.sub(r"\s+", " ", norm(html.unescape(sem_tags(t)))).strip()
-indice = [{"s": a["secao"], "t": _limpa(a["titulo"]), "k": _limpa(_palavras_chave(a)),
-           "d": _limpa((a.get("descricao") or "") + " " + a["resumo"]),
-           "c": _limpa(re.sub(r"<svg\b.*?</svg>", " ", a["corpo"], flags=re.S))} for a in A]
 chips = '<button type="button" data-s="" aria-pressed="true">Todas</button>' + "".join(f'<button type="button" data-s="{sid}" aria-pressed="false">{nome}</button>' for sid, nome, _ in SECOES if conta(sid))
 bib = f"""<div class="wrap">
 <div class="cabeca"><div class="trilha"><a href="index.html">Início</a> / Biblioteca</div><h1>Biblioteca</h1><p>Todo o acervo, do mais recente ao mais antigo, como as tábuas de uma pilha bem organizada. Busque por palavra ou filtre por seção.</p></div>
@@ -691,54 +679,7 @@ bib = f"""<div class="wrap">
 <ul class="lista" id="todos">{"".join(item_lista(a) for a in A)}</ul>
 <p class="vazio" id="vazio" hidden>Nada encontrado. Tente outra palavra, como “plaina” ou “madeira”.</p>
 </div>
-<script>
-{{
-const S = {json.dumps([x["s"] for x in indice])};   // seção de cada artigo (filtro); o texto para a busca vem de busca.json
-let I = null, pedido = null;
-const carrega = () => pedido || (pedido = fetch("busca.json").then(r => r.json()).then(j => (I = j)).catch(() => (pedido = null)));
-const q = document.getElementById("q"), ul = document.getElementById("todos"), lis = [...ul.children], chips = document.getElementById("chips");
-let sec = "";
-const norm = s => s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
-const esc = s => s.replace(/[.*+?^${{}}()|[\\]\\\\]/g, "\\\\$&");
-// formão/formões, afiação/afiações: o singular acha o plural e vice-versa; a palavra casa pelo começo
-function variantes(t) {{ const v = [t];
-  if (/[^c]ao$/.test(t)) v.push(t.slice(0, -2) + "oes", t.slice(0, -2) + "aes");
-  if (/cao$/.test(t)) v.push(t.slice(0, -3) + "coes");
-  if (/(oes|aes)$/.test(t)) v.push(t.slice(0, -3) + "ao");
-  const rs = v.map(x => new RegExp("(^|[^a-z0-9])" + esc(x)));
-  rs.exata = new RegExp("(^|[^a-z0-9])" + esc(t) + "([^a-z0-9]|$)");   // a palavra exata no título vale 1 ponto a mais
-  return rs; }}
-function nota(i, termos, frase) {{
-  let total = 0;
-  for (const rs of termos) {{
-    const tem = campo => rs.some(r => r.test(I[i][campo]));
-    const n = (tem("t") ? 8 + (rs.exata.test(I[i].t) ? 1 : 0) : 0) + (tem("k") ? 4 : 0) + (tem("d") ? 2 : 0) + (tem("c") ? 1 : 0);
-    if (!n) return 0;               // todas as palavras precisam aparecer
-    total += n;
-  }}
-  if (frase && I[i].t.includes(frase)) total += 16;
-  return total;
-}}
-async function desenha() {{
-  const t = norm(q.value.trim()).replace(/[^a-z0-9 \\-]/g, " ").trim();
-  const palavras = t.split(/\\s+/).filter(x => x.length > 1);
-  if (palavras.length && !I) {{ await carrega(); if (!I) return; }}
-  const termos = palavras.map(variantes), frase = palavras.length > 1 ? palavras.join(" ") : "";
-  const notas = lis.map((li, i) => (!sec || S[i] === sec) ? (palavras.length ? nota(i, termos, frase) : 1) : 0);
-  const ordem = lis.map((li, i) => i).sort((a, b) => palavras.length ? (notas[b] - notas[a]) || (a - b) : a - b);
-  let n = 0;
-  ordem.forEach(i => {{ const ok = notas[i] > 0; lis[i].hidden = !ok; if (ok) n++; ul.appendChild(lis[i]); }});
-  document.getElementById("cont").textContent = n + (n === 1 ? " artigo" : " artigos") + (t ? " para “" + q.value.trim() + "”, do mais relevante ao menos relevante" : "");
-  document.getElementById("vazio").hidden = n > 0;
-}}
-chips.addEventListener("click", ev => {{ const b = ev.target.closest("button"); if (!b) return; sec = b.dataset.s; chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); desenha(); }});
-q.addEventListener("input", desenha);
-q.addEventListener("focus", carrega, {{ once: true }});
-const p = new URLSearchParams(location.search).get("q"); if (p) {{ q.value = p; desenha(); }}
-if (location.hash === "#q") q.focus();
-}}
-</script>"""
-w("busca.json", json.dumps([{k: x[k] for k in ("t", "k", "d", "c")} for x in indice], ensure_ascii=False, separators=(",", ":")))
+<script src="busca-biblioteca.js?v=1" defer></script>"""
 w("biblioteca.html", pagina("biblioteca.html", "Biblioteca — Serras & Formas", "Todos os artigos de marcenaria do acervo Serras & Formas, com busca e filtro por seção.", bib, "biblioteca", classe="pg-lista"))
 
 # ---- seções ----
@@ -1090,5 +1031,8 @@ revisar_acervo(OUT, DOM)
 # llms.txt e robots.txt. Também roda no GitHub Actions antes do FTP.
 from seo import aplicar as aplicar_seo
 aplicar_seo(OUT)
+
+from atualizar_indice_busca import atualizar
+atualizar(OUT)
 
 

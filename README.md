@@ -37,6 +37,7 @@ Todo artigo novo, com texto, capa, fotos e diagramas, segue o **Manual de identi
   - Para os demais artigos, de 4 a 8 fotos ou diagramas distintos no corpo, além da capa. Logos e miniaturas de vídeo e de PDF não contam.
   - Legenda com explicação, crédito e origem.
   - A numeração FIG. é automática.
+- **Extensão:** planeje cada artigo para até duas páginas A4. Confira na prévia de impressão; se não couber sem sacrificar a legibilidade, divida em matérias autônomas com títulos próprios, preservando fotos úteis e créditos.
 - **Precisão e direitos:**
   - Nada de medida, ângulo ou afirmação técnica sem fonte.
   - Imagem de terceiros só com licença compatível, conferida na página do arquivo, ou com autorização registrada; crédito sozinho não basta.
@@ -60,6 +61,7 @@ O visual segue o *Manual de identidade visual e editorial* v2.0 (12/12/2026): fu
 
 Outros arquivos em `_fonte/`:
 - `escolas.json`: a lista "Onde aprender" da página inicial.
+- `atualizar_indice_busca.py`: reconstrói a busca pela URL de cada artigo, incluindo páginas feitas diretamente em HTML. Roda na geração e antes da publicação.
 - `pautas.json`: os próximos artigos ("Em preparação"). Quando um deles for publicado, retire-o daqui.
 - `gerar.py`: monta todas as páginas.
 Referências por país ficam em `_fonte/referencias.json`.

@@ -52,6 +52,8 @@ Abertura com categoria, título, resumo, metadados e capa quando disponível. Co
 
 Regra editorial para os demais artigos: 4 a 8 fotografias ou diagramas didáticos efetivamente distintos no corpo, além da capa; excluir logos, miniaturas de PDF e vídeo, ícones e elementos ornamentais. Uma composição com painéis pode ser contabilizada por figuras independentes claramente identificáveis; não inflar o total com subpartes decorativas de um único SVG. Auditar também qualidade, posicionamento, carregamento, licença e fidelidade técnica. Não substituir imagens válidas só para padronizar quantidade. Registrar exceções e pendências.
 
+**Extensão:** até duas páginas A4. Confira a prévia de impressão. Quando o tema não couber com legibilidade e as imagens úteis, organize duas matérias autônomas com títulos próprios.
+
 ## 7. Fotografia — B+C
 Contemplativa: luz natural lateral e difusa, sombras suaves, temperatura neutra levemente quente, valorização das fibras e textura. Didática: ângulos úteis, componentes visíveis, mãos e ferramentas corretas, detalhe nítido. Documental como complemento: preservar os registros reais da oficina. Não transformar a oficina em cenário estrangeiro; conservar alvenaria clara, piso de concreto, conduítes aparentes, bancadas e máquinas usadas. Evitar filtros pesados, HDR, saturação alaranjada e teatralização. Imagens de IA devem ser identificadas como ilustrativas, não como documentação de trabalho realizado. Revisar mecanicamente as operações, proteção e segurança. Imagens externas somente com licença compatível ou autorização comprovada; crédito sozinho não basta.
 

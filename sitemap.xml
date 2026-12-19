@@ -338,6 +338,8 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/serra-de-fita-harvey-frente.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/guia-serra-lateral.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/serra-de-fita-manivela-tensao.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-nick-pedulla-pedulla-studio-e-a-nova-bancada.html</loc>
@@ -695,6 +697,8 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/knife-sharpening-stone-47bcd6.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/guia-madeira-calibrar-angulo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/sole-of-a-wooden-hand-plane-b90f80.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-ler-o-bisel-escolas-de-afiacao.html</loc>
@@ -775,6 +779,8 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/mortise-tenon-545d22.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/using-a-mortise-gauge-to-strike-a-pair-of-lines-baffa3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/oficina-mesa-colagem.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-tabuas-de-corte-curvas-tupia.html</loc>
@@ -918,6 +924,8 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/serra-de-fita-guias-corte-curvo.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/guias-serra-lamina.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/serra-de-fita-manivela-tensao.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-lixas-graos-e-sequencia.html</loc>
@@ -987,16 +995,20 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/furadeira-lixa-disco-flap-girando.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/modelo-biela-manivela.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/modelo-jugo-escoces.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/drill-flapwheel-87c3db.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-tabuas-de-corte.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/cinco-estilos-de-tabua-de-corte-1440.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/end-grain-cutting-board-78e381.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/tabua-com-cabo-integrado.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/tabua-com-canaleta-em-uso.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/tabua-topo-em-detalhe.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/tabuas-de-carvalho-reais.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-poltrona-losango.html</loc>
@@ -1097,6 +1109,9 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/sergio-oscar.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/sergio-kilin.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/sergio-diz.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/sergio-rodrigues-mesa-gouthier.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/sergio-rodrigues-mesa-inge.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/sergio-rodrigues-mesa-restauro-senado.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-jorge-zalszupin-madeira-moldada.html</loc>
@@ -1114,6 +1129,9 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/tenreiro-leve.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/tenreiro-curvo.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/tenreiro-jantar.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/tenreiro-hotel-cataguases-pes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/tenreiro-hotel-cataguases-sala.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/mcb-mobiliario-02-b4ecae.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-dos-shakers-a-nakashima.html</loc>

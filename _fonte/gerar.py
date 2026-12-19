@@ -776,12 +776,12 @@ def capa_artigo(a):
             if m and not m.group(1).lower().endswith(".png") and "ytimg.com" not in m.group(1):
                 src = m.group(1); break
     if not src: return None
-    leg = LEGENDAS.get(chave_img(src))
+    leg = a.get("capa_credito") or LEGENDAS.get(chave_img(src))
     if not leg and src in CURSO_MORITO: leg = "Foto do curso no Estúdio de Móveis Morito Ebine: Rafael Mollica."
     if not leg and src in ORIGEM_CAPA: leg = ORIGEM_CAPA[src]
     if leg: leg = _licencas(leg)
     if src.startswith("http") and not leg: return None
-    return src, ALTS.get(chave_img(src)) or a["titulo"], leg
+    return src, a.get("capa_alt") or ALTS.get(chave_img(src)) or a["titulo"], leg
 
 for a in A:
     s = SEC[a["secao"]]

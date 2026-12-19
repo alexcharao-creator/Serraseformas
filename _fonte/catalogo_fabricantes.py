@@ -28,7 +28,7 @@ def initials(n):
     return "".join(x[0] for x in v[:3]).upper()
 PRES={"nac":"Fabricante brasileiro","loja":"Loja brasileira","vende":"Vende no Brasil","ext":"Disponibilidade no Brasil não confirmada"}
 RELATED={
- "Harvey Industries":[("artigo-manual-serra-de-fita-harvey-hw616.html","Manual Harvey HW614/HW616: resumo"),("artigo-serra-de-fita-harvey-hw616-manutencao.html","Manutenção da Harvey HW616")],
+ "Harvey Industries":[("media/harvey-hw614-hw616-manual-original-en.pdf","Manual original em inglês HW614/HW616 (PDF, 20 páginas)"),("artigo-manual-serra-de-fita-harvey-hw616.html","Manual Harvey HW614/HW616: resumo"),("artigo-serra-de-fita-harvey-hw616-manutencao.html","Manutenção da Harvey HW616")],
  "Stanley":[("artigo-plainas-de-metal-guia.html","Guia de plainas de metal"),("artigo-plainas-antigas-identificar-escolher-e-restaurar.html","Como escolher e restaurar plainas antigas")],
  "Maksiwa":[("artigo-desempenadeira-afiar-e-reinstalar-as-facas.html","Desempenadeira: afiação e reinstalação")],
  "Indfema":[("artigo-desempenadeira-afiar-e-reinstalar-as-facas.html","Desempenadeira: afiação e reinstalação")],

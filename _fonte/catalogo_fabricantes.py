@@ -32,7 +32,8 @@ RELATED={
  "Stanley":[("artigo-plainas-de-metal-guia.html","Guia de plainas de metal"),("artigo-plainas-antigas-identificar-escolher-e-restaurar.html","Como escolher e restaurar plainas antigas")],
  "Maksiwa":[("artigo-desempenadeira-afiar-e-reinstalar-as-facas.html","Desempenadeira: afiação e reinstalação")],
  "Indfema":[("artigo-desempenadeira-afiar-e-reinstalar-as-facas.html","Desempenadeira: afiação e reinstalação")],
- "Veritas (Lee Valley)":[("artigo-gabaritos-de-afiacao.html","Gabaritos de afiação")],
+ "Lie-Nielsen Toolworks":[("artigo-plainas-de-metal-guia.html","Guia de plainas de metal")],
+ "Veritas (Lee Valley)":[("artigo-gabaritos-de-afiacao.html","Gabaritos de afiação"),("artigo-plainas-de-metal-guia.html","Guia de plainas de metal"),("artigo-do-sarrafo-ao-bastao-berco-em-v.html","Do sarrafo ao bastão: berço em V")],
  "Silmar Rodrigues":[("artigo-que-plaina-comprar-no-brasil.html","Que plaina comprar no Brasil")],
  "RMW Tools — Ricardo Morcegão Woodworking":[("artigo-que-plaina-comprar-no-brasil.html","Que plaina comprar no Brasil")],
 }
@@ -90,7 +91,9 @@ def cartao(it,pais,card_id):
     if site:A.append(link(site,"Site oficial da marca"))
     if contato and contato!=site:A.append(link(contato,"Canal oficial de atendimento"))
     fonte_local=seguro(it.get("local_fonte"))
-    if fonte_local and fonte_local not in (site,contato):A.append(link(fonte_local,"Fonte da localização"))
+    if fonte_local and fonte_local not in (site,contato):A.append(link(fonte_local,"Fonte da localização e do contato" if it.get("contato_fonte")==fonte_local else "Fonte da localização"))
+    fonte_contato=seguro(it.get("contato_fonte"))
+    if fonte_contato and fonte_contato not in (site,contato,fonte_local):A.append(link(fonte_contato,"Fonte do telefone e e-mail"))
     if fonte_logo:A.append(link(fonte_logo,it.get("logo_credito") or "Origem e direitos do logotipo"))
     if seguro(it.get("logo_licenca")):A.append(link(it["logo_licenca"],"Licença do logotipo"))
     texto=limpa(it.get("d")) or "Consulte a ficha técnica no canal oficial."

@@ -501,7 +501,7 @@ def ajusta_corpo(h):
     h = _dimensoes(h)
     return _secoes_e_sumario(h)
 
-MARCAS_LINK = {"Lie-Nielsen": "eua", "Stanley": "eua", "Starrett": "eua", "Benchcrafted": "eua", "Veritas": "canada", "Lee Valley": "canada",
+MARCAS_LINK = {"Lie-Nielsen": "marca-lie-nielsen-toolworks", "Stanley": "marca-stanley", "Starrett": "eua", "Benchcrafted": "eua", "Veritas": "marca-veritas-lee-valley", "Lee Valley": "marca-veritas-lee-valley",
                "Vonder": "brasil", "Tramontina": "brasil", "Makita": "japao", "Festool": "alemanha", "Narex": "republica-tcheca"}
 def ligar_marcas(h):
     """Liga a primeira menção de cada marca ao guia de fabricantes, só em texto corrido (fora de links, títulos, legendas e SVG)."""

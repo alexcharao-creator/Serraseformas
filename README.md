@@ -33,7 +33,8 @@ Todo artigo novo, com texto, capa, fotos e diagramas, segue o **Manual de identi
   - `nota="sem escala"` nos esquemas novos que não seguem escala.
   - A ampliação no computador e no celular sai sozinha do gerador.
 - **Diagramação:**
-  - De 4 a 8 fotos ou diagramas distintos no corpo, além da capa. Logos e miniaturas de vídeo e de PDF não contam.
+  - **Perfis de designers e marcenarias (19/12/2026).** Use de 4 a 8 fotografias distintas no artigo, incluindo a capa. A maioria deve mostrar obras reais com autoria confirmada. Use a capa para uma dessas obras e evite repeti-la no corpo. Reserve no máximo duas fotos para contexto, sempre em minoria e com menor destaque visual. Quando houver duas, prefira colocá-las lado a lado. Identifique cada peça e a fonte na legenda. Confira a autoria no catálogo, no portfólio ou no perfil oficial. Diagramas e ilustrações ficam fora da contagem fotográfica.
+  - Para os demais artigos, de 4 a 8 fotos ou diagramas distintos no corpo, além da capa. Logos e miniaturas de vídeo e de PDF não contam.
   - Legenda com explicação, crédito e origem.
   - A numeração FIG. é automática.
 - **Precisão e direitos:**

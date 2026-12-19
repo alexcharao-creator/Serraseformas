@@ -1,1055 +1,1993 @@
 [
- {
-  "pais": "Brasil",
-  "id": "brasil",
-  "itens": [
-   {
-    "n": "Tramontina",
-    "local": "Carlos Barbosa, RS",
-    "faz": "Ferramentas manuais, elétricas e de jardinagem",
-    "d": "Nascida em 1911 como uma pequena ferraria na serra gaúcha, virou um dos maiores grupos industriais do país. Para a marcenaria, oferece formões, serrotes, martelos, grampos e uma linha de ferramentas elétricas.",
-    "u": "https://www.tramontina.com.br/",
-    "cat": "Grandes fabricantes",
-    "br": "nac"
-   },
-   {
-    "n": "Vonder (OVD)",
-    "local": "Curitiba, PR",
-    "faz": "Ferramentas manuais, elétricas, máquinas e acessórios",
-    "d": "Marca da OVD, distribuidora paranaense que abastece lojas de ferragens de todo o país. É fácil de achar e cobre de grampos e sargentos a serras de bancada e lixadeiras.",
-    "u": "https://www.vonder.com.br/",
-    "cat": "Grandes fabricantes",
-    "br": "nac"
-   },
-   {
-    "n": "Gedore do Brasil",
-    "local": "São Leopoldo, RS",
-    "faz": "Chaves de boca, combinadas, soquetes e ferramentas de aperto",
-    "d": "Braço brasileiro do grupo alemão fundado em 1919 em Remscheid, com fábrica no Rio Grande do Sul. Chaves forjadas de qualidade industrial, feitas aqui.",
-    "u": "https://www.gedore.com.br/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "nac"
-   },
-   {
-    "n": "Schulz",
-    "local": "Joinville, SC",
-    "faz": "Compressores, furadeiras de coluna e máquinas",
-    "d": "Conhecida pelos compressores, a catarinense também vende máquinas de oficina, entre elas furadeiras de coluna, peça útil para furos exatos em marcenaria.",
-    "u": "https://www.schulz.com.br/",
-    "cat": "Máquinas e serras de fita",
-    "br": "nac"
-   },
-   {
-    "n": "Maksiwa",
-    "local": "Paraná",
-    "faz": "Máquinas para marcenaria: serras, desengrossos, tupias, furadeiras",
-    "d": "Fabricante paranaense de máquinas para marcenarias pequenas e médias, de serras circulares de bancada a desempenadeiras e serras de fita.",
-    "u": "https://www.maksiwa.com.br/",
-    "cat": "Máquinas e serras de fita",
-    "br": "nac"
-   },
-   {
-    "n": "Ferramentas Santa Catarina (Ferrasc)",
-    "local": "Ituporanga, SC",
-    "faz": "Furadeiras de bancada, ferramentas de funilaria, cilindros hidráulicos",
-    "d": "Há mais de 60 anos no Vale do Itajaí. Para a oficina, o que interessa são as furadeiras de bancada de ferro fundido, modelos FRB180 (mesa fixa) e FRB181, robustas e feitas no Brasil.",
-    "u": "https://www.ferrasc.com.br/produtos/furadeiras-de-bancada",
-    "cat": "Máquinas e serras de fita",
-    "br": "nac"
-   },
-   {
-    "n": "Raimann",
-    "local": "Brasil",
-    "faz": "Lixadeiras orbitais de meia folha (RTS-1 e RTS-2)",
-    "d": "As lixadeiras amarelas e parrudas que muita marcenaria brasileira usa há décadas. São dois modelos: a RTS-1, de carcaça inteira de alumínio e 3,9 kg, e a RTS-2, de náilon, com motor blindado contra pó fino. O motor de indução não tem escovas, correias nem engrenagens, a voltagem troca de 110 para 220 V e a base leva exatamente meia folha de lixa.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "nac"
-   },
-   {
-    "n": "Manrod",
-    "local": "Brasil",
-    "faz": "Morsas, furadeiras, lixadeiras de bancada e de cinta oscilante, serras de fita, tornos",
-    "d": "Marca tradicional de máquinas e ferramentas de oficina. Para a madeira, tem lixadeiras de eixo e cinta oscilante, tornos e serras de fita.",
-    "u": "https://www.manrod.com.br/",
-    "cat": "Máquinas e serras de fita",
-    "br": "nac"
-   },
-   {
-    "n": "Motomil",
-    "local": "Brasil",
-    "faz": "Furadeiras de bancada e de coluna, compressores, máquinas",
-    "d": "Marca muito presente nas lojas de ferramentas do país, com furadeiras de bancada e de coluna indicadas para marcenaria, carpintaria e artesanato.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "nac"
-   },
-   {
-    "n": "Ferrari",
-    "local": "Brasil",
-    "faz": "Furadeiras de bancada, lixadeiras combinadas, esmeris e bombas",
-    "d": "Marca brasileira conhecida pelas bombas d'água e pelas máquinas de bancada de entrada, como a furadeira FG-13 e a lixadeira combinada de disco e cinta.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "nac"
-   },
-   {
-    "n": "Baldan",
-    "local": "Interior de São Paulo",
-    "faz": "Máquinas para marcenaria",
-    "d": "Nome tradicional da indústria paulista de máquinas. A linha de marcenaria inclui serras, desempenadeiras e tupias, e incorporou modelos que eram da antiga Penedo.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "nac"
-   },
-   {
-    "n": "Indfema",
-    "local": "São Leopoldo, RS",
-    "faz": "Discos de serra, fresas, cabeçotes, brocas e facas para desempenadeira e desengrossadeira",
-    "d": "Fabricante gaúcha de ferramentas de corte para madeira, com mais de mil pontos de venda no Brasil e exportação. As facas da desempenadeira Maksiwa da minha oficina são Indfema.",
-    "u": "https://indfema.com.br/",
-    "cat": "Ferramentas de corte para máquinas",
-    "br": "nac"
-   },
-   {
-    "n": "Ramada",
-    "local": "Brasil",
-    "faz": "Serrotes",
-    "d": "Serrote brasileiro de longa tradição, presente há décadas nas caixas de ferramentas de carpinteiros e marceneiros do país.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "nac"
-   },
-   {
-    "n": "Carbografite",
-    "local": "Brasil",
-    "faz": "Abrasivos, rebolos e pedras de afiar",
-    "d": "Fabricante nacional de abrasivos. Suas pedras e rebolos são porta de entrada barata para aprender a afiar.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "nac"
-   },
-   {
-    "n": "Tekbond",
-    "local": "Embu das Artes, SP",
-    "faz": "Colas e adesivos",
-    "d": "Fundada em 2002 e comprada pela Saint-Gobain em 2017. Colas de madeira, instantâneas e de contato que aparecem em quase toda oficina brasileira.",
-    "u": "https://www.tekbond.com.br/",
-    "cat": "Grandes fabricantes",
-    "br": "nac"
-   },
-   {
-    "n": "Silmar Rodrigues",
-    "local": "Puxinanã, PB",
-    "faz": "Plainas de madeira, brunidores, martelos de ajuste, facas de marcação",
-    "d": "No interior da Paraíba, um artesão dá forma à madeira e ao metal. Suas plainas de topo (a comum e a mini) e as equivalentes às nº 3 e nº 4, em jatobá (<em>Hymenaea courbaril</em>), são vendidas na RMW Tools.",
-    "u": "",
-    "cat": "Artesãos",
-    "br": "nac"
-   },
-   {
-    "n": "RMW Tools — Ricardo Morcegão Woodworking",
-    "local": "São Paulo, SP",
-    "faz": "Plainas, guilherme, plaina de fundo, graminho de roda, morsas",
-    "d": "Ricardo Morcegão se apresenta como fabricante de ferramentas e organizador da MEGA Feira de Hobbismo. A loja é uma vitrine do trabalho manual brasileiro: reúne as ferramentas dele e as de outros artesãos.",
-    "u": "https://www.rmwtools.com.br",
-    "cat": "Artesãos",
-    "br": "nac"
-   },
-   {
-    "n": "Invicta",
-    "local": "Limeira, SP",
-    "faz": "Máquinas para madeira: serras de fita, desempenadeiras, tupias, tornos",
-    "d": "Já foi a maior fabricante de máquinas para madeira da América do Sul. Entre 1974 e 1984 foi administrada pela Rockwell, depois virou Invicta-Delta sob a Pentair e, em 1992, passou ao grupo Vigorelli. As máquinas antigas, de ferro fundido, ainda circulam muito no mercado de usados.",
-    "u": "",
-    "cat": "Marcas históricas",
-    "br": "nac"
-   },
-   {
-    "n": "Acerbi",
-    "local": "Brasil",
-    "faz": "Máquinas para madeira",
-    "d": "Marca antiga de máquinas de marcenaria. Hoje aparece quase só no mercado de usados, onde suas peças de ferro fundido ainda são procuradas.",
-    "u": "",
-    "cat": "Marcas históricas",
-    "br": "nac"
-   },
-   {
-    "n": "Leo Madeiras",
-    "local": "São Paulo e outras cidades",
-    "faz": "Chapas, ferragens, ferramentas e máquinas",
-    "d": "Rede especializada em material para marcenaria, com lojas físicas e loja on-line.",
-    "u": "https://www.leomadeiras.com.br/",
-    "cat": "Lojas",
-    "br": "loja"
-   },
-   {
-    "n": "Loja do Mecânico",
-    "local": "Loja on-line",
-    "faz": "Ferramentas manuais, elétricas e máquinas",
-    "d": "Grande varejista on-line de ferramentas, útil para comparar marcas nacionais e importadas.",
-    "u": "https://www.lojadomecanico.com.br/",
-    "cat": "Lojas",
-    "br": "loja"
-   }
-  ]
- },
- {
-  "pais": "Argentina",
-  "id": "argentina",
-  "itens": [
-   {
-    "n": "Gamma Herramientas",
-    "local": "Argentina",
-    "faz": "Ferramentas elétricas, máquinas e acessórios",
-    "d": "Marca argentina de ferramentas elétricas e máquinas para oficina, muito vista nas lojas de ferragens do país.",
-    "u": "",
-    "cat": "Grandes fabricantes",
-    "br": "ext"
-   },
-   {
-    "n": "Biassoni",
-    "local": "Argentina",
-    "faz": "Ferramentas manuais",
-    "d": "Marca argentina tradicional de ferramentas manuais.",
-    "u": "",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   },
-   {
-    "n": "Bremen",
-    "local": "Argentina",
-    "faz": "Ferramentas manuais e elétricas",
-    "d": "Marca argentina de ferramentas manuais e acessórios de amplo uso.",
-    "u": "",
-    "cat": "Grandes fabricantes",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Estados Unidos",
-  "id": "eua",
-  "itens": [
-   {
-    "n": "Stanley",
-    "local": "New Britain, Connecticut",
-    "faz": "Plainas, formões, trenas, esquadros",
-    "d": "Fundada em 1843 em New Britain. A plaina de ferro moderna veio da Stanley Rule & Level, que em 1869 comprou as patentes de Leonard Bailey e fabricou as plainas numeradas de 1 a 8; as duas empresas se uniram em 1920. As Stanley antigas continuam entre as plainas mais usadas e restauradas do mundo.",
-    "u": "https://www.stanleytools.com/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "Stanley Black & Decker do Brasil"
-   },
-   {
-    "n": "DeWalt",
-    "local": "Towson, Maryland",
-    "faz": "Ferramentas elétricas e máquinas",
-    "d": "Começou em 1924 com a serra radial de Raymond DeWalt. Hoje é uma das marcas profissionais mais vendidas, de parafusadeiras a serras de esquadria.",
-    "u": "https://www.dewalt.com/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "Stanley Black & Decker do Brasil"
-   },
-   {
-    "n": "Milwaukee Tool",
-    "local": "Brookfield, Wisconsin",
-    "faz": "Ferramentas elétricas e a bateria",
-    "d": "Fundada em 1924, ficou famosa pelas furadeiras robustas e hoje é forte nas ferramentas a bateria.",
-    "u": "https://www.milwaukeetool.com/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "à venda em grandes lojas brasileiras"
-   },
-   {
-    "n": "Black & Decker",
-    "local": "Towson, Maryland",
-    "faz": "Ferramentas elétricas",
-    "d": "Fundada em 1910 e responsável por popularizar a furadeira elétrica portátil. Hoje integra o mesmo grupo de Stanley e DeWalt.",
-    "u": "https://www.blackanddecker.com/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "Black & Decker do Brasil"
-   },
-   {
-    "n": "Delta Machinery",
-    "local": "Estados Unidos",
-    "faz": "Serras de bancada, serras de fita, tornos",
-    "d": "Nascida em Milwaukee, passou à Rockwell em 1945, à Pentair em 1981, à Black & Decker em 2004 e, em 2011, à taiwanesa Chang Type Industrial. As Delta e Rockwell antigas são clássicos das oficinas americanas.",
-    "u": "https://www.deltamachinery.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Powermatic",
-    "local": "La Vergne, Tennessee",
-    "faz": "Serras de bancada, serras de fita, desengrossos",
-    "d": "Nome de máquinas pesadas e duráveis, hoje parte do grupo JPW, o mesmo da Jet.",
-    "u": "https://www.powermatic.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Jet",
-    "local": "La Vergne, Tennessee",
-    "faz": "Máquinas de marcenaria e metalurgia",
-    "d": "Linha de máquinas de preço intermediário do grupo JPW, com serras de fita, tornos e lixadeiras.",
-    "u": "https://www.jettools.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Laguna Tools",
-    "local": "Estados Unidos",
-    "faz": "Serras de fita, máquinas e CNC",
-    "d": "Fundada em 1983 na Califórnia, ficou conhecida pelas serras de fita de inspiração europeia, de ferro fundido e volante grande.",
-    "u": "https://lagunatools.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Grizzly Industrial",
-    "local": "Bellingham, Washington",
-    "faz": "Serras de fita e máquinas em geral",
-    "d": "Fundada em 1983, vende direto ao consumidor um catálogo enorme de máquinas, das serras de fita de bancada às industriais.",
-    "u": "https://www.grizzly.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Shop Fox",
-    "local": "Bellingham, Washington",
-    "faz": "Máquinas e acessórios",
-    "d": "Segunda marca do grupo Grizzly, com serras de fita, desengrossos e acessórios.",
-    "u": "https://www.shopfox.biz/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Rikon",
-    "local": "Massachusetts",
-    "faz": "Serras de fita, tornos, afiadores",
-    "d": "Marca americana de máquinas para pequenas oficinas, muito procurada pelas serras de fita de 14 polegadas.",
-    "u": "https://rikontools.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Harvey Industries",
-    "local": "Nanjing, China (escritório na Califórnia)",
-    "faz": "Serras de fita e de bancada (linhas Alpha e Ambassador)",
-    "d": "Fundada em 1999 em Nanjing, na China, passou duas décadas fabricando máquinas para outras marcas na América do Norte, enquanto no resto do mundo vendia com o próprio nome (a serra dos artigos de Máquinas é uma HW616 de 2011). Nos EUA, lançou a linha Ambassador em 2020, com uma serra de fita de 14 polegadas. É também a dona da Bridge City Tool Works.",
-    "u": "https://www.harveywoodworking.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "SawStop",
-    "local": "Tualatin, Oregon",
-    "faz": "Serras de bancada com freio de segurança",
-    "d": "Criada por Steve Gass, que inventou um sistema que detecta o contato do disco com a pele e o para em milésimos de segundo. Mudou a conversa sobre segurança em serras de bancada.",
-    "u": "https://www.sawstop.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Irwin Tools",
-    "local": "Estados Unidos",
-    "faz": "Grampos, brocas, serrotes e formões",
-    "d": "Marca de ferramentas manuais que hoje carrega o nome Marples nos formões e os grampos Quick-Grip, de aperto com uma mão.",
-    "u": "https://www.irwin.com/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "Irwin Industrial Tool Ferramentas do Brasil"
-   },
-   {
-    "n": "Estwing",
-    "local": "Rockford, Illinois",
-    "faz": "Martelos e machadinhas",
-    "d": "Fundada em 1923, ficou famosa pelos martelos forjados numa peça só de aço, cabeça e cabo juntos.",
-    "u": "https://www.estwing.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Lie-Nielsen Toolworks",
-    "local": "Warren, Maine",
-    "faz": "Plainas, serrotes, formões, raspadores",
-    "d": "Fundada em 1981 com um propósito quase teimoso: voltar a fabricar nos EUA ferramentas manuais de primeira linha e devolver à bancada desenhos clássicos fora de linha. É mais conhecida pelas plainas de bronze e ferro fundido.",
-    "u": "https://www.lie-nielsen.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Blue Spruce Toolworks",
-    "local": "Oregon",
-    "faz": "Formões de rabo de andorinha, facas de marcação, maços",
-    "d": "Pequena oficina de ferramentas de acabamento impecável, feitas para passar de uma geração a outra; famosa pelos formões e pelas facas de marcação.",
-    "u": "https://www.bluesprucetoolworks.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Bad Axe Tool Works",
-    "local": "La Crosse, Wisconsin",
-    "faz": "Serrotes de costas e serrotes de bancada",
-    "d": "Fundada em 2009, tornou-se uma das principais fabricantes americanas de serrotes, cada dente afiado e travado à mão.",
-    "u": "https://www.badaxetoolworks.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Benchcrafted",
-    "local": "Iowa",
-    "faz": "Morsas e ferragens para bancada",
-    "d": "Desde 2005 faz o que segura a peça enquanto a mão trabalha: morsas de perna, morsas de cauda, morsas Moxon e outros acessórios das bancadas de marceneiro mais conhecidas.",
-    "u": "https://benchcrafted.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Bridge City Tool Works",
-    "local": "Montclair, Califórnia",
-    "faz": "Esquadros, instrumentos de medição e marcação, plainas e o Jointmaker Pro",
-    "d": "Fundada em 1983 em Portland, Oregon, pelo designer John Economaki, ficou famosa por ferramentas de medição e marcação de desenho único, quase joias de bancada. Desde 2018 pertence à Harvey Industries, que também fabrica as ferramentas, e o escritório fica na Califórnia.",
-    "u": "https://bridgecitytools.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Starrett",
-    "local": "Athol, Massachusetts",
-    "faz": "Esquadros, réguas, instrumentos de medição e serras de fita",
-    "d": "Fundada em 1880, é referência em instrumentos de precisão. Tem fábrica no Brasil, em Itu (SP), e também fabrica lâminas de serra de fita.",
-    "u": "https://www.starrett.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "vende",
-    "br_nota": "fábrica em Itu (SP)"
-   },
-   {
-    "n": "Woodpeckers",
-    "local": "Strongsville, Ohio",
-    "faz": "Esquadros, réguas e gabaritos de precisão",
-    "d": "Fabricante de instrumentos de marcação usinados em alumínio, muito populares entre marceneiros amadores.",
-    "u": "https://www.woodpeck.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Kreg",
-    "local": "Iowa",
-    "faz": "Gabaritos de parafuso oblíquo (pocket hole) e acessórios",
-    "d": "Ficou famosa pelo gabarito de furo oblíquo, que facilita montar móveis com parafusos escondidos.",
-    "u": "https://www.kregtool.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "vende",
-    "br_nota": "à venda em lojas brasileiras"
-   },
-   {
-    "n": "Klein Tools",
-    "local": "Illinois",
-    "faz": "Alicates, chaves e ferramentas de aperto",
-    "d": "Empresa familiar fundada em 1857, referência em ferramentas para eletricistas.",
-    "u": "https://www.kleintools.com/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   },
-   {
-    "n": "Snap-on",
-    "local": "Kenosha, Wisconsin",
-    "faz": "Chaves, soquetes e ferramentas de aperto",
-    "d": "Fundada em 1920 com a ideia dos soquetes intercambiáveis. Topo de linha em chaves para mecânica.",
-    "u": "https://www.snapon.com/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   },
-   {
-    "n": "Disston",
-    "local": "Filadélfia, Pensilvânia",
-    "faz": "Serrotes",
-    "d": "Fundada por Henry Disston em 1840, chegou a ser a maior fábrica de serrotes do mundo. Os serrotes Disston antigos são caçados e restaurados até hoje.",
-    "u": "",
-    "cat": "Marcas históricas",
-    "br": "ext"
-   },
-   {
-    "n": "Woodcraft",
-    "local": "Estados Unidos",
-    "faz": "Ferramentas, madeiras e cursos",
-    "d": "Rede de lojas especializada em marcenaria, com unidades em vários estados e loja on-line.",
-    "u": "https://www.woodcraft.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   },
-   {
-    "n": "Rockler",
-    "local": "Medina, Minnesota",
-    "faz": "Ferramentas, ferragens e gabaritos",
-    "d": "Rede de lojas de marcenaria com marca própria de gabaritos e acessórios.",
-    "u": "https://www.rockler.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   },
-   {
-    "n": "Highland Woodworking",
-    "local": "Atlanta, Geórgia",
-    "faz": "Ferramentas manuais, livros e cursos",
-    "d": "Loja tradicional para quem trabalha com ferramentas manuais, com boa seleção de plainas, formões e livros.",
-    "u": "https://www.highlandwoodworking.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   },
-   {
-    "n": "Tools for Working Wood",
-    "local": "Brooklyn, Nova York",
-    "faz": "Ferramentas manuais (marca própria Gramercy Tools)",
-    "d": "Loja e fabricante de ferramentas manuais de inspiração histórica, como serrotes de costas e serras de arco.",
-    "u": "https://www.toolsforworkingwood.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   },
-   {
-    "n": "The Japan Woodworker",
-    "local": "Estados Unidos",
-    "faz": "Serrotes, formões e plainas japonesas",
-    "d": "Loja especializada em ferramentas japonesas de marcenaria.",
-    "u": "https://www.japanwoodworker.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Canadá",
-  "id": "canada",
-  "itens": [
-   {
-    "n": "Veritas (Lee Valley)",
-    "local": "Ottawa, Ontário",
-    "faz": "Plainas, serrotes, formões, graminhos, afiação",
-    "d": "A marca de ferramentas da Lee Valley (que Leonard Lee fundou em 1978), criada em 1985, onde a engenharia encontra a tradição. As plainas Veritas são feitas no Canadá, muitas com lâminas do aço PM-V11, desenvolvido pela própria empresa.",
-    "u": "https://www.leevalley.com/en-ca/shop/tools/hand-tools",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "IBC Tools",
-    "local": "Toronto, Ontário",
-    "faz": "Formões, lâminas de plaina e contra-ferros",
-    "d": "Fabricante familiar que desde 1997 produz, na própria fábrica em Toronto, formões e lâminas de reposição em aço A2 com tratamento criogênico: o frio extremo a serviço do fio.",
-    "u": "https://ibctools.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "JessEm",
-    "local": "Ontário",
-    "faz": "Mesas de tupia, elevadores e acessórios de máquina",
-    "d": "Fabricante canadense de acessórios de precisão para a oficina de máquinas, como elevadores de tupia, guias e gabaritos, para quando o décimo de milímetro importa.",
-    "u": "https://www.jessem.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Reino Unido",
-  "id": "reino-unido",
-  "itens": [
-   {
-    "n": "Thomas Flinn & Co. (Clifton, Pax, Lynx)",
-    "local": "Sheffield",
-    "faz": "Serrotes e plainas",
-    "d": "Uma família que faz serrotes em Sheffield desde 1923, com as marcas Pax, Lynx e Roberts & Lee. Em 2014 assumiu também as plainas Clifton: plainas de bancada, de ombro e cepilhos.",
-    "u": "https://www.flinn-garlick-saws.co.uk/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Ashley Iles",
-    "local": "East Kirkby, Lincolnshire",
-    "faz": "Formões e goivas",
-    "d": "Empresa familiar fundada em 1949 pelo modelador Ashley Iles e hoje conduzida pelos filhos. Os formões e goivas ainda são forjados e esmerilhados à mão, com garantia vitalícia, como quem assina o próprio trabalho.",
-    "u": "https://workshopheaven.com/ashley-iles",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Robert Sorby",
-    "local": "Sheffield",
-    "faz": "Formões, goivas de tornear e ferramentas de entalhe",
-    "d": "Uma das marcas tradicionais de Sheffield, a cidade do aço, conhecida sobretudo pelas ferramentas de tornearia e pelos formões.",
-    "u": "https://www.robert-sorby.co.uk/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Spear & Jackson",
-    "local": "Sheffield",
-    "faz": "Serrotes, ferramentas de jardim",
-    "d": "Uma das casas mais antigas de Sheffield, com raízes no século XVIII e fama pelos serrotes.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Record Power",
-    "local": "Inglaterra",
-    "faz": "Serras de fita, tornos e máquinas",
-    "d": "Herdeira da Record de Sheffield, famosa pelas morsas e plainas. Hoje a marca fabrica máquinas para pequenas oficinas.",
-    "u": "https://www.recordpower.co.uk/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Marples",
-    "local": "Sheffield",
-    "faz": "Formões e ferramentas manuais",
-    "d": "A William Marples & Sons fez alguns dos formões mais usados do século XX. Os Marples antigos, de cabo de buxo, são muito procurados.",
-    "u": "",
-    "cat": "Marcas históricas",
-    "br": "ext"
-   },
-   {
-    "n": "Axminster Tools",
-    "local": "Axminster, Devon",
-    "faz": "Máquinas, ferramentas e cursos",
-    "d": "Loja e marca própria de máquinas, com loja on-line e escola de marcenaria.",
-    "u": "https://www.axminstertools.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   },
-   {
-    "n": "Workshop Heaven",
-    "local": "Inglaterra",
-    "faz": "Ferramentas manuais finas e afiação",
-    "d": "Loja on-line especializada em ferramentas manuais de alta qualidade, inclusive as Ashley Iles.",
-    "u": "https://workshopheaven.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Alemanha",
-  "id": "alemanha",
-  "itens": [
-   {
-    "n": "Bosch",
-    "local": "Gerlingen, Baden-Württemberg",
-    "faz": "Ferramentas elétricas e acessórios",
-    "d": "Fundada em 1886 por Robert Bosch. A linha verde é voltada ao uso doméstico e a azul ao profissional, e tem fábrica no Brasil, em Campinas (SP).",
-    "u": "https://www.bosch.com/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "fábrica em Campinas (SP)"
-   },
-   {
-    "n": "Festool",
-    "local": "Wendlingen, Baden-Württemberg",
-    "faz": "Serras de trilho, lixadeiras, aspiradores, Domino",
-    "d": "Ferramentas elétricas de alto padrão pensadas como sistema. A fresadora Domino virou referência em espigas soltas.",
-    "u": "https://www.festool.com/",
-    "cat": "Grandes fabricantes",
-    "br": "ext"
-   },
-   {
-    "n": "Metabo",
-    "local": "Nürtingen, Baden-Württemberg",
-    "faz": "Ferramentas elétricas",
-    "d": "Fundada em 1924, conhecida pela robustez de furadeiras e esmerilhadeiras.",
-    "u": "https://www.metabo.com/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "site próprio para o Brasil e lojas brasileiras"
-   },
-   {
-    "n": "Fein",
-    "local": "Schwäbisch Gmünd-Bargau",
-    "faz": "Ferramentas elétricas e multiferramentas oscilantes",
-    "d": "Fundada em 1867, criou a primeira furadeira elétrica manual em 1895.",
-    "u": "https://fein.com/",
-    "cat": "Grandes fabricantes",
-    "br": "ext"
-   },
-   {
-    "n": "E.C. Emmerich (ECE)",
-    "local": "Remscheid",
-    "faz": "Plainas de madeira",
-    "d": "Fundada em 1852 em Remscheid, mantém viva a tradição alemã das plainas de madeira com chifre na frente, e criou o ajuste Primus em 1950.",
-    "u": "https://www.ecemmerich.de/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Kirschen (Two Cherries)",
-    "local": "Remscheid",
-    "faz": "Formões, goivas e ferramentas de entalhe",
-    "d": "Fabricante de ferramentas manuais desde 1858, da empresa Wilhelm Schmitt. Os formões de cabo de carpino (<em>Carpinus betulus</em>), com as duas cerejas na marca, estão em bancadas do mundo inteiro.",
-    "u": "https://www.kirschen.de/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Kunz",
-    "local": "Großbreitenbach, Turíngia",
-    "faz": "Plainas de ferro e cepilhos",
-    "d": "Plainas no padrão Bailey, cepilhos e plainas de bolso, feitos na Turíngia pela Tresselt, empresa fundada em 1910; uma alternativa europeia de preço intermediário.",
-    "u": "http://www.tresselt-gmbh.de/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "DICTUM",
-    "local": "Plattling, Baviera",
-    "faz": "Plainas, formões, serrotes, ferramentas japonesas, pedras de afiar e cursos",
-    "d": "Casa de ferramentas com raízes em 1848, recomeçada em 1948 em Metten, na Baixa Baviera. Tem linha própria de plainas, cepilhos e formões, um dos maiores catálogos de ferramentas japonesas da Europa, e oferece cursos de marcenaria e afiação.",
-    "u": "https://www.dictum.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   },
-   {
-    "n": "Fine Tools (marca própria Juuma)",
-    "local": "Berlim",
-    "faz": "Plainas Juuma: de bancada nº 4 a 7, de bisel para cima e de topo, de ferro e de bronze",
-    "d": "A Dieter Schmid Werkzeuge, de Berlim, mais conhecida como Fine Tools, tem a Juuma como marca própria de plainas, feitas na China. As de bancada seguem os melhores modelos americanos da primeira metade do século XX, com lâminas de aço carbono T10 a 61–63 HRC, num meio-termo de preço entre as plainas básicas e as premium.",
-    "u": "https://www.fine-tools.com/",
-    "cat": "Lojas",
-    "br": "ext"
-   },
-   {
-    "n": "Bessey",
-    "local": "Bietigheim-Bissingen",
-    "faz": "Grampos e sargentos",
-    "d": "Fundada em 1889, é uma das referências mundiais em grampos de aperto para marcenaria e metalurgia.",
-    "u": "https://www.bessey.de/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Würth",
-    "local": "Künzelsau",
-    "faz": "Fixação, ferramentas e químicos",
-    "d": "Fundada em 1945 como comércio de parafusos, virou uma das maiores distribuidoras de material de fixação do mundo, com operação no Brasil.",
-    "u": "https://www.wurth.com.br/",
-    "cat": "Lojas",
-    "br": "vende",
-    "br_nota": "Würth do Brasil, em Cotia (SP)"
-   },
-   {
-    "n": "Gedore",
-    "local": "Remscheid",
-    "faz": "Chaves, soquetes e torquímetros",
-    "d": "Fundada em 1919 pelos irmãos Dowidat. O nome junta Gebrüder, Dowidat e Remscheid.",
-    "u": "https://www.gedore.com/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "vende",
-    "br_nota": "Gedore do Brasil, fábrica em São Leopoldo (RS)"
-   },
-   {
-    "n": "Stahlwille",
-    "local": "Wuppertal",
-    "faz": "Chaves de boca, combinadas e torquímetros",
-    "d": "Fundada em 1862, é uma das referências mundiais em chaves forjadas de precisão.",
-    "u": "https://www.stahlwille.de/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   },
-   {
-    "n": "Hazet",
-    "local": "Remscheid",
-    "faz": "Chaves e ferramentas de aperto",
-    "d": "Fabricante tradicional de Remscheid, cidade alemã das ferramentas, fundada em 1868.",
-    "u": "https://www.hazet.de/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   },
-   {
-    "n": "Wera",
-    "local": "Wuppertal",
-    "faz": "Chaves de fenda, chaves combinadas e bits",
-    "d": "Fundada em 1936, ficou conhecida pelos cabos ergonômicos e pelas chaves com catraca.",
-    "u": "https://www.wera.de/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   },
-   {
-    "n": "Knipex",
-    "local": "Wuppertal",
-    "faz": "Alicates e chaves ajustáveis",
-    "d": "Fundada em 1882. O alicate-chave Knipex é admirado até por quem não é mecânico.",
-    "u": "https://www.knipex.com/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Áustria",
-  "id": "austria",
-  "itens": [
-   {
-    "n": "Felder Group (Felder, Hammer, Format-4)",
-    "local": "Hall in Tirol",
-    "faz": "Máquinas combinadas, serras de fita e serras esquadrejadeiras",
-    "d": "Fundada em 1956, fabrica máquinas na Áustria. A linha Hammer leva as serras de fita e combinadas europeias à oficina pequena.",
-    "u": "https://www.felder-group.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Suíça",
-  "id": "suica",
-  "itens": [
-   {
-    "n": "Pfeil",
-    "local": "Langenthal",
-    "faz": "Goivas e formões de entalhe",
-    "d": "Empresa familiar fundada em 1902, que faz goivas de entalhe desde 1942. As ferramentas já saem da fábrica afiadas e prontas para uso.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Suécia",
-  "id": "suecia",
-  "itens": [
-   {
-    "n": "Gränsfors Bruk",
-    "local": "Gränsfors",
-    "faz": "Machados e enxós forjados à mão",
-    "d": "Forja sueca fundada em 1902. Cada machado leva as iniciais do ferreiro que o forjou.",
-    "u": "https://www.gransforsbruk.com/",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "República Tcheca",
-  "id": "republica-tcheca",
-  "itens": [
-   {
-    "n": "Narex",
-    "local": "Bystřice pod Hostýnem",
-    "faz": "Formões, goivas e ferramentas de entalhe",
-    "d": "A fábrica foi fundada em 1919 por Václav Richter, e toda a produção ainda é feita na cidade de origem. Os formões têm ótima relação entre preço e qualidade, e a linha Richter é a de topo.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "vende",
-    "br_nota": "à venda em lojas brasileiras"
-   }
-  ]
- },
- {
-  "pais": "França",
-  "id": "franca",
-  "itens": [
-   {
-    "n": "Facom",
-    "local": "França",
-    "faz": "Chaves, soquetes e ferramentas de aperto",
-    "d": "Marca francesa fundada em 1918, referência em ferramentas para mecânica na Europa.",
-    "u": "https://www.facom.com/",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   },
-   {
-    "n": "UTIS",
-    "local": "Fegersheim, Alsácia",
-    "faz": "Grampos e sargentos",
-    "d": "Fabricante francês de grampos e sargentos de aperto para marcenaria.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Kity",
-    "local": "Bischwiller, Alsácia",
-    "faz": "Máquinas combinadas e serras de fita",
-    "d": "Marca francesa de máquinas para amadores, muito popular na Europa. Foi absorvida pela alemã Scheppach em 2004.",
-    "u": "https://www.scheppach.com/",
-    "cat": "Marcas históricas",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Espanha",
-  "id": "espanha",
-  "itens": [
-   {
-    "n": "Bellota",
-    "local": "Legazpi, País Basco",
-    "faz": "Ferramentas manuais e agrícolas",
-    "d": "Marca basca tradicional, de enxadas a formões e limas.",
-    "u": "https://www.bellota.com/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "Bellota Brasil, fábrica em Indaial (SC)"
-   },
-   {
-    "n": "Virutex",
-    "local": "Barcelona",
-    "faz": "Ferramentas elétricas para marcenaria e coladeiras de borda",
-    "d": "Fundada em 1962, especializada em ferramentas portáteis para quem trabalha com móveis e chapas.",
-    "u": "https://www.virutex.es/",
-    "cat": "Grandes fabricantes",
-    "br": "ext"
-   },
-   {
-    "n": "Irimo",
-    "local": "Espanha",
-    "faz": "Chaves e ferramentas de aperto",
-    "d": "Marca espanhola tradicional de chaves de boca e combinadas.",
-    "u": "",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Itália",
-  "id": "italia",
-  "itens": [
-   {
-    "n": "SCM Group / Minimax",
-    "local": "Rimini",
-    "faz": "Máquinas para marcenaria, da combinada à industrial",
-    "d": "Um dos maiores fabricantes mundiais de máquinas para madeira. A linha Minimax atende oficinas pequenas.",
-    "u": "https://www.scmgroup.com/",
-    "cat": "Máquinas e serras de fita",
-    "br": "vende",
-    "br_nota": "filial em São Bento do Sul (SC)"
-   },
-   {
-    "n": "Centauro",
-    "local": "Itália",
-    "faz": "Serras de fita",
-    "d": "Fabricante italiano de serras de fita para marcenaria e serraria.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Meber",
-    "local": "Itália",
-    "faz": "Serras de fita",
-    "d": "Fabricante italiano especializado em serras de fita.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Agazzani",
-    "local": "Itália",
-    "faz": "Serras de fita",
-    "d": "Fabricante italiano de serras de fita de volante grande.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Griggio",
-    "local": "Itália",
-    "faz": "Máquinas para marcenaria",
-    "d": "Fabricante italiano de máquinas, de serras esquadrejadeiras a serras de fita.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   },
-   {
-    "n": "Casadei Busellato",
-    "local": "Itália",
-    "faz": "Máquinas para marcenaria",
-    "d": "Fabricante italiano de máquinas profissionais, inclusive serras de fita.",
-    "u": "",
-    "cat": "Máquinas e serras de fita",
-    "br": "ext"
-   }
-  ]
- },
- {
-  "pais": "Japão",
-  "id": "japao",
-  "itens": [
-   {
-    "n": "Makita",
-    "local": "Anjo, Aichi",
-    "faz": "Ferramentas elétricas e a bateria",
-    "d": "Fundada em 1915. Tem fábrica no Brasil, em Ponta Grossa (PR), e uma das linhas a bateria mais amplas do mercado.",
-    "u": "https://www.makita.com.br/",
-    "cat": "Grandes fabricantes",
-    "br": "vende",
-    "br_nota": "Makita do Brasil, fábrica em Ponta Grossa (PR)"
-   },
-   {
-    "n": "HiKOKI (ex-Hitachi)",
-    "local": "Japão",
-    "faz": "Ferramentas elétricas",
-    "d": "A antiga divisão de ferramentas da Hitachi, rebatizada HiKOKI.",
-    "u": "https://www.hikoki-powertools.com/",
-    "cat": "Grandes fabricantes",
-    "br": "ext"
-   },
-   {
-    "n": "Okada (Z-Saw)",
-    "local": "Miki, Hyogo",
-    "faz": "Serrotes japoneses de lâmina trocável",
-    "d": "Fundada em 1943 em Miki, cidade de tradição ferreira. Os serrotes Z de lâmina trocável popularizaram o serrote de puxar no mundo.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Gyokucho",
-    "local": "Japão",
-    "faz": "Serrotes japoneses (ryoba, dozuki, kataba)",
-    "d": "Fabricante de serrotes de puxar muito usados fora do Japão, com lâminas de reposição.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Silky (UM:Kogyo)",
-    "local": "Ono, Hyogo",
-    "faz": "Serrotes de poda e serrotes de puxar",
-    "d": "Fundada em 1919. Ficou conhecida pelos serrotes dobráveis de poda, mas também faz serrotes para carpintaria.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Shapton",
-    "local": "Japão",
-    "faz": "Pedras de afiar cerâmicas",
-    "d": "Fabricante de pedras cerâmicas que cortam rápido e precisam de pouca água, muito usadas na afiação de formões e lâminas de plaina.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Naniwa",
-    "local": "Japão",
-    "faz": "Pedras de afiar",
-    "d": "Fabricante japonês de pedras de afiar sintéticas, das grossas às de acabamento espelhado.",
-    "u": "",
-    "cat": "Ferramentas manuais finas",
-    "br": "ext"
-   },
-   {
-    "n": "Koken",
-    "local": "Japão",
-    "faz": "Soquetes e chaves",
-    "d": "Fabricante japonês de soquetes e ferramentas de aperto de alta precisão.",
-    "u": "",
-    "cat": "Chaves e ferramentas de aperto",
-    "br": "ext"
-   }
-  ]
- }
+  {
+    "pais": "Brasil",
+    "id": "brasil",
+    "itens": [
+      {
+        "n": "Tramontina",
+        "local": "Carlos Barbosa, RS",
+        "faz": "Ferramentas manuais, elétricas e de jardinagem",
+        "d": "Nascida em 1911 como uma pequena ferraria na serra gaúcha, virou um dos maiores grupos industriais do país. Para a marcenaria, oferece formões, serrotes, martelos, grampos e uma linha de ferramentas elétricas.",
+        "u": "https://www.tramontina.com.br/",
+        "cat": "Grandes fabricantes",
+        "br": "nac",
+        "contato": "https://global.tramontina.com/atendimento",
+        "telefone": "+55 11 4861-3981",
+        "whatsapp": "+5511966023447",
+        "email": "atendimento@tramontina.com",
+        "logo": "media/fabricantes/tramontina.webp",
+        "logo_fonte": "https://commons.wikimedia.org/wiki/File:Logotipo_da_Tramontina_%282025%29.svg"
+      },
+      {
+        "n": "Vonder (OVD)",
+        "local": "Curitiba, PR",
+        "faz": "Ferramentas manuais, elétricas, máquinas e acessórios",
+        "d": "Marca da OVD, distribuidora paranaense que abastece lojas de ferragens de todo o país. É fácil de achar e cobre de grampos e sargentos a serras de bancada e lixadeiras.",
+        "u": "https://www.vonder.com.br/",
+        "cat": "Grandes fabricantes",
+        "br": "nac",
+        "contato": "https://www.vonder.com.br/pagTexto/fale-conosco",
+        "telefone": "0800 723 4762"
+      },
+      {
+        "n": "Gedore do Brasil",
+        "local": "São Leopoldo, RS",
+        "faz": "Chaves de boca, combinadas, soquetes e ferramentas de aperto",
+        "d": "Braço brasileiro do grupo alemão fundado em 1919 em Remscheid, com fábrica no Rio Grande do Sul. Chaves forjadas de qualidade industrial, feitas aqui.",
+        "u": "https://www.gedore.com.br/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "nac",
+        "contato": "https://www.gedore.com.br/atendimento",
+        "telefone": "+55 51 3589-9200",
+        "email": "gedore@gedore.com.br"
+      },
+      {
+        "n": "Schulz",
+        "local": "Joinville, SC",
+        "faz": "Compressores, furadeiras de coluna e máquinas",
+        "d": "Conhecida pelos compressores, a catarinense também vende máquinas de oficina, entre elas furadeiras de coluna, peça útil para furos exatos em marcenaria.",
+        "u": "https://www.schulz.com.br/",
+        "cat": "Máquinas e serras de fita",
+        "br": "nac",
+        "contato": "https://www.schulz.com.br/pt_BR/contato",
+        "telefone": "0800 347 4141",
+        "whatsapp": "+554734518338",
+        "email": "sac@schulz.com.br"
+      },
+      {
+        "n": "Maksiwa",
+        "local": "Paraná",
+        "faz": "Máquinas para marcenaria: serras, desengrossos, tupias, furadeiras",
+        "d": "Fabricante paranaense de máquinas para marcenarias pequenas e médias, de serras circulares de bancada a desempenadeiras e serras de fita.",
+        "u": "https://www.maksiwa.com.br/",
+        "cat": "Máquinas e serras de fita",
+        "br": "nac",
+        "contato": "https://maksiwa.com.br/suporte/",
+        "telefone": "+55 41 3621-3218",
+        "whatsapp": "+5541992818637",
+        "email": "suporte@maksiwa.com.br"
+      },
+      {
+        "n": "Ferramentas Santa Catarina (Ferrasc)",
+        "local": "Ituporanga, SC",
+        "faz": "Furadeiras de bancada, ferramentas de funilaria, cilindros hidráulicos",
+        "d": "Há mais de 60 anos no Vale do Itajaí. Para a oficina, o que interessa são as furadeiras de bancada de ferro fundido, modelos FRB180 (mesa fixa) e FRB181, robustas e feitas no Brasil.",
+        "u": "https://www.ferrasc.com.br/produtos/furadeiras-de-bancada",
+        "cat": "Máquinas e serras de fita",
+        "br": "nac",
+        "contato": "https://www.ferrasc.com.br/contato",
+        "telefone": "+55 47 3533-1142",
+        "email": "comercial@ferrasc.com.br",
+        "whatsapp": "+5547999204100"
+      },
+      {
+        "n": "Raimann",
+        "local": "Brasil",
+        "faz": "Lixadeiras orbitais de meia folha (RTS-1 e RTS-2)",
+        "d": "As lixadeiras amarelas e parrudas que muita marcenaria brasileira usa há décadas. São dois modelos: a RTS-1, de carcaça inteira de alumínio e 3,9 kg, e a RTS-2, de náilon, com motor blindado contra pó fino. O motor de indução não tem escovas, correias nem engrenagens, a voltagem troca de 110 para 220 V e a base leva exatamente meia folha de lixa.",
+        "u": "https://raimann.com.br/",
+        "cat": "Máquinas e serras de fita",
+        "br": "nac",
+        "contato": "https://raimann.com.br/contato.html",
+        "telefone": "+55 11 4899-5566",
+        "whatsapp": "+5511977273649",
+        "email": "vendas@raimann.com.br"
+      },
+      {
+        "n": "Manrod",
+        "local": "Brasil",
+        "faz": "Morsas, furadeiras, lixadeiras de bancada e de cinta oscilante, serras de fita, tornos",
+        "d": "Marca tradicional de máquinas e ferramentas de oficina. Para a madeira, tem lixadeiras de eixo e cinta oscilante, tornos e serras de fita.",
+        "u": "https://www.manrod.com.br/",
+        "cat": "Máquinas e serras de fita",
+        "br": "nac",
+        "contato": "https://manrod.com.br/assistencia-tecnica/",
+        "telefone": "+55 11 2227-8380",
+        "whatsapp": "+5511985411806",
+        "nota": "WhatsApp de assistência técnica.",
+        "email": "assistenciatecnica@manrod.com.br"
+      },
+      {
+        "n": "Motomil",
+        "local": "Brasil",
+        "faz": "Furadeiras de bancada e de coluna, compressores, máquinas",
+        "d": "Marca muito presente nas lojas de ferramentas do país, com furadeiras de bancada e de coluna indicadas para marcenaria, carpintaria e artesanato.",
+        "u": "https://gmeg.com.br/",
+        "cat": "Máquinas e serras de fita",
+        "br": "nac",
+        "contato": "https://gmeg.com.br/faq/",
+        "telefone": "0800 723 4150",
+        "email": "sac@gmegastec.com.br",
+        "nota": "SAC do fabricante Grupo GMEG."
+      },
+      {
+        "n": "Ferrari",
+        "local": "Brasil",
+        "faz": "Furadeiras de bancada, lixadeiras combinadas, esmeris e bombas",
+        "d": "Marca brasileira conhecida pelas bombas d'água e pelas máquinas de bancada de entrada, como a furadeira FG-13 e a lixadeira combinada de disco e cinta.",
+        "u": "https://ferrarinet.com.br/",
+        "cat": "Máquinas e serras de fita",
+        "br": "nac",
+        "contato": "https://ferrarinet.com.br/",
+        "whatsapp": "+551121057500",
+        "email": "atendimento@ferrarinet.com.br"
+      },
+      {
+        "n": "Baldan",
+        "local": "Interior de São Paulo",
+        "faz": "Máquinas para marcenaria",
+        "d": "Nome tradicional da indústria paulista de máquinas. A linha de marcenaria inclui serras, desempenadeiras e tupias, e incorporou modelos que eram da antiga Penedo.",
+        "u": "https://baldan.ind.br/",
+        "cat": "Máquinas e serras de fita",
+        "br": "nac",
+        "contato": "https://baldan.ind.br/contato",
+        "telefone": "+55 16 3251-9800",
+        "email": "contato@baldan.ind.br"
+      },
+      {
+        "n": "Indfema",
+        "local": "São Leopoldo, RS",
+        "faz": "Discos de serra, fresas, cabeçotes, brocas e facas para desempenadeira e desengrossadeira",
+        "d": "Fabricante gaúcha de ferramentas de corte para madeira, com mais de mil pontos de venda no Brasil e exportação. As facas da desempenadeira Maksiwa da minha oficina são Indfema.",
+        "u": "https://indfema.com.br/",
+        "cat": "Ferramentas de corte para máquinas",
+        "br": "nac",
+        "contato": "https://indfema.com.br/contato",
+        "telefone": "+55 51 3568-2888",
+        "whatsapp": "+5551999838321",
+        "email": "indfema@indfema.com.br"
+      },
+      {
+        "n": "Ramada",
+        "local": "Brasil",
+        "faz": "Serrotes",
+        "d": "Serrote brasileiro de longa tradição, presente há décadas nas caixas de ferramentas de carpinteiros e marceneiros do país.",
+        "u": "https://www.ramadaferramentas.com.br/",
+        "cat": "Ferramentas manuais finas",
+        "br": "nac",
+        "contato": "https://www.ramadaferramentas.com.br/card",
+        "telefone": "+55 51 3637-4800",
+        "whatsapp": "+5551995919257",
+        "email": "vendas@ramadaferramentas.com.br"
+      },
+      {
+        "n": "Carbografite",
+        "local": "Brasil",
+        "faz": "Abrasivos, rebolos e pedras de afiar",
+        "d": "Fabricante nacional de abrasivos. Suas pedras e rebolos são porta de entrada barata para aprender a afiar.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "nac",
+        "contato": "https://www.carbografite.com.br/contato",
+        "telefone": "+55 24 2222-9900",
+        "email": "sac@carbografite.com.br"
+      },
+      {
+        "n": "Tekbond",
+        "local": "Embu das Artes, SP",
+        "faz": "Colas e adesivos",
+        "d": "Fundada em 2002 e comprada pela Saint-Gobain em 2017. Colas de madeira, instantâneas e de contato que aparecem em quase toda oficina brasileira.",
+        "u": "https://www.tekbond.com.br/",
+        "cat": "Grandes fabricantes",
+        "br": "nac",
+        "contato": "https://www.tekbond.com.br/fale-conosco",
+        "telefone": "+55 11 4785-6600",
+        "email": "sac@tekbond.com.br",
+        "nota": "Digite 2 para o SAC."
+      },
+      {
+        "n": "Silmar Rodrigues",
+        "local": "Puxinanã, PB",
+        "faz": "Plainas de madeira, brunidores, martelos de ajuste, facas de marcação",
+        "d": "No interior da Paraíba, um artesão dá forma à madeira e ao metal. Suas plainas de topo (a comum e a mini) e as equivalentes às nº 3 e nº 4, em jatobá (<em>Hymenaea courbaril</em>), são vendidas na RMW Tools.",
+        "u": "",
+        "cat": "Artesãos",
+        "br": "nac",
+        "contato": "https://www.megafeiradehobbismo.com.br/expositor/silmar_rodrigues_ferramentas",
+        "whatsapp": "+5583986422814",
+        "email": "silmarjogos@gmail.com",
+        "nota": "Contato comercial publicado pelo artesão em seu perfil de expositor."
+      },
+      {
+        "n": "RMW Tools — Ricardo Morcegão Woodworking",
+        "local": "São Paulo, SP",
+        "faz": "Plainas, guilherme, plaina de fundo, graminho de roda, morsas",
+        "d": "Ricardo Morcegão se apresenta como fabricante de ferramentas e organizador da MEGA Feira de Hobbismo. A loja é uma vitrine do trabalho manual brasileiro: reúne as ferramentas dele e as de outros artesãos.",
+        "u": "https://www.rmwtools.com.br",
+        "cat": "Artesãos",
+        "br": "nac",
+        "contato": "https://www.megafeiradehobbismo.com.br/rmw",
+        "whatsapp": "+5511985143765",
+        "email": "ricardomorcegao@gmail.com"
+      },
+      {
+        "n": "Invicta",
+        "local": "Limeira, SP",
+        "faz": "Máquinas para madeira: serras de fita, desempenadeiras, tupias, tornos",
+        "d": "Já foi a maior fabricante de máquinas para madeira da América do Sul. Entre 1974 e 1984 foi administrada pela Rockwell, depois virou Invicta-Delta sob a Pentair e, em 1992, passou ao grupo Vigorelli. As máquinas antigas, de ferro fundido, ainda circulam muito no mercado de usados.",
+        "u": "",
+        "cat": "Marcas históricas",
+        "br": "nac"
+      },
+      {
+        "n": "Acerbi",
+        "local": "Brasil",
+        "faz": "Máquinas para madeira",
+        "d": "Marca antiga de máquinas de marcenaria. Hoje aparece quase só no mercado de usados, onde suas peças de ferro fundido ainda são procuradas.",
+        "u": "",
+        "cat": "Marcas históricas",
+        "br": "nac"
+      },
+      {
+        "n": "Leo Madeiras",
+        "local": "São Paulo e outras cidades",
+        "faz": "Chapas, ferragens, ferramentas e máquinas",
+        "d": "Rede especializada em material para marcenaria, com lojas físicas e loja on-line.",
+        "u": "https://www.leomadeiras.com.br/",
+        "cat": "Lojas",
+        "br": "loja",
+        "contato": "https://www.leomadeiras.com.br/institucional/politicas-de-entrega",
+        "telefone": "0800 591 0127"
+      },
+      {
+        "n": "Loja do Mecânico",
+        "local": "Loja on-line",
+        "faz": "Ferramentas manuais, elétricas e máquinas",
+        "d": "Grande varejista on-line de ferramentas, útil para comparar marcas nacionais e importadas.",
+        "u": "https://www.lojadomecanico.com.br/",
+        "cat": "Lojas",
+        "br": "loja",
+        "contato": "https://www.lojadomecanico.com.br/institucional/atendimento",
+        "telefone": "0800 053 6722",
+        "whatsapp": "+558000536722",
+        "email": "corporativo@lojadomecanico.com.br",
+        "nota": "E-mail de vendas corporativas."
+      },
+      {
+        "n": "Inmes",
+        "local": "Braço do Norte, SC",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Serras, coladeiras e exaustão",
+        "u": "https://inmes.com.br/",
+        "contato": "https://inmes.com.br/central-de-vendas/",
+        "d": "Faz máquinas tanto para marcenaria como para molduraria. Mantém um canal de assistência técnica separado da central comercial.",
+        "br": "nac",
+        "telefone": "+55 48 3651-2300",
+        "email": "vendas@inmes.com.br"
+      },
+      {
+        "n": "Verry Máquinas",
+        "local": "Uberlândia, MG",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Esquadrejadeiras",
+        "u": "https://verrymaquinas.com/",
+        "contato": "https://verrymaquinas.com/contato/",
+        "d": "Fabricante de esquadrejadeiras para corte de painéis. O catálogo separa os modelos e a marca mantém assistência técnica.",
+        "br": "nac",
+        "whatsapp": "+553432918100",
+        "email": "faleconosco@verrymaquinas.com"
+      },
+      {
+        "n": "Smartmaq",
+        "local": "São Bento do Sul, SC",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Esquadrejadeiras, coladeiras e CNC",
+        "u": "https://smartmaq.com.br/",
+        "contato": "https://smartmaq.com.br/contato/",
+        "d": "Oferece coladeiras distintas para bordas retas e curvas, além de seccionadoras e routers CNC. Disponibiliza manuais e assistência.",
+        "br": "nac",
+        "telefone": "+55 47 3635-6715",
+        "whatsapp": "+5547997710129",
+        "email": "atendimento@smartmaq.com.br"
+      },
+      {
+        "n": "Holz Máquinas",
+        "local": "São Bento do Sul, SC",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Esquadrejadeiras, refiladoras e exaustão",
+        "u": "https://holzmaquinas.com.br/",
+        "contato": "https://holzmaquinas.com.br/contato-holz-maquinas/",
+        "d": "As séries de esquadrejadeiras têm diferentes comprimentos de corte. Também faz coladeiras, mesas e guias.",
+        "br": "nac",
+        "telefone": "+55 47 3635-0067",
+        "email": "contato@holzmaquinas.com.br"
+      },
+      {
+        "n": "Usikraft",
+        "local": "Paraná",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Routers CNC e centros de furação",
+        "u": "https://usikraft.com.br/",
+        "contato": "https://usikraft.com.br/contato/",
+        "d": "A linha atende ao processamento de painéis e à produção moveleira, com máquinas de corte, colagem e furação.",
+        "br": "nac",
+        "telefone": "+55 41 99734-0227",
+        "email": "comercial@usikraft.com.br"
+      },
+      {
+        "n": "Mach CNC",
+        "local": "Jaraguá do Sul, SC",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Routers CNC e coladeiras",
+        "u": "https://machcnc.com.br/segmento/marcenaria/",
+        "contato": "https://machcnc.com.br/segmento/marcenaria/",
+        "d": "Tem uma seção de marcenaria para comparar equipamentos de corte e usinagem de chapas por aplicação.",
+        "br": "nac",
+        "whatsapp": "+554732731663",
+        "email": "administrativo@machcnc.com.br"
+      },
+      {
+        "n": "Rometal",
+        "local": "Rio Grande do Sul",
+        "cat": "Ferragens para móveis",
+        "faz": "Sistemas deslizantes",
+        "u": "https://www.rometal.com.br/",
+        "contato": "https://www2.rometal.com.br/contato",
+        "d": "Faz ferragens para portas e divisórias. O catálogo distingue sistemas por peso da folha, tipo de instalação e aplicação.",
+        "br": "nac",
+        "whatsapp": "+5554996708612",
+        "email": "sac@rometal.com.br"
+      },
+      {
+        "n": "FGVTN",
+        "local": "Curitiba, PR",
+        "cat": "Ferragens para móveis",
+        "faz": "Corrediças, rodízios e ferragens de união",
+        "u": "https://www.fgvtn.com.br/",
+        "contato": "https://www.fgvtn.com.br/fale-conosco",
+        "d": "Faz ferragens para montagem e movimentação de móveis. O site lista revendas e opções de treinamento.",
+        "br": "nac",
+        "telefone": "+55 41 2107-4411",
+        "email": "sac@fgvtn.com.br"
+      },
+      {
+        "n": "Bigfer",
+        "local": "Farroupilha, RS",
+        "cat": "Ferragens para móveis",
+        "faz": "Suportes, guias e carrinhos para portas",
+        "u": "https://www.bigfer.com.br/",
+        "contato": "https://www.bigfer.com.br/suporte/",
+        "d": "Tem unidades no RS e no PR e um canal próprio de suporte. O e-mail publicado é do setor de exportação.",
+        "br": "nac",
+        "telefone": "+55 54 2109-2940",
+        "email": "exportacion@bigfer.com.br"
+      },
+      {
+        "n": "Metalnox Ferragens",
+        "local": "Jaraguá do Sul, SC",
+        "cat": "Ferragens para móveis",
+        "faz": "Acessórios e componentes moveleiros",
+        "u": "https://www.metalnoxferragens.com.br/",
+        "contato": "https://www.metalnoxferragens.com.br/entre-em-contato",
+        "d": "O catálogo organiza os acessórios por aplicação. A marca também lista seus representantes.",
+        "br": "nac",
+        "whatsapp": "+554721074851",
+        "email": "vendas@metalnoxferragens.com.br"
+      },
+      {
+        "n": "Eucatex",
+        "local": "São Paulo",
+        "cat": "Painéis e chapas",
+        "faz": "MDF, portas e materiais para interiores",
+        "u": "https://www.eucatex.com.br/paineis/produto/paineis-mdf",
+        "contato": "https://www.eucatex.com.br/fale-conosco/1687",
+        "d": "Mantém linhas distintas de painéis, portas e acabamentos. Consulte a ficha técnica para escolher um painel pela aplicação.",
+        "br": "nac",
+        "telefone": "+55 11 4028-9090",
+        "email": "atendimento@eucatex.com.br"
+      },
+      {
+        "n": "Placas do Brasil",
+        "local": "Espírito Santo",
+        "cat": "Painéis e chapas",
+        "faz": "MDF e painéis decorativos",
+        "u": "https://placasdobrasil.com.br/",
+        "contato": "https://placasdobrasil.com.br/en/contat-us/",
+        "d": "Faz painéis de fibra para móveis e interiores. Oferece consulta de padrões, amostras e revendas.",
+        "br": "nac",
+        "telefone": "+55 27 3010-5000",
+        "email": "sac@placasdobrasil.com.br"
+      },
+      {
+        "n": "Flora MDF",
+        "local": "Pará",
+        "cat": "Painéis e chapas",
+        "faz": "MDF para mobiliário e decoração",
+        "u": "https://www.floraplac.com.br/",
+        "contato": "https://www.floraplac.com.br/pt-br/fale-conosco",
+        "d": "Apresenta os padrões de superfície no site e separa o atendimento comercial do serviço ao consumidor.",
+        "br": "nac",
+        "telefone": "+55 91 3729-1756",
+        "email": "sac.flora@floramdf.com"
+      },
+      {
+        "n": "Montana Química",
+        "local": "São Paulo, SP",
+        "cat": "Acabamento e adesivos",
+        "faz": "Acabamento e preservação de madeira",
+        "u": "https://montana.com.br/",
+        "contato": "https://montana.com.br/fale-conosco/",
+        "d": "O portfólio inclui a linha Osmocolor. O site indica revendas para pessoas físicas e canal de atendimento técnico.",
+        "br": "nac",
+        "telefone": "+55 11 3201-0200",
+        "email": "montana@montana.com.br"
+      },
+      {
+        "n": "Farben",
+        "local": "Içara, SC",
+        "cat": "Acabamento e adesivos",
+        "faz": "Tintas, primers e revestimentos",
+        "u": "https://www.farben.com.br/",
+        "contato": "https://www.farben.com.br/contato",
+        "d": "Tem linha moveleira com primers e acabamentos como PU, além de catálogos e indicação de representantes.",
+        "br": "nac",
+        "telefone": "+55 48 2101-4300",
+        "email": "farben@farben.com.br"
+      }
+    ]
+  },
+  {
+    "pais": "Argentina",
+    "id": "argentina",
+    "itens": [
+      {
+        "n": "Gamma Herramientas",
+        "local": "Argentina",
+        "faz": "Ferramentas elétricas, máquinas e acessórios",
+        "d": "Marca argentina de ferramentas elétricas e máquinas para oficina, muito vista nas lojas de ferragens do país.",
+        "u": "",
+        "cat": "Grandes fabricantes",
+        "br": "ext",
+        "contato": "https://www.gammaherramientas.com.ar/preguntas-frecuentes/",
+        "telefone": "+54 11 4708-3300",
+        "email": "info@simpa.com.ar",
+        "nota": "Ramal 0."
+      },
+      {
+        "n": "Biassoni",
+        "local": "Argentina",
+        "faz": "Ferramentas manuais",
+        "d": "Marca argentina tradicional de ferramentas manuais.",
+        "u": "",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext",
+        "contato": "https://biassoni.com.ar/contacto/",
+        "telefone": "+54 3496 423642",
+        "email": "web@biassoni.com.ar"
+      },
+      {
+        "n": "Bremen",
+        "local": "Argentina",
+        "faz": "Ferramentas manuais e elétricas",
+        "d": "Marca argentina de ferramentas manuais e acessórios de amplo uso.",
+        "u": "",
+        "cat": "Grandes fabricantes",
+        "br": "ext",
+        "contato": "https://www.brementools.com/soporte-contacto",
+        "whatsapp": "+5491128694634"
+      },
+      {
+        "n": "Fremech",
+        "local": "Buenos Aires",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Fresas, brocas e serras",
+        "u": "https://www.fremech.com.ar/",
+        "contato": "https://www.fremech.com.ar/contactos.html",
+        "d": "Faz ferramentas de precisão para madeira, incluindo adaptadores, ferramentas diamantadas e lâminas de serra de fita.",
+        "br": "ext",
+        "telefone": "+54 9 11 5878-3465",
+        "email": "ventas@fremech.com.ar"
+      },
+      {
+        "n": "Frund Stark",
+        "local": "Rafaela, Santa Fe",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Fresas CNC, discos e lâminas",
+        "u": "https://www.frund-stark.com.ar/",
+        "contato": "https://www.frund-stark.com.ar/contacto/",
+        "d": "Fabrica e afia ferramentas de corte. Além de cabeçotes e lâminas, oferece reparo de ferramentas.",
+        "br": "ext",
+        "telefone": "+54 3492 422784",
+        "whatsapp": "+5493492636896",
+        "email": "ventas@frund-stark.com.ar"
+      },
+      {
+        "n": "WoodTools Argentina",
+        "local": "Avellaneda, Buenos Aires",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Fresas e ferramentas especiais",
+        "u": "https://www.woodtools.com.ar/",
+        "contato": "https://www.woodtools.com.ar/ruta-contactanos/HTML/formulario-mail.html",
+        "d": "Produz fresas para ranhuras, espigas e molduras, inclusive sob encomenda. Também distribui ferramentas Freud na Argentina.",
+        "br": "ext",
+        "telefone": "+54 11 4218-1700",
+        "email": "ventas@woodtools.com.ar"
+      },
+      {
+        "n": "Fiplasto",
+        "local": "Ramallo, Buenos Aires",
+        "cat": "Painéis e chapas",
+        "faz": "Chapas de fibra Chapadur",
+        "u": "https://fiplasto.com.ar/",
+        "contato": "https://fiplasto.com.ar/contacto/",
+        "d": "Faz chapas de fibra de eucalipto de alta densidade com usos industriais e em peças de mobiliário, além de móveis para montar.",
+        "br": "ext",
+        "telefone": "+54 3407 423000",
+        "email": "info@fiplasto.com.ar"
+      }
+    ]
+  },
+  {
+    "pais": "Estados Unidos",
+    "id": "eua",
+    "itens": [
+      {
+        "n": "Stanley",
+        "local": "New Britain, Connecticut",
+        "faz": "Plainas, formões, trenas, esquadros",
+        "d": "Fundada em 1843 em New Britain. A plaina de ferro moderna veio da Stanley Rule & Level, que em 1869 comprou as patentes de Leonard Bailey e fabricou as plainas numeradas de 1 a 8; as duas empresas se uniram em 1920. As Stanley antigas continuam entre as plainas mais usadas e restauradas do mundo.",
+        "u": "https://www.stanleytools.com/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "Stanley Black & Decker do Brasil"
+      },
+      {
+        "n": "DeWalt",
+        "local": "Towson, Maryland",
+        "faz": "Ferramentas elétricas e máquinas",
+        "d": "Começou em 1924 com a serra radial de Raymond DeWalt. Hoje é uma das marcas profissionais mais vendidas, de parafusadeiras a serras de esquadria.",
+        "u": "https://www.dewalt.com/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "Stanley Black & Decker do Brasil",
+        "logo": "media/fabricantes/dewalt.webp",
+        "logo_fonte": "https://commons.wikimedia.org/wiki/File:DeWalt_Logo.svg"
+      },
+      {
+        "n": "Milwaukee Tool",
+        "local": "Brookfield, Wisconsin",
+        "faz": "Ferramentas elétricas e a bateria",
+        "d": "Fundada em 1924, ficou famosa pelas furadeiras robustas e hoje é forte nas ferramentas a bateria.",
+        "u": "https://www.milwaukeetool.com/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "à venda em grandes lojas brasileiras",
+        "logo": "media/fabricantes/milwaukeetool.webp",
+        "logo_fonte": "https://commons.wikimedia.org/wiki/File:Milwaukee_Logo.svg"
+      },
+      {
+        "n": "Black & Decker",
+        "local": "Towson, Maryland",
+        "faz": "Ferramentas elétricas",
+        "d": "Fundada em 1910 e responsável por popularizar a furadeira elétrica portátil. Hoje integra o mesmo grupo de Stanley e DeWalt.",
+        "u": "https://www.blackanddecker.com/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "Black & Decker do Brasil",
+        "logo": "media/fabricantes/blackdecker.webp",
+        "logo_fonte": "https://commons.wikimedia.org/wiki/File:Black%2BDecker_Logo.svg"
+      },
+      {
+        "n": "Delta Machinery",
+        "local": "Estados Unidos",
+        "faz": "Serras de bancada, serras de fita, tornos",
+        "d": "Nascida em Milwaukee, passou à Rockwell em 1945, à Pentair em 1981, à Black & Decker em 2004 e, em 2011, à taiwanesa Chang Type Industrial. As Delta e Rockwell antigas são clássicos das oficinas americanas.",
+        "u": "https://www.deltamachinery.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Powermatic",
+        "local": "La Vergne, Tennessee",
+        "faz": "Serras de bancada, serras de fita, desengrossos",
+        "d": "Nome de máquinas pesadas e duráveis, hoje parte do grupo JPW, o mesmo da Jet.",
+        "u": "https://www.powermatic.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Jet",
+        "local": "La Vergne, Tennessee",
+        "faz": "Máquinas de marcenaria e metalurgia",
+        "d": "Linha de máquinas de preço intermediário do grupo JPW, com serras de fita, tornos e lixadeiras.",
+        "u": "https://www.jettools.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Laguna Tools",
+        "local": "Estados Unidos",
+        "faz": "Serras de fita, máquinas e CNC",
+        "d": "Fundada em 1983 na Califórnia, ficou conhecida pelas serras de fita de inspiração europeia, de ferro fundido e volante grande.",
+        "u": "https://lagunatools.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Grizzly Industrial",
+        "local": "Bellingham, Washington",
+        "faz": "Serras de fita e máquinas em geral",
+        "d": "Fundada em 1983, vende direto ao consumidor um catálogo enorme de máquinas, das serras de fita de bancada às industriais.",
+        "u": "https://www.grizzly.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Shop Fox",
+        "local": "Bellingham, Washington",
+        "faz": "Máquinas e acessórios",
+        "d": "Segunda marca do grupo Grizzly, com serras de fita, desengrossos e acessórios.",
+        "u": "https://www.shopfox.biz/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Rikon",
+        "local": "Massachusetts",
+        "faz": "Serras de fita, tornos, afiadores",
+        "d": "Marca americana de máquinas para pequenas oficinas, muito procurada pelas serras de fita de 14 polegadas.",
+        "u": "https://rikontools.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Harvey Industries",
+        "local": "Nanjing, China (escritório na Califórnia)",
+        "faz": "Serras de fita e de bancada (linhas Alpha e Ambassador)",
+        "d": "Fundada em 1999 em Nanjing, na China, passou duas décadas fabricando máquinas para outras marcas na América do Norte, enquanto no resto do mundo vendia com o próprio nome (a serra dos artigos de Máquinas é uma HW616 de 2011). Nos EUA, lançou a linha Ambassador em 2020, com uma serra de fita de 14 polegadas. É também a dona da Bridge City Tool Works.",
+        "u": "https://www.harveywoodworking.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext",
+        "contato": "https://www.harveywoodworking.com/pages/contact-us",
+        "telefone": "+1 888 211 0397",
+        "email": "info@harveywoodworking.com",
+        "nota": "Atendimento nos Estados Unidos. O número 888 pode não aceitar chamadas internacionais."
+      },
+      {
+        "n": "SawStop",
+        "local": "Tualatin, Oregon",
+        "faz": "Serras de bancada com freio de segurança",
+        "d": "Criada por Steve Gass, que inventou um sistema que detecta o contato do disco com a pele e o para em milésimos de segundo. Mudou a conversa sobre segurança em serras de bancada.",
+        "u": "https://www.sawstop.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Irwin Tools",
+        "local": "Estados Unidos",
+        "faz": "Grampos, brocas, serrotes e formões",
+        "d": "Marca de ferramentas manuais que hoje carrega o nome Marples nos formões e os grampos Quick-Grip, de aperto com uma mão.",
+        "u": "https://www.irwin.com/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "Irwin Industrial Tool Ferramentas do Brasil"
+      },
+      {
+        "n": "Estwing",
+        "local": "Rockford, Illinois",
+        "faz": "Martelos e machadinhas",
+        "d": "Fundada em 1923, ficou famosa pelos martelos forjados numa peça só de aço, cabeça e cabo juntos.",
+        "u": "https://www.estwing.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Lie-Nielsen Toolworks",
+        "local": "Warren, Maine",
+        "faz": "Plainas, serrotes, formões, raspadores",
+        "d": "Fundada em 1981 com um propósito quase teimoso: voltar a fabricar nos EUA ferramentas manuais de primeira linha e devolver à bancada desenhos clássicos fora de linha. É mais conhecida pelas plainas de bronze e ferro fundido.",
+        "u": "https://www.lie-nielsen.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Blue Spruce Toolworks",
+        "local": "Oregon",
+        "faz": "Formões de rabo de andorinha, facas de marcação, maços",
+        "d": "Pequena oficina de ferramentas de acabamento impecável, feitas para passar de uma geração a outra; famosa pelos formões e pelas facas de marcação.",
+        "u": "https://www.bluesprucetoolworks.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Bad Axe Tool Works",
+        "local": "La Crosse, Wisconsin",
+        "faz": "Serrotes de costas e serrotes de bancada",
+        "d": "Fundada em 2009, tornou-se uma das principais fabricantes americanas de serrotes, cada dente afiado e travado à mão.",
+        "u": "https://www.badaxetoolworks.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Benchcrafted",
+        "local": "Iowa",
+        "faz": "Morsas e ferragens para bancada",
+        "d": "Desde 2005 faz o que segura a peça enquanto a mão trabalha: morsas de perna, morsas de cauda, morsas Moxon e outros acessórios das bancadas de marceneiro mais conhecidas.",
+        "u": "https://benchcrafted.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Bridge City Tool Works",
+        "local": "Montclair, Califórnia",
+        "faz": "Esquadros, instrumentos de medição e marcação, plainas e o Jointmaker Pro",
+        "d": "Fundada em 1983 em Portland, Oregon, pelo designer John Economaki, ficou famosa por ferramentas de medição e marcação de desenho único, quase joias de bancada. Desde 2018 pertence à Harvey Industries, que também fabrica as ferramentas, e o escritório fica na Califórnia.",
+        "u": "https://bridgecitytools.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Starrett",
+        "local": "Athol, Massachusetts",
+        "faz": "Esquadros, réguas, instrumentos de medição e serras de fita",
+        "d": "Fundada em 1880, é referência em instrumentos de precisão. Tem fábrica no Brasil, em Itu (SP), e também fabrica lâminas de serra de fita.",
+        "u": "https://www.starrett.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "vende",
+        "br_nota": "fábrica em Itu (SP)"
+      },
+      {
+        "n": "Woodpeckers",
+        "local": "Strongsville, Ohio",
+        "faz": "Esquadros, réguas e gabaritos de precisão",
+        "d": "Fabricante de instrumentos de marcação usinados em alumínio, muito populares entre marceneiros amadores.",
+        "u": "https://www.woodpeck.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Kreg",
+        "local": "Iowa",
+        "faz": "Gabaritos de parafuso oblíquo (pocket hole) e acessórios",
+        "d": "Ficou famosa pelo gabarito de furo oblíquo, que facilita montar móveis com parafusos escondidos.",
+        "u": "https://www.kregtool.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "vende",
+        "br_nota": "à venda em lojas brasileiras"
+      },
+      {
+        "n": "Klein Tools",
+        "local": "Illinois",
+        "faz": "Alicates, chaves e ferramentas de aperto",
+        "d": "Empresa familiar fundada em 1857, referência em ferramentas para eletricistas.",
+        "u": "https://www.kleintools.com/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      },
+      {
+        "n": "Snap-on",
+        "local": "Kenosha, Wisconsin",
+        "faz": "Chaves, soquetes e ferramentas de aperto",
+        "d": "Fundada em 1920 com a ideia dos soquetes intercambiáveis. Topo de linha em chaves para mecânica.",
+        "u": "https://www.snapon.com/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      },
+      {
+        "n": "Disston",
+        "local": "Filadélfia, Pensilvânia",
+        "faz": "Serrotes",
+        "d": "Fundada por Henry Disston em 1840, chegou a ser a maior fábrica de serrotes do mundo. Os serrotes Disston antigos são caçados e restaurados até hoje.",
+        "u": "",
+        "cat": "Marcas históricas",
+        "br": "ext"
+      },
+      {
+        "n": "Woodcraft",
+        "local": "Estados Unidos",
+        "faz": "Ferramentas, madeiras e cursos",
+        "d": "Rede de lojas especializada em marcenaria, com unidades em vários estados e loja on-line.",
+        "u": "https://www.woodcraft.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "Rockler",
+        "local": "Medina, Minnesota",
+        "faz": "Ferramentas, ferragens e gabaritos",
+        "d": "Rede de lojas de marcenaria com marca própria de gabaritos e acessórios.",
+        "u": "https://www.rockler.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "Highland Woodworking",
+        "local": "Atlanta, Geórgia",
+        "faz": "Ferramentas manuais, livros e cursos",
+        "d": "Loja tradicional para quem trabalha com ferramentas manuais, com boa seleção de plainas, formões e livros.",
+        "u": "https://www.highlandwoodworking.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "Tools for Working Wood",
+        "local": "Brooklyn, Nova York",
+        "faz": "Ferramentas manuais (marca própria Gramercy Tools)",
+        "d": "Loja e fabricante de ferramentas manuais de inspiração histórica, como serrotes de costas e serras de arco.",
+        "u": "https://www.toolsforworkingwood.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "The Japan Woodworker",
+        "local": "Estados Unidos",
+        "faz": "Serrotes, formões e plainas japonesas",
+        "d": "Loja especializada em ferramentas japonesas de marcenaria.",
+        "u": "https://www.japanwoodworker.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "3M",
+        "local": "Estados Unidos",
+        "faz": "Abrasivos, fitas e materiais de acabamento",
+        "d": "A linha industrial inclui discos e outros abrasivos para preparação de superfícies. Consulte o catálogo por material, grão e tipo de suporte.",
+        "u": "https://www.3m.com.br/",
+        "contato": "https://www.3m.com.br/3M/pt_BR/3m-do-brasil/fale-com-a-3m/",
+        "telefone": "0800 013 2333",
+        "cat": "Abrasivos",
+        "br": "vende",
+        "logo": "media/fabricantes/3m.webp",
+        "logo_fonte": "https://commons.wikimedia.org/wiki/File:3M_wordmark.svg"
+      }
+    ]
+  },
+  {
+    "pais": "Canadá",
+    "id": "canada",
+    "itens": [
+      {
+        "n": "Veritas (Lee Valley)",
+        "local": "Ottawa, Ontário",
+        "faz": "Plainas, serrotes, formões, graminhos, afiação",
+        "d": "A marca de ferramentas da Lee Valley (que Leonard Lee fundou em 1978), criada em 1985, onde a engenharia encontra a tradição. As plainas Veritas são feitas no Canadá, muitas com lâminas do aço PM-V11, desenvolvido pela própria empresa.",
+        "u": "https://www.leevalley.com/en-ca/shop/tools/hand-tools",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext",
+        "contato": "https://www.leevalley.com/en-ca/customerservice",
+        "telefone": "+1 800 267 8761",
+        "email": "customerservice@leevalley.com"
+      },
+      {
+        "n": "IBC Tools",
+        "local": "Toronto, Ontário",
+        "faz": "Formões, lâminas de plaina e contra-ferros",
+        "d": "Fabricante familiar que desde 1997 produz, na própria fábrica em Toronto, formões e lâminas de reposição em aço A2 com tratamento criogênico: o frio extremo a serviço do fio.",
+        "u": "https://ibctools.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext",
+        "contato": "https://ibctools.com/pages/contact",
+        "telefone": "+1 416 264 9534",
+        "email": "info@ibctools.com"
+      },
+      {
+        "n": "JessEm",
+        "local": "Moncton, New Brunswick",
+        "faz": "Mesas de tupia, elevadores e acessórios de máquina",
+        "d": "Fabricante canadense de acessórios de precisão para a oficina de máquinas, como elevadores de tupia, guias e gabaritos, para quando o décimo de milímetro importa.",
+        "u": "https://www.jessem.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext",
+        "contato": "https://jessem.com/pages/contact-us",
+        "telefone": "+1 506 777 2582"
+      },
+      {
+        "n": "ONEWAY Manufacturing",
+        "local": "Stratford, Ontário",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Tornos e fixação para tornearia",
+        "u": "https://oneway.ca/",
+        "contato": "https://oneway.ca/OnewayCatalogue.pdf",
+        "d": "Fabrica tornos, placas e acessórios para tornearia. O catálogo separa máquinas de componentes de fixação e acessórios.",
+        "br": "ext",
+        "telefone": "+1 519 271 7611",
+        "email": "postbox@oneway.ca"
+      },
+      {
+        "n": "Rob Cosman Woodworking",
+        "local": "Grand Bay, New Brunswick",
+        "cat": "Ferramentas manuais finas",
+        "faz": "Serrotes e ferramentas manuais",
+        "u": "https://robcosman.com/",
+        "contato": "https://robcosman.com/pages/contact-us",
+        "d": "A linha inclui serrotes finos e ferramentas para encaixes e trabalho manual de precisão. A marca publica um canal de suporte próprio.",
+        "br": "ext",
+        "telefone": "+1 888 920 1442",
+        "email": "support@robcosman.com"
+      },
+      {
+        "n": "Norwood Sawmills",
+        "local": "Canadá",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Serrarias portáteis de fita",
+        "u": "https://norwoodsawmills.com/en-ca/",
+        "contato": "https://norwoodsawmills.com/en-ca/pages/contact",
+        "d": "Faz equipamentos para desdobrar toras e acessórios específicos por serraria. Use a página canadense como referência de contato.",
+        "br": "ext",
+        "telefone": "+1 800 567 0404",
+        "email": "info@norwoodsawmills.com"
+      },
+      {
+        "n": "Woodland Mills",
+        "local": "Canadá",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Serrarias portáteis e manejo de toras",
+        "u": "https://woodlandmills.ca/",
+        "contato": "https://woodlandmills.ca/contact-us/",
+        "d": "O catálogo reúne máquinas e acessórios para converter toras em tábuas e manusear a madeira antes do desdobro.",
+        "br": "ext",
+        "telefone": "+1 855 476 6455",
+        "email": "sales@woodlandmills.com"
+      },
+      {
+        "n": "Royce//Ayr Cutting Tools",
+        "local": "Cambridge, Ontário",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Ferramentas em metal duro e diamante policristalino",
+        "u": "https://www.royceayr.com/",
+        "contato": "https://www.royceayr.com/contact",
+        "d": "Produz ferramentas de corte para usinagem. Trabalha com metal duro e diamante policristalino para aplicações industriais.",
+        "br": "ext",
+        "telefone": "+1 519 623 0580",
+        "email": "sales@royceayr.com"
+      },
+      {
+        "n": "FS Tool Corporation",
+        "local": "Markham, Ontário",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Discos, fresas e aplainamento industrial",
+        "u": "https://fstoolcorp.com/",
+        "contato": "https://fstoolcorp.com/contact/",
+        "d": "Oferece famílias distintas de ferramentas para serrar, fresar e aplainar. É uma linha voltada à usinagem profissional.",
+        "br": "ext",
+        "telefone": "+1 800 387 9723",
+        "email": "info@fstoolcorp.com"
+      },
+      {
+        "n": "N.R. Murphy",
+        "local": "Cambridge, Ontário",
+        "cat": "Exaustão e filtragem",
+        "faz": "Coletores de pó e filtragem industrial",
+        "u": "https://nrmurphy.com/",
+        "contato": "https://nrmurphy.com/contact-us/",
+        "d": "Faz sistemas de coleta e filtragem de pó. A linha é industrial e relevante para oficinas e fábricas que necessitam de exaustão central.",
+        "br": "ext",
+        "telefone": "+1 519 621 6210",
+        "email": "4nodust@nrmurphy.com"
+      }
+    ]
+  },
+  {
+    "pais": "Reino Unido",
+    "id": "reino-unido",
+    "itens": [
+      {
+        "n": "Thomas Flinn & Co. (Clifton, Pax, Lynx)",
+        "local": "Sheffield",
+        "faz": "Serrotes e plainas",
+        "d": "Uma família que faz serrotes em Sheffield desde 1923, com as marcas Pax, Lynx e Roberts & Lee. Em 2014 assumiu também as plainas Clifton: plainas de bancada, de ombro e cepilhos.",
+        "u": "https://www.flinn-garlick-saws.co.uk/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Ashley Iles",
+        "local": "East Kirkby, Lincolnshire",
+        "faz": "Formões e goivas",
+        "d": "Empresa familiar fundada em 1949 pelo modelador Ashley Iles e hoje conduzida pelos filhos. Os formões e goivas ainda são forjados e esmerilhados à mão, com garantia vitalícia, como quem assina o próprio trabalho.",
+        "u": "https://workshopheaven.com/ashley-iles",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Robert Sorby",
+        "local": "Sheffield",
+        "faz": "Formões, goivas de tornear e ferramentas de entalhe",
+        "d": "Uma das marcas tradicionais de Sheffield, a cidade do aço, conhecida sobretudo pelas ferramentas de tornearia e pelos formões.",
+        "u": "https://www.robert-sorby.co.uk/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Spear & Jackson",
+        "local": "Sheffield",
+        "faz": "Serrotes, ferramentas de jardim",
+        "d": "Uma das casas mais antigas de Sheffield, com raízes no século XVIII e fama pelos serrotes.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Record Power",
+        "local": "Inglaterra",
+        "faz": "Serras de fita, tornos e máquinas",
+        "d": "Herdeira da Record de Sheffield, famosa pelas morsas e plainas. Hoje a marca fabrica máquinas para pequenas oficinas.",
+        "u": "https://www.recordpower.co.uk/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Marples",
+        "local": "Sheffield",
+        "faz": "Formões e ferramentas manuais",
+        "d": "A William Marples & Sons fez alguns dos formões mais usados do século XX. Os Marples antigos, de cabo de buxo, são muito procurados.",
+        "u": "",
+        "cat": "Marcas históricas",
+        "br": "ext"
+      },
+      {
+        "n": "Axminster Tools",
+        "local": "Axminster, Devon",
+        "faz": "Máquinas, ferramentas e cursos",
+        "d": "Loja e marca própria de máquinas, com loja on-line e escola de marcenaria.",
+        "u": "https://www.axminstertools.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "Workshop Heaven",
+        "local": "Inglaterra",
+        "faz": "Ferramentas manuais finas e afiação",
+        "d": "Loja on-line especializada em ferramentas manuais de alta qualidade, inclusive as Ashley Iles.",
+        "u": "https://workshopheaven.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "Crown Hand Tools",
+        "local": "Sheffield",
+        "cat": "Ferramentas manuais finas",
+        "faz": "Goivas, raspadores e ferramentas de torno",
+        "u": "https://www.crownhandtools.ltd.uk/",
+        "contato": "https://www.crownhandtools.ltd.uk/page7.html",
+        "d": "Fabrica ferramentas manuais para torneamento, entalhe e marcenaria. O catálogo inclui vários perfis de corte.",
+        "br": "ext",
+        "telefone": "+44 114 261 2300",
+        "email": "info@crownhandtools.ltd.uk"
+      }
+    ]
+  },
+  {
+    "pais": "Alemanha",
+    "id": "alemanha",
+    "itens": [
+      {
+        "n": "Bosch",
+        "local": "Gerlingen, Baden-Württemberg",
+        "faz": "Ferramentas elétricas e acessórios",
+        "d": "Fundada em 1886 por Robert Bosch. A linha verde é voltada ao uso doméstico e a azul ao profissional, e tem fábrica no Brasil, em Campinas (SP).",
+        "u": "https://www.bosch.com/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "fábrica em Campinas (SP)",
+        "contato": "https://www.bosch-professional.com/br/pt/servicos/servico-pos-venda/contato/",
+        "telefone": "0800 704 5446",
+        "nota": "Atendimento de ferramentas elétricas no Brasil.",
+        "logo": "media/fabricantes/bosch.webp",
+        "logo_fonte": "https://commons.wikimedia.org/wiki/File:Bosch-logo.svg"
+      },
+      {
+        "n": "Festool",
+        "local": "Wendlingen, Baden-Württemberg",
+        "faz": "Serras de trilho, lixadeiras, aspiradores, Domino",
+        "d": "Ferramentas elétricas de alto padrão pensadas como sistema. A fresadora Domino virou referência em espigas soltas.",
+        "u": "https://www.festool.com/",
+        "cat": "Grandes fabricantes",
+        "br": "ext",
+        "contato": "https://www.festool.com/contact",
+        "telefone": "+49 7024 804 0",
+        "email": "customerservice-int@festool.com",
+        "logo": "media/fabricantes/festool.webp",
+        "logo_fonte": "https://commons.wikimedia.org/wiki/File:Festool.svg"
+      },
+      {
+        "n": "Metabo",
+        "local": "Nürtingen, Baden-Württemberg",
+        "faz": "Ferramentas elétricas",
+        "d": "Fundada em 1924, conhecida pela robustez de furadeiras e esmerilhadeiras.",
+        "u": "https://www.metabo.com/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "site próprio para o Brasil e lojas brasileiras"
+      },
+      {
+        "n": "Fein",
+        "local": "Schwäbisch Gmünd-Bargau",
+        "faz": "Ferramentas elétricas e multiferramentas oscilantes",
+        "d": "Fundada em 1867, criou a primeira furadeira elétrica manual em 1895.",
+        "u": "https://fein.com/",
+        "cat": "Grandes fabricantes",
+        "br": "ext"
+      },
+      {
+        "n": "E.C. Emmerich (ECE)",
+        "local": "Remscheid",
+        "faz": "Plainas de madeira",
+        "d": "Fundada em 1852 em Remscheid, mantém viva a tradição alemã das plainas de madeira com chifre na frente, e criou o ajuste Primus em 1950.",
+        "u": "https://www.ecemmerich.de/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Kirschen (Two Cherries)",
+        "local": "Remscheid",
+        "faz": "Formões, goivas e ferramentas de entalhe",
+        "d": "Fabricante de ferramentas manuais desde 1858, da empresa Wilhelm Schmitt. Os formões de cabo de carpino (<em>Carpinus betulus</em>), com as duas cerejas na marca, estão em bancadas do mundo inteiro.",
+        "u": "https://www.kirschen.de/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Kunz",
+        "local": "Großbreitenbach, Turíngia",
+        "faz": "Plainas de ferro e cepilhos",
+        "d": "Plainas no padrão Bailey, cepilhos e plainas de bolso, feitos na Turíngia pela Tresselt, empresa fundada em 1910; uma alternativa europeia de preço intermediário.",
+        "u": "http://www.tresselt-gmbh.de/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "DICTUM",
+        "local": "Plattling, Baviera",
+        "faz": "Plainas, formões, serrotes, ferramentas japonesas, pedras de afiar e cursos",
+        "d": "Casa de ferramentas com raízes em 1848, recomeçada em 1948 em Metten, na Baixa Baviera. Tem linha própria de plainas, cepilhos e formões, um dos maiores catálogos de ferramentas japonesas da Europa, e oferece cursos de marcenaria e afiação.",
+        "u": "https://www.dictum.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "Fine Tools (marca própria Juuma)",
+        "local": "Berlim",
+        "faz": "Plainas Juuma: de bancada nº 4 a 7, de bisel para cima e de topo, de ferro e de bronze",
+        "d": "A Dieter Schmid Werkzeuge, de Berlim, mais conhecida como Fine Tools, tem a Juuma como marca própria de plainas, feitas na China. As de bancada seguem os melhores modelos americanos da primeira metade do século XX, com lâminas de aço carbono T10 a 61–63 HRC, num meio-termo de preço entre as plainas básicas e as premium.",
+        "u": "https://www.fine-tools.com/",
+        "cat": "Lojas",
+        "br": "ext"
+      },
+      {
+        "n": "Bessey",
+        "local": "Bietigheim-Bissingen",
+        "faz": "Grampos e sargentos",
+        "d": "Fundada em 1889, é uma das referências mundiais em grampos de aperto para marcenaria e metalurgia.",
+        "u": "https://www.bessey.de/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Würth",
+        "local": "Künzelsau",
+        "faz": "Fixação, ferramentas e químicos",
+        "d": "Fundada em 1945 como comércio de parafusos, virou uma das maiores distribuidoras de material de fixação do mundo, com operação no Brasil.",
+        "u": "https://www.wurth.com.br/",
+        "cat": "Lojas",
+        "br": "vende",
+        "br_nota": "Würth do Brasil, em Cotia (SP)"
+      },
+      {
+        "n": "Gedore",
+        "local": "Remscheid",
+        "faz": "Chaves, soquetes e torquímetros",
+        "d": "Fundada em 1919 pelos irmãos Dowidat. O nome junta Gebrüder, Dowidat e Remscheid.",
+        "u": "https://www.gedore.com/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "vende",
+        "br_nota": "Gedore do Brasil, fábrica em São Leopoldo (RS)"
+      },
+      {
+        "n": "Stahlwille",
+        "local": "Wuppertal",
+        "faz": "Chaves de boca, combinadas e torquímetros",
+        "d": "Fundada em 1862, é uma das referências mundiais em chaves forjadas de precisão.",
+        "u": "https://www.stahlwille.de/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      },
+      {
+        "n": "Hazet",
+        "local": "Remscheid",
+        "faz": "Chaves e ferramentas de aperto",
+        "d": "Fabricante tradicional de Remscheid, cidade alemã das ferramentas, fundada em 1868.",
+        "u": "https://www.hazet.de/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      },
+      {
+        "n": "Wera",
+        "local": "Wuppertal",
+        "faz": "Chaves de fenda, chaves combinadas e bits",
+        "d": "Fundada em 1936, ficou conhecida pelos cabos ergonômicos e pelas chaves com catraca.",
+        "u": "https://www.wera.de/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      },
+      {
+        "n": "Knipex",
+        "local": "Wuppertal",
+        "faz": "Alicates e chaves ajustáveis",
+        "d": "Fundada em 1882. O alicate-chave Knipex é admirado até por quem não é mecânico.",
+        "u": "https://www.knipex.com/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      },
+      {
+        "n": "Mafell",
+        "local": "Oberndorf am Neckar",
+        "cat": "Ferramentas elétricas",
+        "faz": "Serras de precisão, fresadoras e guias",
+        "u": "https://www.mafell.de/en/",
+        "contato": "https://www.mafell.de/en/contact/",
+        "d": "Fabrica serras de imersão e de esquadria, fresadoras e sistemas de guia para madeira maciça e painéis.",
+        "br": "ext",
+        "telefone": "+49 7423 812 0",
+        "email": "mafell@mafell.de"
+      },
+      {
+        "n": "Leitz",
+        "local": "Oberkochen",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Serras, fresas e sistemas CNC",
+        "u": "https://www.leitz.org/en/",
+        "contato": "https://www.leitz.org/en/contact",
+        "d": "Faz ferramentas industriais para madeira e derivados. A oferta inclui soluções de corte para painéis, produção de móveis e usinagem CNC.",
+        "br": "ext",
+        "telefone": "+49 7364 950 0",
+        "email": "leitz@leitz.org"
+      },
+      {
+        "n": "LEUCO",
+        "local": "Horb am Neckar",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Discos, fresas e ferramentas diamantadas",
+        "u": "https://www.leuco.com/",
+        "contato": "https://leuco.com/DE/DE/Impressum",
+        "d": "Atende à indústria de móveis e painéis, com ferramentas convencionais e diamantadas para corte e acabamento de bordas.",
+        "br": "ext",
+        "telefone": "+49 7451 93 0",
+        "email": "info@leuco.com"
+      },
+      {
+        "n": "Altendorf",
+        "local": "Minden",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Esquadrejadeiras de carro deslizante",
+        "u": "https://www.altendorf.com/",
+        "contato": "https://www.altendorf.com/impressum/",
+        "d": "A linha dimensiona madeira maciça e painéis. Os modelos diferem no curso do carro, comandos e capacidade.",
+        "br": "ext",
+        "telefone": "+49 571 9550 0",
+        "email": "info@altendorf.de"
+      },
+      {
+        "n": "MARTIN",
+        "local": "Ottobeuren",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Esquadrejadeiras, aplainamento e tupias de eixo",
+        "u": "https://martin.info/en/",
+        "contato": "https://martin.info/en/contact/",
+        "d": "Fabrica máquinas estacionárias para oficinas profissionais. O catálogo distingue capacidades e opções de ajuste por equipamento.",
+        "br": "ext",
+        "telefone": "+49 8332 911 0",
+        "email": "info@martin.info"
+      },
+      {
+        "n": "Hettich",
+        "local": "Kirchlengern",
+        "cat": "Ferragens para móveis",
+        "faz": "Dobradiças, corrediças e gavetas",
+        "u": "https://www.hettich.com/",
+        "contato": "https://corporate.hettich.com/en-de/imprint",
+        "d": "Faz ferragens que integram portas e gavetas ao móvel. As fichas de montagem indicam dimensões e folgas.",
+        "br": "ext",
+        "telefone": "+49 5223 77 0",
+        "email": "info@hettich.com"
+      },
+      {
+        "n": "Klingspor",
+        "local": "Haiger",
+        "cat": "Abrasivos",
+        "faz": "Lixas em folhas, discos e cintas",
+        "u": "https://www.klingspor.de/en-/",
+        "contato": "https://www.klingspor.de/en-/service/directions",
+        "d": "Oferece abrasivos para preparação e acabamento de madeira. O catálogo diferencia grão, suporte e formato.",
+        "br": "ext",
+        "telefone": "+49 2773 922 0",
+        "email": "verkauf@klingspor.de"
+      }
+    ]
+  },
+  {
+    "pais": "Áustria",
+    "id": "austria",
+    "itens": [
+      {
+        "n": "Felder Group (Felder, Hammer, Format-4)",
+        "local": "Hall in Tirol",
+        "faz": "Máquinas combinadas, serras de fita e serras esquadrejadeiras",
+        "d": "Fundada em 1956, fabrica máquinas na Áustria. A linha Hammer leva as serras de fita e combinadas europeias à oficina pequena.",
+        "u": "https://www.felder-group.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "FISCH-Tools",
+        "local": "St. Josef, Estíria",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Brocas para madeira e Forstner",
+        "u": "https://www.fisch-tools.com/en/",
+        "contato": "https://www.fisch-tools.com/en/contact",
+        "d": "Fabrica brocas para furos de diferentes perfis em madeira. A sede austríaca publica canal de contato direto.",
+        "br": "ext",
+        "telefone": "+43 3136 81119",
+        "email": "office@fisch-tools.com"
+      },
+      {
+        "n": "Blum",
+        "local": "Höchst",
+        "cat": "Ferragens para móveis",
+        "faz": "Dobradiças, gavetas e mecanismos de elevação",
+        "u": "https://www.blum.com/eu/en/",
+        "contato": "https://www.blum.com/eu/en/contact/contact-persons/",
+        "d": "Desenvolve ferragens para armários e móveis embutidos, com recursos de planejamento de folgas e dimensões.",
+        "br": "ext",
+        "telefone": "+43 5578 705 0",
+        "email": "info@blum.com"
+      },
+      {
+        "n": "GRASS",
+        "local": "Hohenems",
+        "cat": "Ferragens para móveis",
+        "faz": "Corrediças, gavetas e dobradiças",
+        "u": "https://www.grass.eu/en/",
+        "contato": "https://www.grass.eu/en/contact/head-office-and-production/",
+        "d": "Fabrica sistemas de movimento para móveis. O catálogo diferencia extensão, altura e carga dos componentes.",
+        "br": "ext",
+        "telefone": "+43 5576 90606 1000",
+        "email": "info@grass.eu"
+      }
+    ]
+  },
+  {
+    "pais": "Suíça",
+    "id": "suica",
+    "itens": [
+      {
+        "n": "Pfeil",
+        "local": "Langenthal",
+        "faz": "Goivas e formões de entalhe",
+        "d": "Empresa familiar fundada em 1902, que faz goivas de entalhe desde 1942. As ferramentas já saem da fábrica afiadas e prontas para uso.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Lamello",
+        "local": "Bubendorf",
+        "cat": "Ferragens para móveis",
+        "faz": "Lamelas e conectores ocultos",
+        "u": "https://lamello.com/",
+        "contato": "https://lamello.com/legal-notice",
+        "d": "Fabrica sistemas de união para madeira e painéis, com opções para montagem fixa e desmontável.",
+        "br": "ext",
+        "telefone": "+41 61 935 36 36",
+        "email": "info@lamello.com"
+      },
+      {
+        "n": "Pégas (Scies Miniatures)",
+        "local": "Vallorbe",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Lâminas finas para serras de recorte",
+        "u": "https://www.scies.ch/en",
+        "contato": "https://off-eu.scies.ch/contact/?v=82a9e4d26595",
+        "d": "Marca da Scies Miniatures voltada ao recorte de contornos delicados. A escolha depende da espessura da peça e do perfil dos dentes.",
+        "br": "ext",
+        "telefone": "+41 21 843 19 88",
+        "email": "pegas@scies.ch"
+      }
+    ]
+  },
+  {
+    "pais": "Suécia",
+    "id": "suecia",
+    "itens": [
+      {
+        "n": "Gränsfors Bruk",
+        "local": "Gränsfors",
+        "faz": "Machados e enxós forjados à mão",
+        "d": "Forja sueca fundada em 1902. Cada machado leva as iniciais do ferreiro que o forjou.",
+        "u": "https://www.gransforsbruk.com/",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Tormek",
+        "local": "Lindesberg",
+        "cat": "Afiação",
+        "faz": "Afiadoras a água e gabaritos",
+        "u": "https://tormek.com/en",
+        "contato": "https://tormek.com/en/support/contact",
+        "d": "Fabrica sistemas refrigerados a água com gabaritos por tipo de ferramenta, incluindo formões, ferros de plaina e goivas de torno.",
+        "br": "ext",
+        "telefone": "+46 581 147 90",
+        "email": "info@tormek.se"
+      },
+      {
+        "n": "Sjöbergs",
+        "local": "Stockaryd",
+        "cat": "Bancadas para marcenaria",
+        "faz": "Bancadas, morsas e fixação",
+        "u": "https://www.sjobergsworkbenches.com/",
+        "contato": "https://www.sjobergsworkbenches.com/pages/contact",
+        "d": "Faz bancadas em vários comprimentos e sistemas de morsa. A posição dos furos e os acessórios variam pelo modelo.",
+        "br": "ext",
+        "telefone": "+46 382 257 00",
+        "email": "office@sjobergs.se"
+      },
+      {
+        "n": "Logosol",
+        "local": "Härnösand",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Serrarias portáteis",
+        "u": "https://www.logosol.com/",
+        "contato": "https://www.logosol.com/en/eu/support/help/contact-us",
+        "d": "Fabrica equipamentos para desdobrar toras e preparar madeira. A capacidade de diâmetro e comprimento varia conforme o sistema.",
+        "br": "ext",
+        "telefone": "+46 611 182 85",
+        "email": "info@logosol.com"
+      }
+    ]
+  },
+  {
+    "pais": "República Tcheca",
+    "id": "republica-tcheca",
+    "itens": [
+      {
+        "n": "Narex",
+        "local": "Bystřice pod Hostýnem",
+        "faz": "Formões, goivas e ferramentas de entalhe",
+        "d": "A fábrica foi fundada em 1919 por Václav Richter, e toda a produção ainda é feita na cidade de origem. Os formões têm ótima relação entre preço e qualidade, e a linha Richter é a de topo.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "vende",
+        "br_nota": "à venda em lojas brasileiras"
+      },
+      {
+        "n": "ROJEK",
+        "local": "Častolovice",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Serras, plainas e máquinas combinadas",
+        "u": "https://www.rojek.cz/",
+        "contato": "https://www.rojek.cz/contact",
+        "d": "Fabrica máquinas dedicadas e combinadas para corte, aplainamento e dimensionamento. O contato informado é o de exportação.",
+        "br": "ext",
+        "telefone": "+420 494 323 181",
+        "email": "export@rojek.cz"
+      }
+    ]
+  },
+  {
+    "pais": "França",
+    "id": "franca",
+    "itens": [
+      {
+        "n": "Facom",
+        "local": "França",
+        "faz": "Chaves, soquetes e ferramentas de aperto",
+        "d": "Marca francesa fundada em 1918, referência em ferramentas para mecânica na Europa.",
+        "u": "https://www.facom.com/",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      },
+      {
+        "n": "UTIS",
+        "local": "Fegersheim, Alsácia",
+        "faz": "Grampos e sargentos",
+        "d": "Fabricante francês de grampos e sargentos de aperto para marcenaria.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Kity",
+        "local": "Bischwiller, Alsácia",
+        "faz": "Máquinas combinadas e serras de fita",
+        "d": "Marca francesa de máquinas para amadores, muito popular na Europa. Foi absorvida pela alemã Scheppach em 2004.",
+        "u": "https://www.scheppach.com/",
+        "cat": "Marcas históricas",
+        "br": "ext"
+      },
+      {
+        "n": "LEMAN",
+        "local": "Saint-Clair-de-la-Tour",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Serras, tornos e mesas de tupia",
+        "u": "https://leman-sa.com/en/",
+        "contato": "https://lemanexpress.net/the-group/?lang=en",
+        "d": "Fornece máquinas e ferramentas de corte para madeira. O contato da ficha é o da matriz francesa.",
+        "br": "ext",
+        "telefone": "+33 4 74 83 20 83",
+        "email": "france@leman-sa.com"
+      }
+    ]
+  },
+  {
+    "pais": "Espanha",
+    "id": "espanha",
+    "itens": [
+      {
+        "n": "Bellota",
+        "local": "Legazpi, País Basco",
+        "faz": "Ferramentas manuais e agrícolas",
+        "d": "Marca basca tradicional, de enxadas a formões e limas.",
+        "u": "https://www.bellota.com/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "Bellota Brasil, fábrica em Indaial (SC)"
+      },
+      {
+        "n": "Virutex",
+        "local": "Barcelona",
+        "faz": "Ferramentas elétricas para marcenaria e coladeiras de borda",
+        "d": "Fundada em 1962, especializada em ferramentas portáteis para quem trabalha com móveis e chapas.",
+        "u": "https://www.virutex.es/",
+        "cat": "Grandes fabricantes",
+        "br": "ext"
+      },
+      {
+        "n": "Irimo",
+        "local": "Espanha",
+        "faz": "Chaves e ferramentas de aperto",
+        "d": "Marca espanhola tradicional de chaves de boca e combinadas.",
+        "u": "",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      }
+    ]
+  },
+  {
+    "pais": "Itália",
+    "id": "italia",
+    "itens": [
+      {
+        "n": "SCM Group / Minimax",
+        "local": "Rimini",
+        "faz": "Máquinas para marcenaria, da combinada à industrial",
+        "d": "Um dos maiores fabricantes mundiais de máquinas para madeira. A linha Minimax atende oficinas pequenas.",
+        "u": "https://www.scmgroup.com/",
+        "cat": "Máquinas e serras de fita",
+        "br": "vende",
+        "br_nota": "filial em São Bento do Sul (SC)"
+      },
+      {
+        "n": "Centauro",
+        "local": "Itália",
+        "faz": "Serras de fita",
+        "d": "Fabricante italiano de serras de fita para marcenaria e serraria.",
+        "u": "",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Meber",
+        "local": "Itália",
+        "faz": "Serras de fita",
+        "d": "Fabricante italiano especializado em serras de fita.",
+        "u": "",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Agazzani",
+        "local": "Itália",
+        "faz": "Serras de fita",
+        "d": "Fabricante italiano de serras de fita de volante grande.",
+        "u": "",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Griggio",
+        "local": "Itália",
+        "faz": "Máquinas para marcenaria",
+        "d": "Fabricante italiano de máquinas, de serras esquadrejadeiras a serras de fita.",
+        "u": "",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "Casadei Busellato",
+        "local": "Itália",
+        "faz": "Máquinas para marcenaria",
+        "d": "Fabricante italiano de máquinas profissionais, inclusive serras de fita.",
+        "u": "",
+        "cat": "Máquinas e serras de fita",
+        "br": "ext"
+      },
+      {
+        "n": "CMT Orange Tools",
+        "local": "Pesaro",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Fresas, discos e cabeçotes",
+        "u": "https://www.cmtorangetools.com/",
+        "contato": "https://www.cmtorangetools.com/eu-en/contacts",
+        "d": "Fabrica ferramentas de corte para marcenaria e indústria de móveis. O catálogo mostra dimensões e aplicações.",
+        "br": "ext",
+        "telefone": "+39 0721 48571",
+        "email": "info@cmtorangetools.com"
+      },
+      {
+        "n": "Freud",
+        "local": "Pozzuolo del Friuli",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Discos, fresas e ferramentas industriais",
+        "u": "https://www.freudferramentas.com.br/",
+        "contato": "https://www.freudferramentas.com.br/provedor",
+        "d": "Fabrica ferramentas para corte de madeira e painéis. Os canais exibidos são os do atendimento brasileiro publicado pela marca.",
+        "br": "vende",
+        "telefone": "0800 704 5446",
+        "email": "ferramentas.freud@bosch.com.br"
+      }
+    ]
+  },
+  {
+    "pais": "Japão",
+    "id": "japao",
+    "itens": [
+      {
+        "n": "Makita",
+        "local": "Anjo, Aichi",
+        "faz": "Ferramentas elétricas e a bateria",
+        "d": "Fundada em 1915. Tem fábrica no Brasil, em Ponta Grossa (PR), e uma das linhas a bateria mais amplas do mercado.",
+        "u": "https://www.makita.com.br/",
+        "cat": "Grandes fabricantes",
+        "br": "vende",
+        "br_nota": "Makita do Brasil, fábrica em Ponta Grossa (PR)",
+        "contato": "https://www.makita.com.br/contatoFaq.asp",
+        "telefone": "0800 019 2680",
+        "email": "sac@makita.com.br",
+        "nota": "SAC do Brasil.",
+        "logo": "media/fabricantes/makita.webp",
+        "logo_fonte": "https://commons.wikimedia.org/wiki/File:Makita_Logo.svg"
+      },
+      {
+        "n": "HiKOKI (ex-Hitachi)",
+        "local": "Japão",
+        "faz": "Ferramentas elétricas",
+        "d": "A antiga divisão de ferramentas da Hitachi, rebatizada HiKOKI.",
+        "u": "https://www.hikoki-powertools.com/",
+        "cat": "Grandes fabricantes",
+        "br": "ext"
+      },
+      {
+        "n": "Okada (Z-Saw)",
+        "local": "Miki, Hyogo",
+        "faz": "Serrotes japoneses de lâmina trocável",
+        "d": "Fundada em 1943 em Miki, cidade de tradição ferreira. Os serrotes Z de lâmina trocável popularizaram o serrote de puxar no mundo.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Gyokucho",
+        "local": "Japão",
+        "faz": "Serrotes japoneses (ryoba, dozuki, kataba)",
+        "d": "Fabricante de serrotes de puxar muito usados fora do Japão, com lâminas de reposição.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Silky (UM:Kogyo)",
+        "local": "Ono, Hyogo",
+        "faz": "Serrotes de poda e serrotes de puxar",
+        "d": "Fundada em 1919. Ficou conhecida pelos serrotes dobráveis de poda, mas também faz serrotes para carpintaria.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Shapton",
+        "local": "Japão",
+        "faz": "Pedras de afiar cerâmicas",
+        "d": "Fabricante de pedras cerâmicas que cortam rápido e precisam de pouca água, muito usadas na afiação de formões e lâminas de plaina.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Naniwa",
+        "local": "Japão",
+        "faz": "Pedras de afiar",
+        "d": "Fabricante japonês de pedras de afiar sintéticas, das grossas às de acabamento espelhado.",
+        "u": "",
+        "cat": "Ferramentas manuais finas",
+        "br": "ext"
+      },
+      {
+        "n": "Koken",
+        "local": "Japão",
+        "faz": "Soquetes e chaves",
+        "d": "Fabricante japonês de soquetes e ferramentas de aperto de alta precisão.",
+        "u": "",
+        "cat": "Chaves e ferramentas de aperto",
+        "br": "ext"
+      }
+    ]
+  },
+  {
+    "pais": "Chile",
+    "id": "chile",
+    "itens": [
+      {
+        "n": "Arauco",
+        "local": "Santiago",
+        "cat": "Painéis e chapas",
+        "faz": "MDF, compensados e painéis decorativos",
+        "u": "https://arauco.com/",
+        "contato": "https://arauco.com/contactanos/",
+        "d": "Grupo florestal com linhas de painéis para móveis. Selecione o país no site para consultar os produtos e canais locais.",
+        "br": "ext",
+        "telefone": "+56 2 2461-7200",
+        "email": "info@arauco.cl"
+      },
+      {
+        "n": "Masisa",
+        "local": "Santiago",
+        "cat": "Painéis e chapas",
+        "faz": "Painéis para móveis e interiores",
+        "u": "https://www.masisa.com/",
+        "contato": "https://www.masisa.com/somos-masisa/documentos-constitutivos",
+        "d": "O portfólio reúne padrões decorativos. A marca também mantém materiais de apoio ao desenho e à especificação de móveis.",
+        "br": "ext",
+        "telefone": "+56 2 2350-6000",
+        "email": "info@masisa.com"
+      }
+    ]
+  },
+  {
+    "pais": "Uruguai",
+    "id": "uruguai",
+    "itens": [
+      {
+        "n": "Industria Stadler",
+        "local": "Montevidéu",
+        "cat": "Ferragens para móveis",
+        "faz": "Ferragens de giro, suportes e acessórios",
+        "u": "https://industriastadler.com.uy/",
+        "contato": "https://industriastadler.com.uy/",
+        "d": "Fábrica uruguaia de ferragens para carpintaria e serralheria, com componentes de montagem e insumos de acabamento no catálogo.",
+        "br": "ext",
+        "telefone": "+598 2200-8319",
+        "email": "industad@montevideo.com.uy"
+      }
+    ]
+  },
+  {
+    "pais": "Equador",
+    "id": "equador",
+    "itens": [
+      {
+        "n": "Novopan / Pelíkano",
+        "local": "Quito",
+        "cat": "Painéis e chapas",
+        "faz": "Aglomerados decorativos",
+        "u": "https://www.novopan.com.ec/",
+        "contato": "https://www.novopan.com.ec/contacto",
+        "d": "Faz painéis decorativos Pelíkano para mobiliário. O site reúne padrões de superfície e canais por país.",
+        "br": "ext",
+        "telefone": "+593 2 396-6900"
+      }
+    ]
+  },
+  {
+    "pais": "Bélgica",
+    "id": "belgica",
+    "itens": [
+      {
+        "n": "Robland",
+        "local": "Bruges",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Combinadas, serras e plainas",
+        "u": "https://www.robland.com/en",
+        "contato": "https://www.robland.com/en/contactus",
+        "d": "Fabrica máquinas para marcenaria em Bruges. A oferta inclui combinadas para oficinas que precisam reunir diversas operações.",
+        "br": "ext",
+        "telefone": "+32 50 31 50 11",
+        "email": "info@robland.com"
+      },
+      {
+        "n": "Rubio Monocoat",
+        "local": "Izegem",
+        "cat": "Acabamento e adesivos",
+        "faz": "Óleos e proteção de madeira",
+        "u": "https://www.rubiomonocoat.com/en",
+        "contato": "https://www.rubiomonocoat.com/en/about-us/contact",
+        "d": "Faz acabamentos para colorir e proteger a madeira, com linhas para ambientes internos e externos e instruções por aplicação.",
+        "br": "ext",
+        "telefone": "+32 51 30 80 54",
+        "email": "info@rubiomonocoat.com"
+      }
+    ]
+  },
+  {
+    "pais": "Finlândia",
+    "id": "finlandia",
+    "itens": [
+      {
+        "n": "Mirka",
+        "local": "Jeppo",
+        "cat": "Abrasivos",
+        "faz": "Lixadeiras, abrasivos em tela e extração de pó",
+        "u": "https://www.mirka.com/pt-br/",
+        "contato": "https://www.mirka.com/pt-br/empresa/contate-nos/nossas-subsidiarias/",
+        "d": "Fabrica abrasivos para acabamento e equipamento de lixamento. A ficha usa o telefone e e-mail da filial brasileira.",
+        "br": "vende",
+        "telefone": "+55 11 5543 3639",
+        "email": "vendas.br@mirka.com"
+      }
+    ]
+  },
+  {
+    "pais": "Austrália",
+    "id": "australia",
+    "itens": [
+      {
+        "n": "Arbortech",
+        "local": "Malaga, Austrália Ocidental",
+        "cat": "Ferramentas elétricas",
+        "faz": "Escultura motorizada e discos",
+        "u": "https://www.arbortechtools.com/",
+        "contato": "https://www.arbortechtools.com/pages/contact",
+        "d": "A linha atende modelagem e escultura de madeira, do desbaste às operações com discos e acessórios de menor porte.",
+        "br": "ext",
+        "telefone": "+61 8 9249 1944",
+        "email": "ausenquiries@arbortech.com.au"
+      },
+      {
+        "n": "Triton Tools",
+        "local": "Austrália",
+        "cat": "Ferramentas elétricas",
+        "faz": "Tupias, serras de trilho e equipamentos portáteis",
+        "u": "https://www.tritontools.com/",
+        "contato": "https://www.tritontools.com/pages/support",
+        "d": "A marca tem equipamentos de oficina e ferramentas portáteis. A ficha usa os canais indicados pelo suporte australiano oficial, Timbecon.",
+        "br": "ext",
+        "telefone": "+61 3 9448 8300",
+        "email": "customer.service@timbecon.com.au"
+      },
+      {
+        "n": "HNT Gordon & Co.",
+        "local": "Alstonville, Nova Gales do Sul",
+        "cat": "Ferramentas manuais finas",
+        "faz": "Plainas manuais e morsas",
+        "u": "https://hntgordon.com.au/",
+        "contato": "https://hntgordon.com.au/pages/contact",
+        "d": "Produz plainas manuais de madeira e morsas de bancada na Austrália. São ferramentas voltadas ao aplainamento e à fixação manual.",
+        "br": "ext",
+        "telefone": "+61 2 6628 7222",
+        "email": "planemaker@hntgordon.com.au"
+      },
+      {
+        "n": "Gifkins Dovetail",
+        "local": "Coffs Harbour, Nova Gales do Sul",
+        "cat": "Ferramentas manuais finas",
+        "faz": "Gabaritos de tupia para encaixes",
+        "u": "https://gifkins.com.au/",
+        "contato": "https://gifkins.com.au/contact-enquire/",
+        "d": "Faz gabaritos para rabo de andorinha passante e encaixes de dedos. Os modelos se destinam à repetição de encaixes com tupia.",
+        "br": "ext",
+        "telefone": "+61 411 283 802",
+        "email": "sales@gifkins.com.au"
+      },
+      {
+        "n": "Gilly’s Australia",
+        "local": "Perth, Austrália Ocidental",
+        "cat": "Acabamento e adesivos",
+        "faz": "Ceras, óleos e polidores",
+        "u": "https://gillysaustralia.com.au/",
+        "contato": "https://gillysaustralia.com.au/pages/contact-us",
+        "d": "A linha inclui acabamento e manutenção de madeira e mobiliário. O site disponibiliza orientação e atendimento ao consumidor.",
+        "br": "ext",
+        "telefone": "+61 8 9295 1973",
+        "email": "support@gillysaustralia.com.au"
+      },
+      {
+        "n": "Tekcel (Tommotek)",
+        "local": "Perth, Austrália Ocidental",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Routers CNC para painéis",
+        "u": "https://tommotek.com/tekcel/",
+        "contato": "https://tommotek.com/contact/",
+        "d": "Linha de roteadoras CNC para chapas, armários e móveis. O contato é o da Tommotek, responsável pela linha.",
+        "br": "ext",
+        "telefone": "+61 8 9248 6344",
+        "email": "info@tommotek.com"
+      },
+      {
+        "n": "Peninsula Saws & Tooling",
+        "local": "Warriewood, Nova Gales do Sul",
+        "cat": "Ferramentas de corte para máquinas",
+        "faz": "Lâminas de fita sob medida e fresas",
+        "u": "https://peninsulasaws.com.au/",
+        "contato": "https://peninsulasaws.com.au/custom-tools/",
+        "d": "Produz lâminas de fita sob medida e oferece ferramentas de corte e serviço de afiação.",
+        "br": "ext",
+        "telefone": "+61 2 9979 9959",
+        "email": "sales@peninsulasaws.com.au"
+      },
+      {
+        "n": "Micronair",
+        "local": "Kilsyth, Vitória",
+        "cat": "Exaustão e filtragem",
+        "faz": "Sistemas de controle de pó",
+        "u": "https://micronair.com.au/",
+        "contato": "https://micronair.com.au/contact-us/",
+        "d": "Faz sistemas de extração de pó para aplicações industriais de marcenaria. O número exibido é o indicado na página de contato.",
+        "br": "ext",
+        "telefone": "+61 483 902 898",
+        "email": "info@micronair.com.au"
+      },
+      {
+        "n": "polytec",
+        "local": "Nova Gales do Sul",
+        "cat": "Painéis e chapas",
+        "faz": "Painéis decorativos e portas para móveis",
+        "u": "https://www.polytec.com.au/",
+        "contato": "https://www.polytec.com.au/contact/",
+        "d": "Fabrica superfícies e componentes decorativos para cozinhas e mobiliário. O telefone 1300 atende chamadas domésticas na Austrália.",
+        "br": "ext",
+        "telefone": "1300 300 547",
+        "email": "sales@polytec.com.au"
+      }
+    ]
+  },
+  {
+    "pais": "Nova Zelândia",
+    "id": "nova-zelandia",
+    "itens": [
+      {
+        "n": "Woodcut Tools",
+        "local": "Hawke’s Bay",
+        "cat": "Ferramentas manuais finas",
+        "faz": "Goivas e ferramentas de tornearia",
+        "u": "https://www.woodcut-tools.com/",
+        "contato": "https://www.woodcut-tools.com/contact-us.html",
+        "d": "Trabalha com ferramentas de escavação e sistemas para tigelas torneadas. O contato é o canal de suporte neozelandês.",
+        "br": "ext",
+        "telefone": "+64 6 875 1066",
+        "email": "support@woodcut-tools.com"
+      },
+      {
+        "n": "Peterson Portable Sawmills",
+        "local": "Rotorua",
+        "cat": "Máquinas e serras de fita",
+        "faz": "Serrarias de disco oscilante",
+        "u": "https://petersonsawmills.com/",
+        "contato": "https://petersonsawmills.com/contact-peterson-sawmills/",
+        "d": "Fabrica serrarias portáteis de disco oscilante em trilhos. O fabricante oferece contato para vendas e informações de configuração.",
+        "br": "ext",
+        "telefone": "+64 7 348 0863",
+        "email": "sales@petersonsawmills.com"
+      }
+    ]
+  }
 ]

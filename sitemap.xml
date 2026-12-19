@@ -192,9 +192,6 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/martelo-de-madeira-desmontado-1440.webp</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/martelo-madeira-capa.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-tirar-marcas-da-serra-de-fita-na-furadeira-vertical.html</loc>
@@ -529,6 +526,10 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/stoel-bruno-mathsson-4cf09f.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/bruno-mathsson-sofa-eva-svezia-1940-ca-9dd978.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/y-ekstroem-lamino-6331e7.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/ikea-poang-noboru-nakamura.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/malmsten-cadeira-lilla-aland.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/mathsson-jetson-66.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/mathsson-pernilla-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-design-de-moveis-dinamarques.html</loc>
@@ -540,6 +541,7 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/brge-mogensen-spannish-chair-f7f7c4.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/armchair-by-finn-juhl-35dc63.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/egg-chair-arne-jacobsen-1958-769fd0.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/kaare-klint-cadeira-faaborg.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-curso-cadeiras-adrian-ferrazzutti-fernando-belchior.html</loc>
@@ -720,6 +722,10 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/taco-e-lixas-para-madeira-1440.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/lixadeira-roto-orbital.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/madeira-lixamento-mao-acervo.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/raspilha-e-aparas.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/tacos-de-lixamento.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-sites-de-marcenaria-pelo-mundo.html</loc>
@@ -743,6 +749,9 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/sandpaper-3-types-7a46ec.webp</image:loc>
     </image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/lixa-costado-identificacao.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/lixa-costado-tela.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/lixa-grao-120-macro.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-manual-serra-de-fita-harvey-hw616.html</loc>
@@ -1053,7 +1062,8 @@
     <loc>https://www.serraseformas.com.br/mapa-do-site.html</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
-  <url><loc>https://www.serraseformas.com.br/artigo-martelo-de-marcenaria-com-lastro-interno.html</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/martelo-lastro-capa.svg</image:loc></image:image></url>
+  <url><loc>https://www.serraseformas.com.br/artigo-martelo-de-marcenaria-com-lastro-interno.html</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/martelo-lastro-capa.svg</image:loc></image:image>  <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/malhete-de-madeira-e-formoes.webp</image:loc></image:image>
+  </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-lina-bo-bardi-vida-e-historia.html</loc>
     <lastmod>2026-12-18</lastmod>
@@ -1113,7 +1123,6 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/greene-blacker.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/nakashima-mesa.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/shaker-costura.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/greene-mesa.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/greene-jantar.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/nakashima-banco.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/nakashima-conoid.webp</image:loc></image:image>

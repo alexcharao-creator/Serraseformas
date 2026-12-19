@@ -36,8 +36,10 @@ Seção: [Ferramentas manuais](https://www.serraseformas.com.br/secao-ferramenta
 
 ## Máquinas
 
-Seção: [Máquinas](https://www.serraseformas.com.br/secao-maquinas.html). Regulagem, manutenção e segurança das máquinas estacionárias. 6 artigos em português, com fontes e fotos.
+Seção: [Máquinas](https://www.serraseformas.com.br/secao-maquinas.html). Regulagem, manutenção e segurança das máquinas estacionárias. 8 artigos em português, com fontes e fotos.
 
+- [Regulagem da guia inferior da serra de fita Harvey](https://www.serraseformas.com.br/artigo-regulagem-guia-inferior-serra-de-fita-harvey.html): Na Harvey HW616 da oficina, as pastilhas laterais fixas apoiam o corpo liso da lâmina e o apoio posterior limita seu recuo. Com a máquina desconectada, as guias devem ficar paralelas à fita, conforme a figura 14 do manual. As folgas dependem do conjunto instalado.
+- [Regulagem da guia superior da serra de fita Harvey](https://www.serraseformas.com.br/artigo-regulagem-guia-superior-serra-de-fita-harvey.html): A guia superior da Harvey utiliza dois rolamentos laterais e um apoio posterior. A lâmina deve estar tensionada e alinhada antes de ajustar o bloco. Com a serra desconectada, alinhe a fita e mantenha os dentes livres; a altura da coluna deve seguir o manual.
 - [Como tirar as marcas da serra de fita… na furadeira vertical](https://www.serraseformas.com.br/artigo-tirar-marcas-da-serra-de-fita-na-furadeira-vertical.html): Ao lixar uma curva, o esforço atua de lado no eixo da furadeira. Essa diferença em relação à furação é o ponto crítico ao avaliar o uso de um tambor ou disco.
 - [Desempenadeira: afiar e reinstalar as facas](https://www.serraseformas.com.br/artigo-desempenadeira-afiar-e-reinstalar-as-facas.html): A afiação deve preservar a linha reta do fio. Na montagem, a altura das facas em relação à mesa de saída também influencia o resultado do corte.
 - [Manual da serra de fita Harvey HW-616](https://www.serraseformas.com.br/artigo-manual-serra-de-fita-harvey-hw616.html): O guia organiza as especificações dos modelos HW614 e HW616, identifica as partes da serra de fita e reúne os problemas descritos no manual em uma tabela.

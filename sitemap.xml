@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.serraseformas.com.br/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/derivadas/sf-tupia-fresas-gabarito-091b41ff-cp2-43-r50-38-864.webp</image:loc>
     </image:image>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/biblioteca.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/referencias.html</loc>
@@ -131,7 +131,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/secao-maquinas.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/secao-encaixes.html</loc>
@@ -195,7 +195,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-tirar-marcas-da-serra-de-fita-na-furadeira-vertical.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/furadeira-lixa-marcas-serra-de-fita.webp</image:loc>
     </image:image>
@@ -331,7 +331,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-cinco-erros-mais-comuns-ao-usar-a-serra-de-fita.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/guias-serra-lamina.jpg</image:loc>
     </image:image>
@@ -762,7 +762,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-manual-serra-de-fita-harvey-hw616.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/oficina-vista-fundo.webp</image:loc>
     </image:image>
@@ -833,7 +833,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-serra-de-fita-harvey-hw616-manutencao.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/serra-de-fita-volante-superior.webp</image:loc>
     </image:image>
@@ -917,7 +917,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-regulagem-serra-de-fita.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/guias-serra-frente.jpg</image:loc>
     </image:image>
@@ -1078,7 +1078,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/mapa-do-site.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url><loc>https://www.serraseformas.com.br/artigo-martelo-de-marcenaria-com-lastro-interno.html</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/martelo-lastro-capa.svg</image:loc></image:image>  <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/malhete-de-madeira-e-formoes.webp</image:loc></image:image>
   </url>
@@ -1200,5 +1200,49 @@
     <image:image><image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Museu_de_Arte_Sacra_da_Bahia_2019-0577.jpg/1280px-Museu_de_Arte_Sacra_da_Bahia_2019-0577.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/zalszupin-petalas.webp</image:loc></image:image>
     <image:image><image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Casca_do_tronco_de_Dalbergia_nigra.jpg/1280px-Casca_do_tronco_de_Dalbergia_nigra.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-regulagem-guia-inferior-serra-de-fita-harvey.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-inferior-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-inferior-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-inferior-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-inferior-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-inferior-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-inferior-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-inferior-07.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-regulagem-guia-superior-serra-de-fita-harvey.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-superior-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-superior-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-superior-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-superior-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/harvey-hw616-guia-superior-05.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

@@ -373,14 +373,38 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/sole-of-a-wooden-hand-plane-b90f80.webp</image:loc>
     </image:image>
-  </url>
+  <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/plaina-bancada-oficina.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-jack-plane-60507a.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/plaina-alisadora-e-plaina-de-topo.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-block-plane-ccad4c.webp</image:loc>
+    </image:image>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-plainas-antigas-identificar-escolher-e-restaurar.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-bailey-fore-planes-no-6-iron-plane-and-42dbf0.webp</image:loc>
     </image:image>
-  </url>
+  <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-jack-plane-60507a.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/plaina-alisadora-e-plaina-de-topo.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-block-plane-ccad4c.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/metal-bench-plane-with-shavings-5e6d09.webp</image:loc>
+    </image:image>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-plaina-n4-e-plaina-164-bisel-para-baixo-ou-para-cima.html</loc>
     <lastmod>2026-12-14</lastmod>
@@ -441,7 +465,19 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/mortise-chisel-02eb03.webp</image:loc>
     </image:image>
-  </url>
+  <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/moxon-1703-prancha-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/using-a-mortise-gauge-to-strike-a-pair-of-lines-baffa3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/moxon-1703-prancha-6.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/moxon-1703-prancha-7.webp</image:loc>
+    </image:image>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-roubo-l-art-du-menuisier-e-a-bancada.html</loc>
     <lastmod>2026-12-14</lastmod>
@@ -479,7 +515,16 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/a-j-roubo-l-art-du-menuisier-planche-280-5f7d9f.webp</image:loc>
     </image:image>
-  </url>
+  <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/joinery-workbench-1-19c-technical-museum-nizhny-42ad0c.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/moxon-1703-prancha-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/dovetail-saw-43193e.webp</image:loc>
+    </image:image>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-james-krenov-o-marceneiro-impraticavel.html</loc>
     <lastmod>2026-12-18</lastmod>
@@ -561,7 +606,16 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/1980s-spokeshave-nr-51a-by-gustav-kunz-werkzeug-336096.webp</image:loc>
     </image:image>
-  </url>
+  <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/using-a-marking-gauge-to-strike-a-line-on-mdf-fb49d6.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/mini-cadeira-cunhas.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/mortise-chisel-02eb03.webp</image:loc>
+    </image:image>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-daniel-stopa-stopa-lab-marcenarias-do-brasil.html</loc>
     <lastmod>2026-12-14</lastmod>
@@ -914,7 +968,16 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/morito-curso-capa.jpg</image:loc>
     </image:image>
-  </url>
+  <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/bevel-edge-chisel-f2ae53.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/pedras-de-afiar-mauro-cateb.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/plaina-stanley-morito.webp</image:loc>
+    </image:image>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-regulagem-serra-de-fita.html</loc>
     <lastmod>2026-12-19</lastmod>
@@ -1025,7 +1088,13 @@
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/acervo/a-j-roubo-l-art-du-menuisier-planche-228-168c7b.webp</image:loc>
     </image:image>
-  </url>
+  <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/derivadas/bancada-pecas-cadeira-c6f5a7b2-cp2-32-r50-50-901.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/bird-cage-or-stick-back-windsor-chair-american-53601c.webp</image:loc>
+    </image:image>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-escolas-de-marcenaria-pelo-mundo.html</loc>
     <lastmod>2026-12-14</lastmod>
@@ -1108,7 +1177,16 @@
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/lina-pompeia.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/lina-girafa.webp</image:loc></image:image>
     <image:image><image:loc>https://www.serraseformas.com.br/media/mestres/lina-frei-egidio.webp</image:loc></image:image>
-  </url>
+  <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/sesc-pompeia-galpao-janmanu.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/lina-beira-estrada-gulbenkian-outro-angulo.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/acervo/sesc-pompeia-passarelas-pedrotorres.webp</image:loc>
+    </image:image>
+    </url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-sergio-rodrigues-conforto-e-madeira.html</loc>
     <lastmod>2026-12-18</lastmod>

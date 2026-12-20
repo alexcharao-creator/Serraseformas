@@ -1,4 +1,12 @@
-# Política editorial visual e inventário — 17/12/2026
+# Revisão visual do acervo — 20/12/2026
+
+- A rodada de padronização fechou 86 artigos, cada qual com oito visuais editoriais distintos, incluindo a capa. A contagem não inclui miniaturas de vídeo, cartões de outros artigos, cópias de impressão nem variantes da mesma imagem.
+- Em novas revisões, prefira fotos próprias, em domínio público ou com licença ou autorização documentada. Depois, use imagens de IA identificadas como tal quando forem apropriadas; por fim, esquemas originais. Uma imagem de referência não pode ser apresentada como foto do objeto, evento ou oficina descritos.
+- Preserve créditos, legendas e texto alternativo. A contagem não equivale a uma nova auditoria de licenças de todas as imagens preexistentes.
+
+---
+
+## Registro histórico: política e inventário preliminar de 17/12/2026
 
 ## Norma editorial
 

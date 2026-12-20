@@ -1,6 +1,7 @@
 # Revisão visual do acervo — 20/12/2026
 
 - A rodada de padronização fechou 86 artigos, cada qual com oito visuais editoriais distintos, incluindo a capa. A contagem não inclui miniaturas de vídeo, cartões de outros artigos, cópias de impressão nem variantes da mesma imagem.
+- Exceção editorial: o [artigo sobre a mesa Smile](artigo-the-smile-a-mesa-que-sorri-de-johannes-andersen.html) ficou com seis visuais após a remoção de duas fotos de outros móveis. Não preencher a contagem com comparações genéricas.
 - Em novas revisões, prefira fotos próprias, em domínio público ou com licença ou autorização documentada. Depois, use imagens de IA identificadas como tal quando forem apropriadas; por fim, esquemas originais. Uma imagem de referência não pode ser apresentada como foto do objeto, evento ou oficina descritos.
 - Preserve créditos, legendas e texto alternativo. A contagem não equivale a uma nova auditoria de licenças de todas as imagens preexistentes.
 

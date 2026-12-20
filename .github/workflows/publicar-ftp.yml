@@ -12,11 +12,28 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Domingo, 08h em Brasília. Executa também nas publicações normais.
+    - cron: '0 11 * * 0'
+concurrency:
+  group: serras-formas-publicacao
+  cancel-in-progress: false
 jobs:
   publicar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Consultar visualizações do GA4 (opcional)
+        env:
+          SF_GA4_PROPERTY_ID: ${{ vars.SF_GA4_PROPERTY_ID }}
+          SF_GA4_READER_JSON: ${{ secrets.SF_GA4_READER_JSON }}
+        run: |
+          if [ -n "$SF_GA4_PROPERTY_ID" ] && [ -n "$SF_GA4_READER_JSON" ]; then
+            python3 -m pip install 'google-analytics-data>=0.18,<1' || echo "::warning::GA4 indisponível"
+          fi
+          python3 _fonte/relatorio_ga4_home.py
+      - name: Atualizar a homepage editorial
+        run: python3 _fonte/atualizar_home.py
       - name: Preparar imagens responsivas e conferir o acervo
         run: |
           python3 -m pip install --only-binary=:all: 'Pillow>=11.3,<14' || echo "::warning::Usando imagens originais se Pillow estiver indisponível"
@@ -48,3 +65,4 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: python3 .github/indexnow.py
+

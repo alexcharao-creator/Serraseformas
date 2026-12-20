@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 574" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Quatro moléculas em acabamentos</title>
+<desc id="descricao">A água tem dois hidrogênios e um oxigênio; acetona três carbonos, seis hidrogênios e um oxigênio; acetato de etila quatro carbonos, oito hidrogênios e dois oxigênios; tolueno sete carbonos e oito hidrogênios. Massas molares aproximadas: 18,02; 58,08; 88,11 e 92,14 gramas por mol.</desc>
+<rect width="640" height="574" fill="#fcfbf7"/>
+<g fill="#292923" font-family="system-ui, sans-serif">
+<text x="23" y="44" font-size="31" font-weight="700">Quatro moléculas, quatro estruturas</text>
+<text x="23" y="77" font-size="20">Exemplos químicos · não são fórmulas comerciais</text>
+<g transform="translate(24 105)"><rect width="288" height="202" rx="15" fill="#f3e9d9" stroke="#bda488"/>
+<text x="17" y="34" font-size="24" font-weight="700">Água</text><text x="17" y="67" font-size="25" font-weight="700">H₂O</text>
+<path d="M41 117l29-21 29 21" fill="none" stroke="#806044" stroke-width="2.5"/><text x="22" y="132" font-size="22" font-weight="650">H</text><rect x="61" y="78" width="24" height="25" rx="5" fill="#f3e9d9"/><text x="64" y="99" font-size="22" font-weight="650">O</text><text x="101" y="132" font-size="22" font-weight="650">H</text>
+<text x="17" y="157" font-size="18">0 C · 2 H · 1 O</text><text x="17" y="185" font-size="19" font-weight="700">18,02 g/mol</text></g><g transform="translate(328 105)"><rect width="288" height="202" rx="15" fill="#edece2" stroke="#bda488"/>
+<text x="17" y="34" font-size="24" font-weight="700">Acetona</text><text x="17" y="67" font-size="25" font-weight="700">C₃H₆O</text>
+<text x="16" y="116" font-size="23" fill="#69472d" font-weight="650">CH₃–C(=O)–CH₃</text>
+<text x="17" y="157" font-size="18">3 C · 6 H · 1 O</text><text x="17" y="185" font-size="19" font-weight="700">58,08 g/mol</text></g><g transform="translate(24 324)"><rect width="288" height="202" rx="15" fill="#edece2" stroke="#bda488"/>
+<text x="17" y="34" font-size="24" font-weight="700">Acetato de etila</text><text x="17" y="67" font-size="25" font-weight="700">C₄H₈O₂</text>
+<text x="16" y="116" font-size="18" fill="#69472d" font-weight="650">CH₃–C(=O)–O–CH₂–CH₃</text>
+<text x="17" y="157" font-size="18">4 C · 8 H · 2 O</text><text x="17" y="185" font-size="19" font-weight="700">88,11 g/mol</text></g><g transform="translate(328 324)"><rect width="288" height="202" rx="15" fill="#f3e9d9" stroke="#bda488"/>
+<text x="17" y="34" font-size="24" font-weight="700">Tolueno</text><text x="17" y="67" font-size="25" font-weight="700">C₇H₈</text>
+<g stroke="#806044" fill="none" stroke-width="2.4"><path d="M52 104l19 -11 19 11v22l-19 11-19-11z"/><circle cx="71" cy="115" r="13"/><path d="M90 104l23 -13"/></g><text x="117" y="96" font-size="20" font-weight="650">CH₃</text>
+<text x="17" y="157" font-size="18">7 C · 8 H · 0 O</text><text x="17" y="185" font-size="19" font-weight="700">92,14 g/mol</text></g><text x="24" y="558" font-size="18" fill="#614b36">C = carbono · H = hidrogênio · O = oxigênio</text></g></svg>

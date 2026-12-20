@@ -342,7 +342,7 @@ def pagina(nome, titulo, descricao, corpo, ativo="", imagem="media/logo-serras-f
 <footer class="rodape">
 <div class="rod-marca"><strong>Serras &amp; Formas</strong><span>A arte de trabalhar a madeira</span><span>Petrópolis - Serra Fluminense</span></div>
 <div class="rod-assina"><small>Um projeto pessoal de compartilhamento de conhecimento, por</small>{ASSINATURA}</div>
-<div class="rod-links"><nav aria-label="Rodapé"><a href="biblioteca.html">Biblioteca</a><a href="escolas.html">Escolas</a><a href="referencias.html">Referências</a><a href="fabricantes.html">Fabricantes</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span><a class="rod-topo" href="#">Voltar ao topo da página <span aria-hidden="true">↑</span></a></div>
+<div class="rod-links"><nav aria-label="Rodapé"><a href="biblioteca.html">Biblioteca</a><a href="escolas.html">Escolas</a><a href="referencias.html">Referências</a><a href="fabricantes.html">Fabricantes</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="politica-editorial.html">Política editorial</a></nav><span>{plural(len(A),"artigo","artigos")} no acervo · <a href="index.html#seguranca">Segurança</a></span><a class="rod-topo" href="#">Voltar ao topo da página <span aria-hidden="true">↑</span></a></div>
 </footer>
 </body>
 </html>
@@ -561,6 +561,10 @@ dest = POR.get(_d.get("slug")) or A[0]
 dest_titulo = _d.get("titulo") or dest["titulo"]
 dest_chamada = _d.get("chamada") or primeira_frase(dest["resumo"])
 dest_img = _d.get("imagem") or foto_de(dest)
+dest_url = _d.get("href") or pag_artigo(dest)
+dest_alt = _d.get("alt") or ALTS.get(chave_img(dest_img)) or dest["titulo"]
+dest_credito = _d.get("credito", "")
+dest_secao = _d.get("secao") or SEC[dest["secao"]][1]
 # enquadramento da foto do destaque: "50% 38%" (horizontal, vertical) ou palavras: centro, topo, base, esquerda, direita
 _ENQ = {"centro": "center", "topo": "top", "base": "bottom", "esquerda": "left", "direita": "right"}
 def enquadramento(v):
@@ -608,11 +612,12 @@ bloco_creditos = f'<p class="ini-creditos">Créditos das imagens desta página: 
 inicio = f"""<div class="wrap">
 <h1 class="sr">Serras &amp; Formas: artigos e técnicas de marcenaria em português</h1>
 <section class="ini-destaque" aria-labelledby="destaque-t">
- <a class="ini-destaque-foto" href="{pag_artigo(dest)}" tabindex="-1" aria-hidden="true">{img_tag(dest_img, ALTS.get(chave_img(dest_img)) or dest["titulo"], eager=True, tam="destaque", corte=(*foco(dest_enq), 4/3), preservar=_d.get("preservar", False))}</a>
- <div class="ini-destaque-txt"><span class="eyebrow">Em destaque · {e(SEC[dest["secao"]][1])}</span>
-  <h2 class="manchete {classe_tamanho(dest_titulo, 42, 64)}" id="destaque-t"><a href="{pag_artigo(dest)}">{e(dest_titulo)}</a></h2>
+ <a class="ini-destaque-foto" href="{e(dest_url)}" tabindex="-1" aria-hidden="true">{img_tag(dest_img, dest_alt, eager=True, tam="destaque", corte=(*foco(dest_enq), 4/3), preservar=_d.get("preservar", False))}</a>
+ <div class="ini-destaque-txt"><span class="eyebrow">Em destaque · {e(dest_secao)}</span>
+  <h2 class="manchete {classe_tamanho(dest_titulo, 42, 64)}" id="destaque-t"><a href="{e(dest_url)}">{e(dest_titulo)}</a></h2>
   <p class="ini-desc">{e(dest_chamada)}</p>
-  <a class="cta" href="{pag_artigo(dest)}" aria-label="Ler o artigo: {e(dest["titulo"])}">Ler o artigo →</a>
+  <a class="cta" href="{e(dest_url)}" aria-label="Ler o artigo: {e(dest["titulo"])}">Ler o artigo →</a>
+  {f'<p class="ini-creditos">{dest_credito}</p>' if dest_credito else ""}
   <form class="ini-busca" action="biblioteca.html" method="get" role="search" aria-label="Buscar na biblioteca"><label for="ini-q">Buscar no acervo</label><div class="ini-busca-linha"><input id="ini-q" name="q" type="search" placeholder="Ex.: plaina, encaixe, Nakashima…" required><button type="submit">Buscar</button></div><p>Pesquise por técnica, ferramenta, autor ou palavra-chave.</p></form></div>
 </section>
 
@@ -944,7 +949,7 @@ w("404.html", pagina("404.html", "Página não encontrada — Serras & Formas", 
   '<div class="wrap"><div class="cabeca"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. <a href="biblioteca.html">Voltar à biblioteca</a>.</p></div></div>', classe="pg-lista")
   .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">', 1)
   .replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"', 1))
-paginas = ["", "biblioteca.html", "referencias.html", "escolas.html", "fabricantes.html", "galeria.html", "contato.html"] + [pag_secao(s[0]) for s in SECOES] + [pag_artigo(a) for a in A]
+paginas = ["", "biblioteca.html", "referencias.html", "escolas.html", "fabricantes.html", "galeria.html", "contato.html", "privacidade.html", "politica-editorial.html"] + [pag_secao(s[0]) for s in SECOES] + [pag_artigo(a) for a in A]
 base = DOM.rstrip("/") + "/"
 DATA_PAG = {pag_artigo(a): a["data"] for a in A}
 DATA_PAG[""] = A[0]["data"]

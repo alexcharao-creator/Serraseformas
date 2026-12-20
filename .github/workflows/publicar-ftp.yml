@@ -26,6 +26,8 @@ jobs:
         # é publicado assim mesmo, com as páginas como estão no repositório.
         continue-on-error: true
         run: python3 _fonte/seo.py .
+      - name: Pré-voo de links, mídia, canônicas e dados estruturados
+        run: python3 .github/preflight-local.py
       - name: Enviar arquivos por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

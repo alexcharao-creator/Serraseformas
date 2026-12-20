@@ -7,6 +7,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Somente pedidos explícitos; não redirecionar o DirectoryIndex interno.
+RewriteCond %{THE_REQUEST} "^[^ ]+ +/index\.html(?:[? ]|$)"
+RewriteRule ^index\.html$ https://www.serraseformas.com.br/ [R=301,L]
+
 # Um endereço só para o Google e o Bing: tudo vai para https://www.
 # (a validação dos certificados em /.well-known/ fica de fora).
 RewriteCond %{REQUEST_URI} !^/\.well-known/
@@ -22,4 +26,11 @@ RewriteRule ^(.*)$ https://www.serraseformas.com.br/$1 [R=301,L]
 # Acentos corretos no llms.txt e nos demais arquivos de texto.
 <IfModule mod_mime.c>
 AddCharset utf-8 .html .txt .xml .json .css .js
+</IfModule>
+
+# Somente arquivos com hash dos próprios bytes e conteúdo imutável.
+<IfModule mod_headers.c>
+<FilesMatch "^[a-z0-9-]+-sfv-[0-9a-f]{12}-[0-9]+\.webp$">
+Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_STATUS} == 200"
+</FilesMatch>
 </IfModule>

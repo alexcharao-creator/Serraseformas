@@ -322,3 +322,16 @@
   if (active) measure();
   else stop();
 })();
+
+// Links de transparência nos rodapés de páginas publicadas anteriormente.
+(() => {
+  const footer = document.querySelector('footer.rodape nav[aria-label="Rodapé"]');
+  if (!footer) return;
+  for (const [href, label] of [['privacidade.html','Privacidade'],['politica-editorial.html','Política editorial']]) {
+    if (footer.querySelector('a[href="' + href + '"]')) continue;
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    footer.append(link);
+  }
+})();

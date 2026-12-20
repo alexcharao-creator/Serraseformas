@@ -276,16 +276,7 @@
       <image:loc>https://www.serraseformas.com.br/media/acervo/stickering-lumber-potlatch-lumber-company-1907-44f490.webp</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://www.serraseformas.com.br/artigo-solventes-thinner-aguarras-querosene.html</loc><lastmod>2026-12-20</lastmod>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/demao-madeira.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/pinceis-com-tinta.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/copo-graduado.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/seladora-nitro.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/trinchas.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/solventes/remocao-verniz.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/exemplo-lata-thinner.webp</image:loc></image:image>
-  </url>
+  <url><loc>https://www.serraseformas.com.br/artigo-solventes-thinner-aguarras-querosene.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/solventes/demao-madeira.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1805.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/solventes/copo-graduado.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1793.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/solventes/seladora-nitro.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/solventes/trinchas.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/solventes/remocao-verniz.webp</image:loc></image:image></url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-thinner-aguarras-querosene-origens-e-quimica.html</loc>
     <lastmod>2026-12-20</lastmod>
@@ -417,31 +408,7 @@
       <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-router-plane-no-71-5e1bea.webp</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://www.serraseformas.com.br/artigo-como-afiar-regular-e-usar-sua-plaina.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/germany-plane-with-wood-shavings-01-73e0df.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/metal-bench-plane-with-shavings-5e6d09.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/sole-of-a-wooden-hand-plane-b90f80.webp</image:loc>
-    </image:image>
-  <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/plaina-bancada-oficina.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-jack-plane-60507a.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/plaina-alisadora-e-plaina-de-topo.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-block-plane-ccad4c.webp</image:loc>
-    </image:image>
-    </url>
+  <url><loc>https://www.serraseformas.com.br/artigo-como-afiar-regular-e-usar-sua-plaina.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/plaina-bancada-oficina.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/metal-bench-plane-with-shavings-5e6d09.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/stanley-jack-plane-60507a.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1798.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/sole-of-a-wooden-hand-plane-b90f80.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/germany-plane-with-wood-shavings-01-73e0df.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/plaina-alisadora-e-plaina-de-topo.webp</image:loc></image:image></url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-plainas-antigas-identificar-escolher-e-restaurar.html</loc>
     <lastmod>2026-12-14</lastmod>
@@ -903,21 +870,7 @@
       <image:loc>https://www.serraseformas.com.br/media/acervo/quatro-acabamentos-em-madeira.webp</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://www.serraseformas.com.br/artigo-gabaritos-de-afiacao.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/gabarito-veritas-mk2.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/bevel-edge-chisel-f2ae53.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/knife-sharpening-stone-47bcd6.webp</image:loc>
-    </image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/guia-madeira-calibrar-angulo.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.serraseformas.com.br/media/acervo/sole-of-a-wooden-hand-plane-b90f80.webp</image:loc></image:image>
-  </url>
+  <url><loc>https://www.serraseformas.com.br/artigo-gabaritos-de-afiacao.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/gabarito-veritas-mk2.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/bevel-edge-chisel-f2ae53.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/sole-of-a-wooden-hand-plane-b90f80.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1796.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/guia-madeira-calibrar-angulo.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/knife-sharpening-stone-47bcd6.webp</image:loc></image:image></url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-ler-o-bisel-escolas-de-afiacao.html</loc>
     <lastmod>2026-12-13</lastmod>
@@ -928,25 +881,7 @@
       <image:loc>https://www.serraseformas.com.br/media/acervo/late-1960s-bevel-edge-chisel-1026-7-8-by-e-a-be-05b7be.webp</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://www.serraseformas.com.br/artigo-afiacao-paul-sellers-formoes-e-plainas.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/stanley-jack-plane-60507a.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/bevel-edge-chisel-f2ae53.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/guia-madeira-calibrar-angulo.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/pedras-de-afiar-mauro-cateb.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/sole-of-a-wooden-hand-plane-b90f80.webp</image:loc>
-    </image:image>
-  </url>
+  <url><loc>https://www.serraseformas.com.br/artigo-afiacao-paul-sellers-formoes-e-plainas.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/stanley-jack-plane-60507a.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/pedras-de-afiar-mauro-cateb.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/bevel-edge-chisel-f2ae53.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1798.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/sole-of-a-wooden-hand-plane-b90f80.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/guia-madeira-calibrar-angulo.webp</image:loc></image:image></url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-como-lixar-acabamento-quatro-escolas.html</loc>
     <lastmod>2026-12-14</lastmod>
@@ -1108,33 +1043,7 @@
       <image:loc>https://www.serraseformas.com.br/media/acervo/metal-bench-plane-with-shavings-5e6d09.webp</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://www.serraseformas.com.br/artigo-como-montar-sua-oficina.html</loc><lastmod>2026-12-20</lastmod>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/oficina-desengrosso-entrada.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/oficina-desengrosso-peca.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/furadeira-helmo-disco-flap-mesa.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/oficina-bancada.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/oficina-entrada-serra-bancada.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/oficina-mesa-colagem.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/oficina-vista-fundo.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/oficina-armario-ventilador.webp</image:loc>
-    </image:image>
-  </url>
+  <url><loc>https://www.serraseformas.com.br/artigo-como-montar-sua-oficina.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/oficina-desengrosso-entrada.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/furadeira-helmo-disco-flap-mesa.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/oficina-bancada.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1800.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1796.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/oficina-entrada-serra-bancada.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/oficina-mesa-colagem.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/oficina-vista-fundo.webp</image:loc></image:image></url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-plainas-de-metal-guia.html</loc>
     <lastmod>2026-12-13</lastmod>
@@ -1164,25 +1073,7 @@
       <image:loc>https://www.serraseformas.com.br/media/acervo/using-a-marking-gauge-to-strike-a-line-on-mdf-fb49d6.webp</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://www.serraseformas.com.br/artigo-afiacao-metodo-morito.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/morito-retrato-plaina.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/morito-curso-capa.jpg</image:loc>
-    </image:image>
-  <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/bevel-edge-chisel-f2ae53.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/acervo/pedras-de-afiar-mauro-cateb.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.serraseformas.com.br/media/plaina-stanley-morito.webp</image:loc>
-    </image:image>
-    </url>
+  <url><loc>https://www.serraseformas.com.br/artigo-afiacao-metodo-morito.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/morito-retrato-plaina.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/bevel-edge-chisel-f2ae53.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/morito-curso-capa.jpg</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1795.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/acervo/pedras-de-afiar-mauro-cateb.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/plaina-stanley-morito.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1796.webp</image:loc></image:image></url>
   <url>
     <loc>https://www.serraseformas.com.br/artigo-regulagem-serra-de-fita.html</loc>
     <lastmod>2026-12-19</lastmod>
@@ -1594,9 +1485,10 @@
     <loc>https://www.serraseformas.com.br/politica-editorial.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
-  <url><loc>https://www.serraseformas.com.br/artigo-como-limpar-pinceis-de-verniz.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.serraseformas.com.br/artigo-thinners-diluentes-farben-madeira.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.serraseformas.com.br/artigo-vernizes-farben-madeira.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.serraseformas.com.br/artigo-maxistain-farben-madeira.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://www.serraseformas.com.br/artigo-tingidores-farben-madeira.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.serraseformas.com.br/artigo-como-limpar-pinceis-de-verniz.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1795.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/thinner-5000.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/aguarras.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1793.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-01-06.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-01-03.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/limpeza-pinceis/lavagem-pincel-agua-sabao.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/limpeza-pinceis/secagem-das-trinchas.webp</image:loc></image:image></url>
+  <url><loc>https://www.serraseformas.com.br/artigo-thinners-diluentes-farben-madeira.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/thinner-5000.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/thinner-2000.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/thinner-2400.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-01-02.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/diluente-pu.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/aguarras.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1793.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/oficina-img-1805.webp</image:loc></image:image></url>
+  <url><loc>https://www.serraseformas.com.br/artigo-vernizes-farben-madeira.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/polimar.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/verniz-nc.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/verniz-pu.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-02-03.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/verniz-sintetico.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/copal.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/solar-plus.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-02-06.webp</image:loc></image:image></url>
+  <url><loc>https://www.serraseformas.com.br/artigo-maxistain-farben-madeira.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/maxistain-uv-gold.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/maxistain-transparente.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/maxistain-uv-glass.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/maxistain-ipe.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/maxistain-deck.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/maxistain-anti.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-03-01.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-03-06.webp</image:loc></image:image></url>
+  <url><loc>https://www.serraseformas.com.br/artigo-tingidores-farben-madeira.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/tingidores.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/tingidor-imbuia.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-04-02.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-04-01.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/tingidores/teste-de-cor-em-tres-amostras.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-04-04.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-04-06.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/tingidores/topo-e-face-de-madeira-tingida.webp</image:loc></image:image></url>
+  <url><loc>https://www.serraseformas.com.br/artigo-seladoras-farben-madeira.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/seladora.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/selador-fundo.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-05-03.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-05-05.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-05-04.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-05-06.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/editorial/doc-02-06.webp</image:loc></image:image><image:image><image:loc>https://www.serraseformas.com.br/media/farben/vernizes/amostras-de-brilho-em-madeira.webp</image:loc></image:image></url>
 </urlset>

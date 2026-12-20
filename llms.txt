@@ -36,6 +36,8 @@ Seção: [Ferramentas manuais](https://www.serraseformas.com.br/secao-ferramenta
 
 ## Máquinas
 
+- [Como trocar as facas do desengrosso Makita 2012NB](https://www.serraseformas.com.br/artigo-troca-facas-desengrosso-makita-2012nb.html): Como trocar as facas reversíveis da Makita 2012NB de 12 polegadas: identificação das peças, vista explodida, encaixe, aperto e cuidados de segurança.
+
 Seção: [Máquinas](https://www.serraseformas.com.br/secao-maquinas.html). Regulagem, manutenção e segurança das máquinas estacionárias. 8 artigos em português, com fontes e fotos.
 
 - [Regulagem da guia inferior da serra de fita Harvey](https://www.serraseformas.com.br/artigo-regulagem-guia-inferior-serra-de-fita-harvey.html): Na Harvey HW616 da oficina, as pastilhas laterais fixas apoiam o corpo liso da lâmina e o apoio posterior limita seu recuo. Com a máquina desconectada, as guias devem ficar paralelas à fita, conforme a figura 14 do manual. As folgas dependem do conjunto instalado.

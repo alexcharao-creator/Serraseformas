@@ -6,12 +6,21 @@
     <atom:link href="https://www.serraseformas.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Biblioteca brasileira de marcenaria em português: ferramentas manuais, afiação, máquinas, encaixes, madeiras, acabamento, projetos e história do mobiliário, com as fontes citadas em cada artigo.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 21:30:00 -0300</lastBuildDate>
     <image>
       <url>https://www.serraseformas.com.br/media/logo-96.png</url>
       <title>Serras &amp; Formas</title>
       <link>https://www.serraseformas.com.br/</link>
     </image>
+    <item>
+      <title>Como trocar as facas do desengrosso Makita 2012NB</title>
+      <link>https://www.serraseformas.com.br/artigo-troca-facas-desengrosso-makita-2012nb.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-troca-facas-desengrosso-makita-2012nb.html</guid>
+      <pubDate>Sat, 19 Dec 2026 21:30:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Máquinas</category>
+      <description>Como trocar as facas reversíveis da Makita 2012NB de 12 polegadas: identificação das peças, vista explodida, encaixe, aperto e cuidados de segurança.</description>
+    </item>
     <item>
       <title>Bernardo Figueiredo: o carioca que mobiliou o Itamaraty</title>
       <link>https://www.serraseformas.com.br/artigo-bernardo-figueiredo-o-carioca-que-mobiliou-o-itamaraty.html</link>

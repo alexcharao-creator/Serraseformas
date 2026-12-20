@@ -51,6 +51,11 @@ BR = timezone(timedelta(hours=-3))
 # entre ~110 e 160. Estes ajustes valem para o <title>/og:title e para a
 # description/og:description e o resumo dos dados estruturados.
 TITULOS = {
+    "artigo-solventes-thinner-aguarras-querosene.html": "Thinner, aguarrás ou querosene: qual usar na madeira?",
+    "artigo-thinner-aguarras-querosene-origens-e-quimica.html": "Thinner, aguarrás e querosene são a mesma coisa?",
+    "artigo-do-que-e-feita-uma-lixa.html": "Do que é feita uma lixa? Suporte, adesivo e grãos",
+    "artigo-secar-e-armazenar-madeira.html": "Como secar e armazenar madeira em clima úmido",
+    "artigo-regulagem-serra-de-fita.html": "Como regular a serra de fita: lâmina, guias e esquadro",
     "artigo-joaquim-tenreiro-leveza-da-madeira.html": "Joaquim Tenreiro: a leveza que reinventou o móvel brasileiro",
     "artigo-sergio-rodrigues-conforto-e-madeira.html": "Sérgio Rodrigues: a madeira e o jeito brasileiro de sentar",
     "secao-maquinas.html": "Máquinas de marcenaria e serra de fita | Serras & Formas",

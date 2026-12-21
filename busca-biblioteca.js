@@ -1,7 +1,7 @@
 /* Busca da Biblioteca: resultados ligados ao endereço do artigo, não à posição na lista. */
 {
 let I = null, pedido = null;
-const carrega = () => pedido || (pedido = fetch("busca.json?v=2")
+const carrega = () => pedido || (pedido = fetch("busca.json?v=3")
   .then(r => { if (!r.ok) throw new Error("Índice indisponível"); return r.json(); })
   .then(j => { if (!j || Array.isArray(j) || typeof j !== "object") throw new Error("Índice incompatível"); return (I = j); })
   .catch(() => (pedido = null)));

@@ -55,7 +55,7 @@ TITULOS = {
     "artigo-thinner-aguarras-querosene-origens-e-quimica.html": "Thinner, aguarrás e querosene são a mesma coisa?",
     "artigo-do-que-e-feita-uma-lixa.html": "Do que é feita uma lixa? Suporte, adesivo e grãos",
     "artigo-secar-e-armazenar-madeira.html": "Como secar e armazenar madeira em clima úmido",
-    "artigo-regulagem-serra-de-fita.html": "Como regular a serra de fita: lâmina, guias e esquadro",
+    "artigo-regulagem-serra-de-fita.html": "Regulagem da serra de fita",
     "artigo-joaquim-tenreiro-leveza-da-madeira.html": "Joaquim Tenreiro: a leveza que reinventou o móvel brasileiro",
     "artigo-sergio-rodrigues-conforto-e-madeira.html": "Sérgio Rodrigues: a madeira e o jeito brasileiro de sentar",
     "secao-maquinas.html": "Máquinas de marcenaria e serra de fita | Serras & Formas",

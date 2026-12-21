@@ -87,8 +87,8 @@
   var svgs = Array.prototype.filter.call(document.querySelectorAll('.corpo figure svg'), function (s) {
     return !s.parentElement.closest('svg') && !s.closest('button');
   });
-  var fotos = Array.from(document.querySelectorAll('.mast .capa img, .corpo figure img')).filter(function (f) {
-    return !f.closest('a,button,.video-yt,.manual') && Number(f.getAttribute('width')) >= 400;
+  var fotos = Array.from(document.querySelectorAll('.mast .capa img, .corpo figure img, main figure img')).filter(function (f) {
+    return !f.closest('a,button,.video-yt,.manual') && (!f.hasAttribute('width') || Number(f.getAttribute('width')) >= 400);
   });
   if ((!svgs.length && !fotos.length) || typeof HTMLDialogElement !== 'function') return;
   var dlg = document.createElement('dialog');

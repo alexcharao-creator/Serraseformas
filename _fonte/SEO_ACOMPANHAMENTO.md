@@ -13,3 +13,11 @@ Primeiro lote em 20/12/2026. Sem compras, anúncios, venda de posição no guia,
 - Mensurar cliques de parcerias/afiliados somente se houver piloto autorizado e com tratamento de dados revisado. Os guias e downloads da Harvey continuam fora da monetização. Nenhum `ads.txt` de exemplo ou conta publicitária fictícia.
 
 Ao ter os relatórios, priorizar cinco páginas com impressões e oportunidade de CTR/relevância; criar pauta de conteúdo original e revisar resultados sem prometer classificação. Não repetir cadastro de Search Console, Bing, Analytics ou IndexNow.
+
+
+## Nomes das fotografias — 25/12/2026
+
+- Cada imagem nova deve receber um nome curto e descritivo em português, com a ferramenta, técnica, móvel ou assunto efetivamente fotografado; use hífens, evite acentos e mantenha os créditos e a legenda.
+- Não repita palavras-chave sem necessidade e não altere o nome de arquivos já claramente identificados apenas para inserir "marcenaria".
+- A migração de arquivos existentes é versionada em `_fonte/imagens-seo-nomes.json`. Antes do FTP, `.github/renomear_imagens_seo.py` cria aliases byte a byte, atualiza referências locais (incluindo srcset, sitemap de imagens, Open Graph e dados estruturados) e gera redirecionamentos permanentes. Os originais permanecem disponíveis como salvaguarda.
+- Novas fotos devem ser nomeadas de forma semântica ao incorporar os arquivos. Acrescente ao mapa somente quando houver informação suficiente para nomear corretamente, sem modificar aliases publicados.

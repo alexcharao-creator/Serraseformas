@@ -34,6 +34,10 @@ def before_first_test():
 def select(old, new, changed):
     urls = set(old.values()) ^ set(new.values())
     urls.update(new[path] for path in changed if path in new)
+    if "_fonte/imagens-seo-nomes.json" in changed:
+        report = Path("_fonte/imagens-seo-paginas-alteradas.json")
+        if report.is_file():
+            urls.update(new[p] for p in json.loads(report.read_text(encoding="utf8")) if p in new)
     if KEY_FILE in changed or before_first_test():
         urls.add(ROOT)
     return sorted(urls)

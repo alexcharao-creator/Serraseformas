@@ -6,13 +6,67 @@
     <atom:link href="https://www.serraseformas.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Biblioteca brasileira de marcenaria em português: ferramentas manuais, afiação, máquinas, encaixes, madeiras, acabamento, projetos e história do mobiliário, com as fontes citadas em cada artigo.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Sun, 20 Dec 2026 22:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 -0300</lastBuildDate>
     <image>
       <url>https://www.serraseformas.com.br/media/logo-96.png</url>
       <title>Serras &amp; Formas</title>
       <link>https://www.serraseformas.com.br/</link>
     </image>
-    <item><title>Quais serras de fita se parecem com a Harvey HW616?</title><link>https://www.serraseformas.com.br/artigo-serras-de-fita-semelhantes-harvey-hw616.html</link><guid isPermaLink="true">https://www.serraseformas.com.br/artigo-serras-de-fita-semelhantes-harvey-hw616.html</guid><pubDate>Sun, 20 Dec 2026 22:00:00 -0300</pubDate><dc:creator>Alexandre Charão</dc:creator><category>Máquinas</category><description>A guia da sua serra tem rolamentos ou pastilhas? Compare Laguna, Grizzly, Axminster e outras marcas com a Harvey de 16″ da oficina e descubra quais regulagens vale consultar.</description></item>
+    <item>
+      <title>Verniz para madeira: como escolher o tipo</title>
+      <link>https://www.serraseformas.com.br/artigo-vernizes-farben-madeira.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-vernizes-farben-madeira.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Compare verniz nitrocelulose, PU, sintético e marítimo para móveis, portas e janelas. Veja exemplos Farben, brilho e compatibilidade com o fundo.</description>
+    </item>
+    <item>
+      <title>Stain para madeira: como escolher o impregnante</title>
+      <link>https://www.serraseformas.com.br/artigo-maxistain-farben-madeira.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-maxistain-farben-madeira.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Entenda a diferença entre stain e verniz, escolha a proteção para deck e madeira externa e conheça as versões MaxiStain Farben e seus cuidados.</description>
+    </item>
+    <item>
+      <title>Tingidor para madeira: como escolher e acertar a cor</title>
+      <link>https://www.serraseformas.com.br/artigo-tingidores-farben-madeira.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-tingidores-farben-madeira.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Aprenda a escolher a cor de tingidor para madeira, testar amostras e combinar com acabamento compatível. Exemplos da linha 262 da Farben.</description>
+    </item>
+    <item>
+      <title>Seladora para madeira: como preparar antes do verniz</title>
+      <link>https://www.serraseformas.com.br/artigo-seladoras-farben-madeira.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-seladoras-farben-madeira.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Entenda para que serve a seladora de madeira, como preparar a superfície e avaliar a compatibilidade entre seladora e verniz. Exemplos Farben.</description>
+    </item>
+    <item>
+      <title>Thinner para madeira: códigos e tipos de diluente</title>
+      <link>https://www.serraseformas.com.br/artigo-thinners-diluentes-farben-madeira.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-thinners-diluentes-farben-madeira.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Escolha o thinner ou diluente pela resina, código e tarefa. Compare aplicações NC e PU, limpeza de ferramentas e referências Farben.</description>
+    </item>
+    <item>
+      <title>Como fazer um baú de ferramentas de marcenaria</title>
+      <link>https://www.serraseformas.com.br/artigo-bau-de-ferramentas-de-marcenaria.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-bau-de-ferramentas-de-marcenaria.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Oficina</category>
+      <description>Veja como construir um baú compacto de ferramentas com gavetas, tampa, divisórias e travas, inspirado no projeto de Mike Pekovich.</description>
+    </item>
+    <item><title>Serras de fita: marcas, modelos e tipos de guia</title><link>https://www.serraseformas.com.br/artigo-serras-de-fita-semelhantes-harvey-hw616.html</link><guid isPermaLink="true">https://www.serraseformas.com.br/artigo-serras-de-fita-semelhantes-harvey-hw616.html</guid><pubDate>Sun, 20 Dec 2026 22:00:00 -0300</pubDate><dc:creator>Alexandre Charão</dc:creator><category>Máquinas</category><description>Compare os tipos de guia de serras de fita Harvey, Laguna, Grizzly e Axminster. Identifique rolamentos e pastilhas antes de consultar uma regulagem.</description></item>
     <item>
       <title>Como trocar as facas do desengrosso Makita 2012NB</title>
       <link>https://www.serraseformas.com.br/artigo-troca-facas-desengrosso-makita-2012nb.html</link>
@@ -32,13 +86,13 @@
       <description>Do Desenho Brasileiro de Ipanema às cadeiras dos Arcos: jacarandá, couro e palhinha na obra de um arquiteto que desenhou dezenas de móveis.</description>
     </item>
     <item>
-      <title>Regulagem da guia inferior da serra de fita Harvey</title>
+      <title>Regulagem da guia inferior da serra de fita</title>
       <link>https://www.serraseformas.com.br/artigo-regulagem-guia-inferior-serra-de-fita-harvey.html</link>
       <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-regulagem-guia-inferior-serra-de-fita-harvey.html</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 -0300</pubDate>
       <dc:creator>Alexandre Charão</dc:creator>
       <category>Máquinas</category>
-      <description>Como regular a guia inferior da Harvey HW616: pastilhas laterais, apoio posterior, fixação do bloco e inspeção da lâmina, com fotografias da oficina.</description>
+      <description>Veja como funciona a guia inferior da serra de fita, as pastilhas laterais e o apoio posterior. Fotos da Harvey HW616 e manual original como referência.</description>
     </item>
     <item>
       <title>O peso invisível: martelo de marcenaria com lastro interno</title>
@@ -189,13 +243,13 @@
       <enclosure url="https://www.serraseformas.com.br/media/mesa-smile-lanoba-2.jpg" length="153211" type="image/jpeg"/>
     </item>
     <item>
-      <title>Regulagem da guia superior da serra de fita Harvey</title>
+      <title>Regulagem da guia superior da serra de fita</title>
       <link>https://www.serraseformas.com.br/artigo-regulagem-guia-superior-serra-de-fita-harvey.html</link>
       <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-regulagem-guia-superior-serra-de-fita-harvey.html</guid>
       <pubDate>Wed, 11 Nov 2026 12:00:00 -0300</pubDate>
       <dc:creator>Alexandre Charão</dc:creator>
       <category>Máquinas</category>
-      <description>Como regular os rolamentos laterais e o apoio posterior da guia superior da Harvey HW616, posicionar a coluna e verificar a lâmina com segurança.</description>
+      <description>Entenda como regular a guia superior da serra de fita, alinhar os rolamentos e conferir a lâmina. Exemplo ilustrado da Harvey HW616.</description>
     </item>
     <item>
       <title>Canal Create: André Göbel e a madeira curvada no vapor</title>
@@ -294,7 +348,7 @@
       <pubDate>Fri, 02 Oct 2026 12:00:00 -0300</pubDate>
       <dc:creator>Alexandre Charão</dc:creator>
       <category>Ferramentas manuais</category>
-      <description>Comece pela condição da sola, do corpo e das peças de regulagem. A ferrugem superficial e a falta de componentes têm pesos diferentes na restauração.</description>
+      <description>Saiba identificar uma plaina Stanley antiga, avaliar a sola e as peças antes de comprar e restaurar a ferramenta para a bancada.</description>
       <enclosure url="https://www.serraseformas.com.br/media/acervo/stanley-bailey-fore-planes-no-6-iron-plane-and-42dbf0.webp" length="74232" type="image/webp"/>
     </item>
     <item>
@@ -494,13 +548,13 @@
       <enclosure url="https://www.serraseformas.com.br/media/acervo/rua-de-tiradentes-minas-gerais-2979358955-4182cc.webp" length="147040" type="image/webp"/>
     </item>
     <item>
-      <title>Lixar com óleo: lixar e dar acabamento ao mesmo tempo, o que aprendi com Morito Ebine</title>
+      <title>Como lixar madeira com óleo: método Morito Ebine</title>
       <link>https://www.serraseformas.com.br/artigo-metodo-morito-ebine-lixamento-a-oleo.html</link>
       <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-metodo-morito-ebine-lixamento-a-oleo.html</guid>
       <pubDate>Mon, 29 Jun 2026 12:00:00 -0300</pubDate>
       <dc:creator>Alexandre Charão</dc:creator>
       <category>Acabamento</category>
-      <description>O pó fino se mistura ao óleo e forma uma pasta que preenche os poros. É o princípio do acabamento que aprendi com Morito Ebine.</description>
+      <description>Entenda como o lixamento a óleo combina o pó da madeira com o acabamento para preencher poros. Conheça o processo ensinado por Morito Ebine.</description>
       <enclosure url="https://www.serraseformas.com.br/media/maquete-graos-lixa.webp" length="93850" type="image/webp"/>
     </item>
     <item>
@@ -694,13 +748,13 @@
       <enclosure url="https://www.serraseformas.com.br/media/acervo/stacked-wooden-planks-in-an-indoor-workshop-clo-8f4880.webp" length="225374" type="image/webp"/>
     </item>
     <item>
-      <title>Serra de fita: volantes, tensão e alinhamento de uma Harvey HW616</title>
+      <title>Manutenção da serra de fita: volantes e lâmina</title>
       <link>https://www.serraseformas.com.br/artigo-serra-de-fita-harvey-hw616-manutencao.html</link>
       <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-serra-de-fita-harvey-hw616-manutencao.html</guid>
       <pubDate>Mon, 02 Mar 2026 12:00:00 -0300</pubDate>
       <dc:creator>Alexandre Charão</dc:creator>
       <category>Máquinas</category>
-      <description>Depois de 15 anos de uso, a revisão abrange a borracha dos volantes, a coplanaridade, a tensão da lâmina e as guias. O artigo inclui um calendário de cuidados.</description>
+      <description>Veja a revisão dos volantes, borrachas, tensão e alinhamento da lâmina, guias e manutenção periódica de uma serra de fita Harvey HW616.</description>
       <enclosure url="https://www.serraseformas.com.br/media/serra-de-fita-volante-superior.webp" length="140418" type="image/webp"/>
     </item>
     <item>
@@ -724,13 +778,13 @@
       <enclosure url="https://www.serraseformas.com.br/media/oficina-desengrosso-entrada.webp" length="106304" type="image/webp"/>
     </item>
     <item>
-      <title>Plainas de metal: princípio, história, regulagem e manutenção</title>
+      <title>Plaina manual de metal: tipos, regulagem e manutenção</title>
       <link>https://www.serraseformas.com.br/artigo-plainas-de-metal-guia.html</link>
       <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-plainas-de-metal-guia.html</guid>
       <pubDate>Fri, 13 Feb 2026 12:00:00 -0300</pubDate>
       <dc:creator>Alexandre Charão</dc:creator>
       <category>Ferramentas manuais</category>
-      <description>Entenda como uma plaina de metal corta a madeira, o que distingue Bailey e Bedrock e como a sola, a boca e o contraferro afetam a apara.</description>
+      <description>Aprenda como funciona a plaina manual de metal, os tipos Stanley, Bailey e Bedrock, tamanhos, contraferro, regulagem, afiação e manutenção.</description>
       <enclosure url="https://www.serraseformas.com.br/media/plaina-stanley-morito.webp" length="64582" type="image/webp"/>
     </item>
     <item>
@@ -744,13 +798,13 @@
       <enclosure url="https://www.serraseformas.com.br/media/acervo/finished-dovetail-821d8f.webp" length="53370" type="image/webp"/>
     </item>
     <item>
-      <title>Afiação de formões e plainas pelo método do Morito</title>
+      <title>Como afiar formões e plainas: método Morito Ebine</title>
       <link>https://www.serraseformas.com.br/artigo-afiacao-metodo-morito.html</link>
       <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-afiacao-metodo-morito.html</guid>
       <pubDate>Fri, 30 Jan 2026 12:00:00 -0300</pubDate>
       <dc:creator>Alexandre Charão</dc:creator>
       <category>Afiação</category>
-      <description>Começo pelas costas da lâmina, preparo o bisel a 30° e faço o microbisel um grau acima. O relato mostra as pedras e a ordem que aprendi no curso.</description>
+      <description>Conheça a sequência de afiação de formões e ferros de plaina: preparo das costas, bisel, microbisel e pedras, com o método de Morito Ebine.</description>
       <enclosure url="https://www.serraseformas.com.br/media/morito-retrato-plaina.webp" length="59622" type="image/webp"/>
     </item>
     <item>

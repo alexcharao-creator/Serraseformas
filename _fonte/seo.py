@@ -51,21 +51,34 @@ BR = timezone(timedelta(hours=-3))
 # entre ~110 e 160. Estes ajustes valem para o <title>/og:title e para a
 # description/og:description e o resumo dos dados estruturados.
 TITULOS = {
-    "artigo-solventes-thinner-aguarras-querosene.html": "Thinner, aguarrás ou querosene: qual usar na madeira?",
-    "artigo-thinner-aguarras-querosene-origens-e-quimica.html": "Thinner, aguarrás e querosene são a mesma coisa?",
-    "artigo-do-que-e-feita-uma-lixa.html": "Do que é feita uma lixa? Suporte, adesivo e grãos",
-    "artigo-secar-e-armazenar-madeira.html": "Como secar e armazenar madeira em clima úmido",
-    "artigo-regulagem-serra-de-fita.html": "Regulagem da serra de fita",
+    "artigo-solventes-thinner-aguarras-querosene.html": "Thinner, aguarrás ou querosene: quando usar cada um?",
+    "artigo-thinner-aguarras-querosene-origens-e-quimica.html": "Aguarrás e querosene são a mesma coisa? Veja a diferença",
+    "artigo-do-que-e-feita-uma-lixa.html": "Do que é feita uma lixa de madeira?",
+    "artigo-secar-e-armazenar-madeira.html": "Como secar madeira e evitar empenamento",
+    "artigo-regulagem-serra-de-fita.html": "Como regular uma serra de fita: guia prático",
     "artigo-joaquim-tenreiro-leveza-da-madeira.html": "Joaquim Tenreiro: a leveza que reinventou o móvel brasileiro",
-    "artigo-sergio-rodrigues-conforto-e-madeira.html": "Sérgio Rodrigues: a madeira e o jeito brasileiro de sentar",
+    "artigo-sergio-rodrigues-conforto-e-madeira.html": "Sérgio Rodrigues: móveis, cadeiras e história",
     "secao-maquinas.html": "Máquinas de marcenaria e serra de fita | Serras & Formas",
     "artigo-dos-shakers-a-nakashima.html": "Dos Shakers a Nakashima: a evolução da marcenaria americana",
+    "artigo-como-limpar-pinceis-de-verniz.html": "Como limpar pincéis de verniz sem estragá-los",
+    "artigo-espiga-e-furo.html": "Como fazer o encaixe de espiga e furo",
+    "artigo-formao-anatomia-e-tipos.html": "Tipos de formão: qual escolher para marcenaria?",
+    "artigo-lixas-graos-e-sequencia.html": "Qual lixa usar na madeira? Guia de granulometria",
 }
 DESCRICOES = {
     "artigo-como-lixar-acabamento-quatro-escolas.html": "Para verniz, laca ou goma-laca, o guia sugere parar entre os grãos 180 e 240 na madeira crua. Teste o acabamento num retalho da mesma madeira.",
     "artigo-dos-shakers-a-nakashima.html": "Dos Shakers a George Nakashima: a evolução da marcenaria americana vista pela madeira, pelos encaixes e pela relação entre a mão e a máquina.",
-    "artigo-sergio-rodrigues-conforto-e-madeira.html": "Da Oca à poltrona Mole: a madeira maciça, o couro e a palhinha no mobiliário de Sérgio Rodrigues e o conforto à brasileira.",
+    "artigo-sergio-rodrigues-conforto-e-madeira.html": "Conheça a história de Sérgio Rodrigues, da Oca à poltrona Mole. Veja as cadeiras Oscar e Kilin, o banco Mocho e como madeira, couro e palhinha dialogam.",
     "artigo-lina-bo-bardi-beleza-do-essencial.html": "As cadeiras Girafa e Frei Egídio e o mobiliário de uso coletivo do Sesc Pompeia na obra de Lina Bo Bardi.",
+    "artigo-solventes-thinner-aguarras-querosene.html": "Descubra qual diluente usar em vernizes, esmaltes e seladoras de madeira, quando limpar as ferramentas e por que o querosene não é substituto universal.",
+    "artigo-thinner-aguarras-querosene-origens-e-quimica.html": "Aguarrás, querosene e thinner são a mesma coisa? Conheça a origem, a composição e as diferenças de evaporação e compatibilidade entre esses produtos.",
+    "artigo-como-limpar-pinceis-de-verniz.html": "Veja como limpar pincéis e trinchas após o verniz, escolher entre água e sabão, aguarrás ou thinner e separar corretamente os resíduos para descarte.",
+    "artigo-do-que-e-feita-uma-lixa.html": "Conheça o suporte, o adesivo e os grãos abrasivos de uma lixa para madeira. Entenda como essas partes influenciam o corte, a durabilidade e a escolha.",
+    "artigo-secar-e-armazenar-madeira.html": "Aprenda a secar e armazenar madeira em clima úmido com apoios alinhados, tabiques, ventilação e proteção da chuva. Saiba como acompanhar a umidade.",
+    "artigo-regulagem-serra-de-fita.html": "Entenda a ordem de regulagem da serra de fita: tensão, alinhamento da lâmina, guias e mesa. Veja os registros da Harvey e consulte o manual do seu modelo.",
+    "artigo-espiga-e-furo.html": "Aprenda as proporções da espiga, por que abrir o furo primeiro, a ordem de execução e como conferir o ajuste a seco antes da colagem do móvel.",
+    "artigo-formao-anatomia-e-tipos.html": "Conheça a anatomia do formão, os tipos de lâmina ocidentais e japoneses e como escolher as larguras do primeiro jogo para trabalhar madeira.",
+    "artigo-lixas-graos-e-sequencia.html": "Entenda o que faz cada faixa de grão, do 40 ao 400, como escolher e trocar a lixa, reconhecer riscos e decidir quando parar antes do acabamento.",
 }
 
 # Resposta rápida no topo do artigo (AEO): uma pergunta e a resposta em 2 ou 3

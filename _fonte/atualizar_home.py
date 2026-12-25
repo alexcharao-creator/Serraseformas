@@ -264,7 +264,20 @@ def update(root, today):
             f'  <p style="font-size:.72rem;line-height:1.4;margin:0;color:var(--legenda)">{a["credit"]}</p>\n'
             f'  {form[0]}</div>\n</section>')
     # As novidades seguem dataPublished; revisão de artigo antigo não torna a publicação nova.
-    recent = [x for x in eligible if x["path"] != path][:3]
+    # Não concentrar a vitrine em uma única série de produtos: mantenha
+    # a novidade mais recente da série Farben e dê espaço aos outros assuntos.
+    recent, series_seen = [], set()
+    for item in eligible:
+        if item["path"] == path:
+            continue
+        series = "farben" if "-farben-madeira.html" in item["path"] else None
+        if series and series in series_seen:
+            continue
+        recent.append(item)
+        if series:
+            series_seen.add(series)
+        if len(recent) == 3:
+            break
     latest = (f'<section class="ini-sec ini-novos" aria-labelledby="novos-t">\n'
               f' <div class="ini-cab"><h2 id="novos-t">Novos no acervo</h2><a href="biblioteca.html">Ver todos os artigos →</a></div>\n'
               f' <div class="ini-cards">{"".join(card(x) for x in recent)}</div>\n</section>')

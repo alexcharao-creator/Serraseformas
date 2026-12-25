@@ -1,15 +1,14 @@
 {
   "_como_usar": "Capa semanal e coleções atualizadas por _fonte/atualizar_home.py em toda publicação. A fila rotacao_semanal.capas começa na data indicada e cada pauta permanece 7 dias; editar a fila para curadoria futura. destaque é a prévia inicial do gerador integral. Novos no acervo usa datas de publicação dos HTMLs, não revisões. Mais lidos aparece apenas com relatório GA4 real e suficiente.",
   "destaque": {
-    "slug": "thinners-diluentes-farben-madeira",
-    "secao": "Acabamentos",
-    "titulo": "Thinners e diluentes Farben: qual usar na madeira?",
-    "chamada": "Escolha o diluente pela resina, pelo código e pela tarefa. Conheça as cinco famílias de produtos para marcenaria, com fotografias reais e orientação de bancada.",
-    "imagem": "media/farben/editorial/thinner-5000.webp",
-    "href": "artigo-thinners-diluentes-farben-madeira.html",
-    "alt": "Embalagem Farben Thinner 5000/6000",
-    "preservar": true,
-    "credito": "Imagem comercial: <a href=\"https://www.farben.com.br/produto/thinner-5000-3\" rel=\"noopener noreferrer\">Farben</a> · © Farben."
+    "slug": "bau-de-ferramentas-de-marcenaria",
+    "secao": "Projetos e organização",
+    "titulo": "Como fazer um baú de ferramentas de marcenaria",
+    "chamada": "O projeto de Mike Pekovich mostra como organizar plainas, formões e serrotes em um baú compacto, com gavetas, divisórias e travas para o transporte.",
+    "imagem": "media/bau-ferramentas/pekovich-bau-aberto.webp",
+    "href": "artigo-bau-de-ferramentas-de-marcenaria.html",
+    "alt": "Baú de ferramentas de marcenaria aberto, com gavetas, divisórias e compartimento superior",
+    "credito": "Fotograma © Fine Woodworking · <a href=\"https://courses.finewoodworking.com/build-tool-chest-mike-pekovich\" rel=\"noopener noreferrer\">Apresentação do curso de Mike Pekovich · 0:22</a>."
   },
   "comece_por_aqui": [
     {
@@ -56,20 +55,17 @@
     }
   ],
   "rotacao_semanal": {
-    "inicio": "2026-12-20",
+    "inicio": "2026-12-25",
     "capas": [
       {
-        "slug": "thinners-diluentes-farben-madeira",
-        "secao": "Acabamentos",
-        "titulo": "Thinners e diluentes Farben: qual usar na madeira?",
-        "chamada": "Escolha o diluente pela resina, pelo código e pela tarefa. Conheça as cinco famílias de produtos para marcenaria, com fotografias reais e orientação de bancada.",
-        "imagem": "media/farben/editorial/thinner-5000.webp",
-        "href": "artigo-thinners-diluentes-farben-madeira.html",
-        "alt": "Embalagem Farben Thinner 5000/6000",
-        "preservar": true,
-        "credito": "Imagem comercial: <a href=\"https://www.farben.com.br/produto/thinner-5000-3\" rel=\"noopener noreferrer\">Farben</a> · © Farben.",
-        "serie_href": "secao-acabamento.html#serie-farben",
-        "serie_titulo": "Conheça os cinco guias da Farben"
+        "slug": "bau-de-ferramentas-de-marcenaria",
+        "secao": "Projetos e organização",
+        "titulo": "Como fazer um baú de ferramentas de marcenaria",
+        "chamada": "O projeto de Mike Pekovich mostra como organizar plainas, formões e serrotes em um baú compacto, com gavetas, divisórias e travas para o transporte.",
+        "imagem": "media/bau-ferramentas/pekovich-bau-aberto.webp",
+        "href": "artigo-bau-de-ferramentas-de-marcenaria.html",
+        "alt": "Baú de ferramentas de marcenaria aberto, com gavetas, divisórias e compartimento superior",
+        "credito": "Fotograma © Fine Woodworking · <a href=\"https://courses.finewoodworking.com/build-tool-chest-mike-pekovich\" rel=\"noopener noreferrer\">Apresentação do curso de Mike Pekovich · 0:22</a>."
       },
       {
         "slug": "sergio-rodrigues-conforto-e-madeira",

@@ -161,7 +161,7 @@ def ajustar(p,s,base):
             s=s.replace('<aside class="leia-tambem"', '<p class="sf-rota">'+link(PLAINAS,'Guia de plainas manuais →')+'</p><aside class="leia-tambem"',1)
     if p=='index.html':
         s=metadados(s,'Serras & Formas | Marcenaria em português','Biblioteca brasileira de marcenaria em português. Aprenda sobre ferramentas, madeiras e encaixes com projetos ilustrados e relatos de uma oficina em Petrópolis, RJ.')
-        s=s.replace('Sou um entusiasta com uma pequena oficina na serra de Petrópolis, não um profissional, e anoto com rigor o que aprendo para que a sua próxima peça saia melhor.', 'Comecei na marcenaria em janeiro de 2020. Ainda sou aprendiz e escrevo sobre o que descubro na minha pequena oficina em Petrópolis, no estado do Rio de Janeiro. '+link(SOBRE,'Conheça minha trajetória →'))
+        s=s.replace('Sou um entusiasta com uma pequena oficina na serra de Petrópolis, não um profissional, e anoto com rigor o que aprendo para que a sua próxima peça saia melhor.', 'Ainda sou aprendiz e escrevo sobre o que descubro na minha pequena oficina em Petrópolis, no estado do Rio de Janeiro. '+link(SOBRE,'Conheça minha trajetória →'))
         s=s.replace('Quatro leituras para construir uma base sólida na marcenaria.', 'Primeiros passos na bancada? '+link(GUIA,'Veja o roteiro de marcenaria para iniciantes →'))
     if p=='biblioteca.html':
         s=metadados(s,'Biblioteca de marcenaria em português | Serras & Formas')

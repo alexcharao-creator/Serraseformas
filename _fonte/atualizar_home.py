@@ -264,18 +264,20 @@ def update(root, today):
             f'  <p style="font-size:.72rem;line-height:1.4;margin:0;color:var(--legenda)">{a["credit"]}</p>\n'
             f'  {form[0]}</div>\n</section>')
     # As novidades seguem dataPublished; revisão de artigo antigo não torna a publicação nova.
-    # Não concentrar a vitrine em uma única série de produtos: mantenha
-    # a novidade mais recente da série Farben e dê espaço aos outros assuntos.
-    recent, series_seen = [], set()
+    # Uma pauta por assunto. Alternar os guias da mesma leva sem alterar datas.
+    guides = ['artigo-stain-ou-verniz.html', 'artigo-vernizes-suvinil.html', 'artigo-osmocolor-montana.html', 'artigo-seladora-sparlack.html', 'artigo-cetol-sparlack.html', 'artigo-seladora-suvinil.html', 'artigo-vernizes-sparlack.html', 'artigo-stain-suvinil.html']
+    batch = [a for a in eligible if a["path"] in guides and a["path"] != path]
+    if batch:
+        batch.sort(key=lambda a: guides.index(a["path"]))
+        pick = batch[offset % len(batch)]
+        first = next(a for a in eligible if a in batch)
+        eligible = [pick if a is first else a for a in eligible if a not in batch or a is first]
+    recent, seen = [], set()
     for item in eligible:
-        if item["path"] == path:
-            continue
-        series = "farben" if "-farben-madeira.html" in item["path"] else None
-        if series and series in series_seen:
+        if item["path"] == path or item["section"] in seen:
             continue
         recent.append(item)
-        if series:
-            series_seen.add(series)
+        seen.add(item["section"])
         if len(recent) == 3:
             break
     latest = (f'<section class="ini-sec ini-novos" aria-labelledby="novos-t">\n'

@@ -421,6 +421,16 @@ def rfc822(d):
 
 def gerar_feed(root, artigos):
     itens = sorted((a for a in artigos if a["pub"]), key=lambda a: (a["pub"], a["url"]), reverse=True)
+    # Distribuir os guias na ordem editorial da biblioteca, mantendo pubDate.
+    guias = set(['artigo-vernizes-suvinil.html', 'artigo-vernizes-sparlack.html', 'artigo-seladora-suvinil.html', 'artigo-seladora-sparlack.html', 'artigo-stain-ou-verniz.html', 'artigo-stain-suvinil.html', 'artigo-cetol-sparlack.html', 'artigo-osmocolor-montana.html'])
+    if (root / "biblioteca.html").exists():
+        lista = (root / "biblioteca.html").read_text(encoding="utf8").split('id="todos">')[-1].split("</ul>")[0]
+        ordem = re.findall(r'href="(artigo-[^"]+\.html)"', lista)
+        fila = [a for a in itens if a["url"].split("/")[-1] in guias]
+        itens = [a for a in itens if a not in fila]
+        for a in sorted(fila, key=lambda a: ordem.index(a["url"].split("/")[-1]) if a["url"].split("/")[-1] in ordem else len(ordem)):
+            nome = a["url"].split("/")[-1]
+            itens.insert(ordem.index(nome) if nome in ordem else len(itens), a)
     ultimo = max((a["mod"] or a["pub"] for a in itens), default=str(date.today()))
     partes = []
     for a in itens:

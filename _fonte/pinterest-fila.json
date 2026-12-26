@@ -1,0 +1,65 @@
+[
+  {
+    "dia": "2026-12-26",
+    "artigo": "artigo-como-montar-sua-oficina.html",
+    "imagem": "media/farben/editorial/oficina-img-1800.webp",
+    "categoria": "Oficina",
+    "titulo": "Como organizar uma pequena oficina de marcenaria",
+    "descricao": "Conheça a oficina de 17 m² de Alexandre Charão, com soluções de bancada, iluminação e posicionamento das máquinas. Inspire-se para aproveitar melhor o espaço.",
+    "credito": "Foto: Alexandre Charão / Serras & Formas."
+  },
+  {
+    "dia": "2026-12-27",
+    "artigo": "artigo-madeiras-para-moveis-de-interiores.html",
+    "imagem": "media/acervo/back-side-table-pine-top-with-mango-wood-legs-2e5893.webp",
+    "categoria": "Madeiras",
+    "titulo": "Qual madeira escolher para móveis de interiores?",
+    "descricao": "Freijó, tauari, jequitibá, pinus e outras madeiras: veja o que observar antes de escolher o material para mesas, armários e estantes. A foto é um exemplo de mesa lateral.",
+    "credito": "Foto: Kurtkaiser, CC0, via Wikimedia Commons."
+  },
+  {
+    "dia": "2026-12-28",
+    "artigo": "artigo-como-afiar-regular-e-usar-sua-plaina.html",
+    "imagem": "media/farben/editorial/oficina-img-1798.webp",
+    "categoria": "Afiação",
+    "titulo": "Plaina manual: afiação, regulagem e uso",
+    "descricao": "Uma boa plaina começa com um fio bem preparado. Conheça os fundamentos para afiar, regular e trabalhar com uma plaina de bancada. Foto da estação de afiação do autor.",
+    "credito": "Foto: Alexandre Charão / Serras & Formas."
+  },
+  {
+    "dia": "2026-12-29",
+    "artigo": "artigo-curso-cadeiras-adrian-ferrazzutti-fernando-belchior.html",
+    "imagem": "media/acervo/bird-cage-or-stick-back-windsor-chair-american-53601c.webp",
+    "categoria": "Design e formação",
+    "titulo": "Aprender a fabricar cadeiras de madeira",
+    "descricao": "O relato de um curso de marcenaria fina com Fernando Belchior e Adrian Ferrazzutti. A imagem mostra uma cadeira Windsor histórica, referência de construção, não uma peça do curso.",
+    "credito": "Foto: Daderot, CC0, via Wikimedia Commons."
+  },
+  {
+    "dia": "2026-12-30",
+    "artigo": "artigo-como-limpar-pinceis-de-verniz.html",
+    "imagem": "media/farben/editorial/oficina-img-1795.webp",
+    "categoria": "Acabamento",
+    "titulo": "Como cuidar dos pincéis usados no acabamento da madeira",
+    "descricao": "Aprenda a escolher a limpeza compatível com o produto aplicado, organizar os utensílios e evitar desperdício. Consulte as instruções do fabricante e descarte os resíduos corretamente.",
+    "credito": "Foto: Alexandre Charão / Serras & Formas."
+  },
+  {
+    "dia": "2026-12-31",
+    "artigo": "artigo-regulagem-guia-inferior-serra-de-fita-harvey.html",
+    "imagem": "media/harvey-hw616-guia-inferior-02.webp",
+    "categoria": "Máquinas",
+    "titulo": "Serra de fita: conheça a guia inferior da lâmina",
+    "descricao": "Veja imagens reais da Harvey HW-616 do autor e conheça os componentes que integram a guia inferior. Consulte o manual do fabricante antes de fazer ajustes, sempre com a máquina desligada.",
+    "credito": "Foto: Alexandre Charão / Serras & Formas."
+  },
+  {
+    "dia": "2027-01-01",
+    "artigo": "artigo-plainas-de-metal-guia.html",
+    "imagem": "media/acervo/stanley-bailey-fore-planes-no-6-iron-plane-and-42dbf0.webp",
+    "categoria": "Ferramentas",
+    "titulo": "Plainas manuais de metal: história, tipos e manutenção",
+    "descricao": "Entenda como as plainas de bancada evoluíram e reconheça seus componentes. A imagem é de um catálogo Stanley de 1915, referência histórica da ferramenta.",
+    "credito": "Ilustração: Stanley Rule & Level Co., domínio público, via Wikimedia Commons."
+  }
+]

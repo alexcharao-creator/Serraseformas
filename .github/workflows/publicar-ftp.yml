@@ -13,8 +13,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Domingo, 08h em Brasília. Executa também nas publicações normais.
-    - cron: '0 11 * * 0'
+    # Diariamente às 08h em Brasília para liberar a fila editorial do Pinterest.
+    - cron: '0 11 * * *'
 concurrency:
   group: serras-formas-publicacao
   cancel-in-progress: false
@@ -47,6 +47,8 @@ jobs:
         run: python3 _fonte/seo.py .
       - name: Publicar nomes descritivos das imagens e manter URLs antigas
         run: python3 .github/renomear_imagens_seo.py
+      - name: Gerar feed editorial do Pinterest
+        run: python3 _fonte/pinterest.py
       - name: Pré-voo de links, mídia, canônicas e dados estruturados
         run: python3 .github/preflight-local.py
       - name: Enviar arquivos por FTP

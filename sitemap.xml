@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.serraseformas.com.br/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://www.serraseformas.com.br/media/derivadas/sf-tupia-fresas-gabarito-091b41ff-cp2-43-r50-38-864.webp</image:loc>
     </image:image>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/biblioteca.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/referencias.html</loc>
@@ -139,7 +139,7 @@
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/secao-madeiras.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.serraseformas.com.br/secao-acabamento.html</loc>
@@ -1520,4 +1520,32 @@
   <url><loc>https://www.serraseformas.com.br/artigo-stain-suvinil.html</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/acabamentos/stain-ou-verniz-2.webp</image:loc></image:image></url>
   <url><loc>https://www.serraseformas.com.br/artigo-cetol-sparlack.html</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/acabamentos/stain-ou-verniz-3.webp</image:loc></image:image></url>
   <url><loc>https://www.serraseformas.com.br/artigo-osmocolor-montana.html</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://www.serraseformas.com.br/media/acabamentos/stain-ou-verniz-4.webp</image:loc></image:image></url>
+  <url>
+    <loc>https://www.serraseformas.com.br/artigo-madeira-para-tampo-de-mesa-de-jantar.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/tampo-mesa/madeira-freijo-crua.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/tampo-mesa/madeira-freijo-acabada.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/tampo-mesa/madeira-muiracatiara-crua.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/tampo-mesa/madeira-muiracatiara-acabada.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/tampo-mesa/madeira-pau-ferro-crua.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/tampo-mesa/madeira-pau-ferro-acabada.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/tampo-mesa/madeira-roxinho-crua.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.serraseformas.com.br/media/tampo-mesa/madeira-roxinho-acabada.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>

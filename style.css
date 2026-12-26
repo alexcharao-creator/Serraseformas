@@ -631,3 +631,40 @@ h3.fab-cat{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:upp
  .lista a.sf-item{grid-template-columns:minmax(0,1fr) 73px;column-gap:7px}
  .lista .sf-mini{aspect-ratio:1}
 }
+
+/* Vitrine editorial: resumo de leitura e atribuição acessível no ícone da foto. */
+.ini-card{position:relative;min-width:0}
+.ini-card .ini-card-link{display:block}
+.ini-card .ini-card-resumo{font:400 15px/1.55 var(--sans);color:var(--texto-2);margin:8px 0 0;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;text-align:left}
+.ini-card-link:hover .ini-card-resumo{color:var(--grafite)}
+.ini-card-link:focus-visible,.ini-card-credit summary:focus-visible{outline:2px solid var(--nogueira);outline-offset:3px}
+.ini-novos .ini-card h3{text-align:left;text-wrap:pretty;hyphens:auto}
+.ini-card-credit{position:absolute;top:7px;right:7px;z-index:2;max-width:calc(100% - 14px);font:12px/1.45 var(--sans);color:var(--grafite)}
+.ini-card-credit summary{margin-left:auto;display:grid;place-items:center;min-width:36px;min-height:36px;list-style:none;border:1px solid var(--areia);background:var(--fundo);color:var(--nogueira-escura);cursor:pointer;font:700 18px/1 var(--sans);box-shadow:0 1px 6px #29292320}
+.ini-card-credit summary::-webkit-details-marker{display:none}
+.ini-card-credit:not([open]){width:36px}
+.ini-card-credit[open]{width:min(290px,calc(100% - 14px))}
+.ini-credit-panel{padding:12px;background:var(--fundo);border:1px solid var(--areia);box-shadow:0 3px 10px #29292320;overflow-wrap:anywhere;text-align:left}
+.ini-card .ini-credit-panel a{display:inline;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:740px){
+ .ini-card .ini-card-resumo{font-size:15px;line-height:1.6;display:block;overflow:visible;max-width:43em}
+ .ini-card-credit summary{min-width:44px;min-height:44px}
+ .ini-card-credit:not([open]){width:44px}
+ .ini-card h3{font-size:clamp(24px,6.2vw,30px);line-height:1.12}
+ .ini-cards{gap:32px}
+ .ini-novos .ini-card+.ini-card{border-top:1px solid var(--areia);padding-top:19px}
+ .ini-novos .ini-card+.ini-card .ini-card-credit{top:26px}
+}
+@media print{.ini-card-credit{display:none}.ini-card .ini-card-resumo{display:block;overflow:visible}}
+
+/* Compartilhamento editorial, sem widgets externos. */
+.sf-compartilhar{border-top:1px solid var(--areia,#dcd2c4);padding:18px 0;margin:22px 0;color:var(--texto-2,#514d48);font:14px/1.5 var(--sans,system-ui,sans-serif);text-align:left}
+.sf-compartilhar strong{display:block;margin-bottom:9px;color:var(--grafite,#292923)}
+.sf-share-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sf-share-actions button,.sf-share-actions a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid var(--areia,#dcd2c4);background:var(--fundo,#fcfbf7);color:var(--nogueira-escura,#654831);font:600 13px/1.3 var(--sans,system-ui,sans-serif);cursor:pointer;text-decoration:none}
+.sf-share-actions button:hover,.sf-share-actions a:hover{border-color:var(--nogueira,#95734f);text-decoration:underline}
+.sf-share-actions button:focus-visible,.sf-share-actions a:focus-visible{outline:2px solid var(--nogueira,#95734f);outline-offset:3px}
+.sf-share-status{font-size:13px;margin:6px 0 0;overflow-wrap:anywhere}
+.sf-share-status:empty{display:none}
+.sf-share-fallback{width:100%;margin:7px 0;padding:8px;font:14px/1.5 var(--sans,system-ui,sans-serif);box-sizing:border-box}
+@media print{.sf-compartilhar{display:none!important}}

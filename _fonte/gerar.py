@@ -576,8 +576,10 @@ usadas_inicio = [dest_img]
 
 def cartao_novo(a):
     src = foto_de(a); usadas_inicio.append(src)
-    return (f'<article class="ini-card"><a href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao")}'
-            f'<span class="eyebrow">{e(SEC[a["secao"]][1])}</span><h3>{e(a["titulo"])}</h3></a></article>')
+    resumo = primeira_frase(re.sub(r"<[^>]+>", " ", a.get("resumo", "")))
+    return (f'<article class="ini-card"><a class="ini-card-link" href="{pag_artigo(a)}">{img_tag(src, a["titulo"], tam="cartao")}'
+            f'<span class="eyebrow">{e(SEC[a["secao"]][1])}</span><h3>{e(a["titulo"])}</h3>'
+            f'<p class="ini-card-resumo">{e(resumo)}</p></a></article>')
 def cartao_guia(g):
     a = POR.get(g.get("slug"))
     if not a: return ""

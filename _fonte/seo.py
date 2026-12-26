@@ -399,6 +399,9 @@ def ajustar_pagina(nome, s, secoes):
                      f'line-height:1.2">{E(q)}</h2><p style="margin:0;font-size:19px;line-height:1.5">{E(r)}</p></aside>')
             s = re.sub(r'(<p class="lede">.*?</p>)', lambda m: m[1] + caixa, s, count=1, flags=re.S)
 
+    # Cache-bust dos CSS/JS comuns depois da melhoria de vitrine e compartilhamento.
+    s = re.sub(r'((?:href|src)=["\'](?:\./)?(?:style\.css|site\.js))(?:\?v=[^"\']*)?(["\'])',
+               lambda m: m[1] + "?v=sf85" + m[2], s)
     s = preencher_alt(s)
     return s, info
 

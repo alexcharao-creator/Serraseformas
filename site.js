@@ -335,3 +335,64 @@
     footer.append(link);
   }
 })();
+
+// Leitura e compartilhamento: sem conexões externas até o clique do leitor.
+(function () {
+  'use strict';
+  var footer = document.querySelector('footer.rodape nav[aria-label="Rodapé"]');
+  if (footer && !footer.querySelector('a[href="feed.xml"]')) {
+    var rss = document.createElement('a');
+    rss.href = 'feed.xml'; rss.textContent = 'RSS';
+    rss.setAttribute('aria-label', 'Acompanhar novos artigos pelo RSS');
+    footer.appendChild(rss);
+  }
+  if (!/^\/artigo-[^/]+\.html$/.test(location.pathname)) return;
+  var article = document.querySelector('main article') || document.querySelector('main');
+  if (!article || article.querySelector('.sf-compartilhar')) return;
+  var title = article.querySelector('h1');
+  if (!title) return;
+  var url;
+  try {
+    var canon = document.querySelector('link[rel="canonical"]');
+    url = new URL(canon ? canon.href : location.pathname, location.href);
+    if (url.origin !== location.origin) url = new URL(location.pathname, location.origin);
+    url.search = ''; url.hash = '';
+  } catch (_) { return; }
+  var box = document.createElement('aside');
+  box.className = 'sf-compartilhar';
+  box.setAttribute('aria-label', 'Compartilhar artigo');
+  var label = document.createElement('strong');
+  label.textContent = 'Compartilhe com quem gosta de marcenaria';
+  var actions = document.createElement('div'); actions.className = 'sf-share-actions';
+  var status = document.createElement('p'); status.className = 'sf-share-status'; status.setAttribute('role', 'status');
+  function button(label, fn) {
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = label;
+    btn.addEventListener('click', fn); actions.appendChild(btn); return btn;
+  }
+  function manualCopy() {
+    var input = box.querySelector('.sf-share-fallback');
+    if (!input) {
+      input = document.createElement('input'); input.className = 'sf-share-fallback';
+      input.readOnly = true; input.value = url.href; input.setAttribute('aria-label', 'Endereço do artigo para copiar');
+      box.appendChild(input);
+    }
+    input.focus(); input.select();
+    status.textContent = 'Selecione e copie o endereço do artigo.';
+  }
+  button('Copiar link', function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { manualCopy(); return; }
+    navigator.clipboard.writeText(url.href).then(function () { status.textContent = 'Link copiado.'; }, manualCopy);
+  });
+  var whatsapp = document.createElement('a');
+  whatsapp.href = 'https://wa.me/?text=' + encodeURIComponent(title.textContent.trim() + '\n' + url.href);
+  whatsapp.textContent = 'WhatsApp'; whatsapp.target = '_blank'; whatsapp.rel = 'noopener noreferrer';
+  actions.appendChild(whatsapp);
+  if (typeof navigator.share === 'function') button('Compartilhar', function () {
+    navigator.share({title: title.textContent.trim(), url: url.href}).catch(function (err) {
+      if (err.name !== 'AbortError') manualCopy();
+    });
+  });
+  box.append(label, actions, status);
+  var anchor = article.querySelector('aside.leia-tambem, p.voltar, nav.vizinhos');
+  if (anchor) anchor.before(box); else (article.querySelector('.corpo') || article).appendChild(box);
+})();

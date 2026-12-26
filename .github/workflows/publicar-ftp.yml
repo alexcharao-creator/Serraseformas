@@ -33,7 +33,9 @@ jobs:
           fi
           python3 _fonte/relatorio_ga4_home.py
       - name: Atualizar a homepage editorial
-        run: python3 _fonte/atualizar_home.py
+        run: |
+          python3 -m unittest discover -s _fonte -p 'test_atualizar_home.py'
+          python3 _fonte/atualizar_home.py
       - name: Preparar imagens responsivas e conferir o acervo
         run: |
           python3 -m pip install --only-binary=:all: 'Pillow>=11.3,<14' || echo "::warning::Usando imagens originais se Pillow estiver indisponível"

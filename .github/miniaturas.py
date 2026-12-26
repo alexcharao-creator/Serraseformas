@@ -39,13 +39,14 @@ def variant(src, size):
         return cache[src, size]
     with Image.open(path) as im:
         photo = ImageOps.exif_transpose(im)
+        original_width = photo.width
         photo.thumbnail((size, 4096), Image.Resampling.LANCZOS)
         key = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
         dest = out / f'{path.stem[:48]}-{key}-{photo.width}.webp'
         photo.save(dest, quality=82, method=5)
         if dest.stat().st_size >= path.stat().st_size:
             dest.unlink(missing_ok=True)
-            result = (im.width, src)
+            result = (original_width, src)
         else:
             result = (photo.width, dest.as_posix())
     cache[src, size] = result
@@ -71,6 +72,14 @@ def prepare(m):
             tag = re.sub(r' (srcset|sizes)="[^"]*"', '', tag)
             candidates = ', '.join(f'{url} {width}w' for width, url in sorted(choices.items()))
             return tag.replace(match[0], f' src="{small}" srcset="{candidates}" sizes="{sizes}"')
+        if page.name == 'index.html' and 'data-sf-home="' in tag:
+            hero = 'data-sf-home="hero"' in tag
+            sizes = '(max-width:740px) 94vw, (max-width:1180px) 55vw, 650px' if hero else '(max-width:740px) 94vw, (max-width:900px) 46vw, (max-width:1200px) 30vw, 380px'
+            choices = dict(variant(src, n) for n in ((480, 768, 1200) if hero else (360, 640, 960)))
+            candidates = ', '.join(f'{url} {width}w' for width, url in sorted(choices.items()))
+            # Atributos width e height originais permanecem; srcset troca apenas a resolução.
+            tag = re.sub(r' (srcset|sizes)="[^"]*"', '', tag)
+            return tag.replace(match[0], f'{match[0]} srcset="{candidates}" sizes="{sizes}"')
         if page.name == 'index.html' and ' srcset="' in tag:
             old = re.search(r' srcset="([^"]+)"', tag)[1]
             choices = {int(w[:-1]):url for url,w in (x.split() for x in old.split(','))}

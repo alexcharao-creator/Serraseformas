@@ -112,6 +112,21 @@ def safe_credit(caption):
     pieces.append(e(html.unescape(re.sub(r"<[^>]+>", "", s[pos:]))))
     return "".join(pieces).strip()
 
+def editorial_summary(*values):
+    """Chamada de leitura, nunca legenda, autoria ou crédito da fotografia."""
+    for value in values:
+        text = plain(value)
+        if not text or re.search(r"^(?:créditos?\b|foto(?:grafia)?\s*(?:de|:|©)|imagem\s*(?:de catálogo|:|©)|fonte\s*:|©)", text, re.I):
+            continue
+        if len(text) <= 250:
+            return text
+        # Preserva frases completas quando possível, sem cortar uma palavra.
+        end = max(text.rfind(mark, 100, 251) for mark in ".!?")
+        if end >= 100:
+            return text[:end + 1]
+        return text[:247].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    return ""
+
 def load_articles(root):
     lib = (root / "biblioteca.html").read_text(encoding="utf-8")
     # Empates de data seguem a ordem editorial visível da lista, não a data de revisão.
@@ -122,6 +137,7 @@ def load_articles(root):
     for a in re.finditer(r"<li\b[^>]*data-s=['\"]([^'\"]+)['\"][^>]*>\s*<a\b[^>]*href=['\"](artigo-[^'\"]+)['\"]", main, re.S | re.I):
         categories[a[2]] = a[1]
     source = {f'artigo-{a["slug"]}.html': a for a in read_json(root / "_fonte/artigos.json", []) if a.get("slug")}
+    chamadas = read_json(root / "_fonte/chamadas.json", {})
     articles = {}
     for ix, path in enumerate(order):
         file = root / path
@@ -156,26 +172,35 @@ def load_articles(root):
             "credit": safe_credit(caption) or f'Créditos e origem da imagem: <a href="{e(path)}">no artigo</a>.',
             "date": date(j.get("datePublished")) or date(meta.get("article:published_time")) or date(item.get("data")),
             "section": SECOES.get(sec, "Marcenaria"), "index": ix, "raw": s,
-            "description": plain(j.get("description") or meta.get("description") or item.get("resumo") or "")
+            "description": plain(j.get("description") or meta.get("description") or item.get("resumo") or ""),
+            "summary": editorial_summary(chamadas.get(path, {}).get("resumo"),
+                                         meta.get("description"), j.get("description"), item.get("resumo"))
         }
     return articles, len([p for p in order if (root / p).is_file()])
 
 def image_tag(a, source=None, *, hero=False, contain=False):
     src = source or a["image"]
     # Latas e peças isoladas mantêm o enquadramento integral, sem corte do rótulo.
-    fit = contain or "/farben/" in src or hero
+    fit = contain or any(folder in src for folder in ("/farben/", "/acabamentos/")) or hero
     style = (' style="width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;max-height:460px;background:var(--fundo-2)"' if hero and fit
              else ' style="object-fit:contain;background:var(--fundo-2)"' if fit else "")
     dim = ""
     if str(a.get("width")).isdigit() and str(a.get("height")).isdigit():
         dim = f' width="{e(a["width"])}" height="{e(a["height"])}"'
     prio = 'fetchpriority="high"' if hero else 'loading="lazy"'
-    return f'<img src="{e(src)}"{dim} alt="{e(a["alt"])}" {prio} decoding="async"{style}>'
+    kind = "hero" if hero else "card"
+    return f'<img src="{e(src)}"{dim} alt="{e(a["alt"])}" {prio} decoding="async" data-sf-home="{kind}"{style}>'
 
 def card(a):
-    return (f'<article class="ini-card"><a href="{e(a["path"])}">{image_tag(a)}'
-            f'<span class="eyebrow">{e(a["section"])}</span><h3>{e(a["title"])}</h3></a>'
-            f'<p style="font-size:.72rem;line-height:1.4;margin:.4rem 0 0;color:var(--legenda)">{a["credit"]}</p></article>')
+    summary = a.get("summary") or a.get("description") or ""
+    credit = a.get("credit") or ""
+    credit_html = (f'<details class="ini-card-credit"><summary aria-label="Créditos da imagem" title="Créditos da imagem">'
+                   f'<span aria-hidden="true">ⓘ</span></summary><div class="ini-credit-panel">{credit}</div></details>'
+                   if credit else "")
+    desc = f'<p class="ini-card-resumo">{e(summary)}</p>' if summary else ""
+    return (f'<article class="ini-card"><a class="ini-card-link" href="{e(a["path"])}">{image_tag(a)}'
+            f'<span class="eyebrow">{e(a["section"])}</span><h3>{e(a["title"])}</h3>{desc}</a>'
+            f'{credit_html}</article>')
 
 def section(title, id_, items):
     return (f'<section class="ini-sec ini-baixo" aria-labelledby="{id_}"><div class="ini-cab">'

@@ -6,13 +6,49 @@
     <atom:link href="https://www.serraseformas.com.br/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Biblioteca brasileira de marcenaria em português: ferramentas manuais, afiação, máquinas, encaixes, madeiras, acabamento, projetos e história do mobiliário, com as fontes citadas em cada artigo.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:00:00 -0300</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:00:00 -0300</lastBuildDate>
     <image>
       <url>https://www.serraseformas.com.br/media/logo-96.png</url>
       <title>Serras &amp; Formas</title>
       <link>https://www.serraseformas.com.br/</link>
     </image>
     <item><title>Como escolher a madeira ideal para cadeiras, bancos e mesas</title><link>https://www.serraseformas.com.br/artigo-madeira-para-cadeiras-bancos-e-mesas.html</link><guid isPermaLink="true">https://www.serraseformas.com.br/artigo-madeira-para-cadeiras-bancos-e-mesas.html</guid><description>Compare 14 madeiras para pés, travessas, encostos e tampos. Veja como o sentido das fibras, o peso e os encaixes mudam a escolha para cada móvel.</description><category>Madeiras</category><pubDate>Sat, 26 Dec 2026 10:00:00 -0300</pubDate></item>
+    <item>
+      <title>Qual madeira escolher para o tampo da mesa de jantar?</title>
+      <link>https://www.serraseformas.com.br/artigo-madeira-para-tampo-de-mesa-de-jantar.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-madeira-para-tampo-de-mesa-de-jantar.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Madeiras</category>
+      <description>Compare freijó, muiracatiara, pau-ferro e roxinho para uma mesa de madeira maciça. Veja peso, dureza e fotos da mesma amostra antes e depois do acabamento.</description>
+    </item>
+    <item>
+      <title>Quais são as melhores madeiras para portas, janelas e esquadrias?</title>
+      <link>https://www.serraseformas.com.br/artigo-madeiras-para-portas-janelas-esquadrias.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-madeiras-para-portas-janelas-esquadrias.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Madeiras</category>
+      <description>Compare 14 madeiras para portas, janelas, batentes e venezianas. Veja como a umidade afeta as folgas e como escolher ferragens para uma porta pivotante.</description>
+    </item>
+    <item>
+      <title>As melhores madeiras brasileiras para pisos, assoalhos e escadas</title>
+      <link>https://www.serraseformas.com.br/artigo-melhores-madeiras-para-pisos-assoalhos-escadas.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-melhores-madeiras-para-pisos-assoalhos-escadas.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Madeiras</category>
+      <description>Compare ipê, cumaru, jatobá e outras madeiras para pisos e escadas. Veja dureza Janka, densidade, estabilidade e opções para casas com cães.</description>
+    </item>
+    <item>
+      <title>Principais madeiras brasileiras e seus usos na marcenaria</title>
+      <link>https://www.serraseformas.com.br/artigo-principais-madeiras-brasileiras-e-seus-usos-na-marcenaria.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-principais-madeiras-brasileiras-e-seus-usos-na-marcenaria.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Madeiras</category>
+      <description>Compare 15 madeiras nativas e 3 exóticas cultivadas no Brasil por uso, densidade, dureza, preço e facilidade de corte. Escolha a madeira para seu projeto.</description>
+    </item>
     <item>
       <title>Caixa e espiga: um formão na furadeira de bancada</title>
       <link>https://www.serraseformas.com.br/artigo-formao-furadeira-caixa-e-espiga.html</link>
@@ -22,6 +58,79 @@
       <category>Técnicas e encaixes</category>
       <description>Aprenda como Nick Engler usa o avanço vertical da furadeira de bancada, desligada da tomada, para retificar o furo de um encaixe de caixa e espiga.</description>
     </item>
+    <item>
+      <title>Cetol Stain Balance ou Classic? Como planejar as demãos</title>
+      <link>https://www.serraseformas.com.br/artigo-cetol-sparlack.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-cetol-sparlack.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Compare os tempos de aplicação da linha Sparlack e descubra quando o Cetol Stain Exterior exige uma quarta demão.</description>
+    </item>
+    <item>
+      <title>Osmocolor Montana: Transparente, UV Glass ou UV Gold?</title>
+      <link>https://www.serraseformas.com.br/artigo-osmocolor-montana.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-osmocolor-montana.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Três amostras de uma prancha ajudam a escolher o tom da porta. Conheça também as versões específicas para deck.</description>
+    </item>
+    <item>
+      <title>Seladora Balance da Sparlack: quando lixar o móvel?</title>
+      <link>https://www.serraseformas.com.br/artigo-seladora-sparlack.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-seladora-sparlack.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Como preparar seis frentes de gaveta em conjunto e identificar a hora de lixar sem atravessar o acabamento nas quinas.</description>
+    </item>
+    <item>
+      <title>Seladora Suvinil antes da cera ou do verniz em armários</title>
+      <link>https://www.serraseformas.com.br/artigo-seladora-suvinil.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-seladora-suvinil.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Um teste em duas faixas da mesma prateleira mostra se vale a pena preencher os poros antes do acabamento.</description>
+    </item>
+    <item>
+      <title>Stain ou verniz para renovar um portão de madeira?</title>
+      <link>https://www.serraseformas.com.br/artigo-stain-ou-verniz.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-stain-ou-verniz.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>O que observar junto à fechadura, nas pontas das réguas e sob a cobertura antes de escolher o próximo acabamento.</description>
+    </item>
+    <item>
+      <title>Stain Suvinil para pergolados: área, demãos e secagem</title>
+      <link>https://www.serraseformas.com.br/artigo-stain-suvinil.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-stain-suvinil.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Aprenda a calcular a área real das travessas e a distribuir o serviço conforme os intervalos de secagem.</description>
+    </item>
+    <item>
+      <title>Verniz Sparlack Extra Marítimo ou Balance para janelas?</title>
+      <link>https://www.serraseformas.com.br/artigo-vernizes-sparlack.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-vernizes-sparlack.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Uma janela precisa fechar à noite. Veja como a versão do verniz muda o horário de aplicação e a conta do rendimento.</description>
+    </item>
+    <item>
+      <title>Vernizes Suvinil para portas: Dupla, Tripla ou Máxima Proteção?</title>
+      <link>https://www.serraseformas.com.br/artigo-vernizes-suvinil.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-vernizes-suvinil.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Compare o brilho, a resistência à maresia e o intervalo entre demãos antes de desmontar a porta de entrada.</description>
+    </item>
+    <item><title>Serras de fita: marcas, modelos e tipos de guia</title><link>https://www.serraseformas.com.br/artigo-serras-de-fita-semelhantes-harvey-hw616.html</link><guid isPermaLink="true">https://www.serraseformas.com.br/artigo-serras-de-fita-semelhantes-harvey-hw616.html</guid><pubDate>Sun, 20 Dec 2026 22:00:00 -0300</pubDate><dc:creator>Alexandre Charão</dc:creator><category>Máquinas</category><description>Compare os tipos de guia de serras de fita Harvey, Laguna, Grizzly e Axminster. Identifique rolamentos e pastilhas antes de consultar uma regulagem.</description></item>
     <item>
       <title>Verniz para madeira: como escolher o tipo</title>
       <link>https://www.serraseformas.com.br/artigo-vernizes-farben-madeira.html</link>
@@ -76,7 +185,15 @@
       <category>Oficina</category>
       <description>Veja como construir um baú compacto de ferramentas com gavetas, tampa, divisórias e travas, inspirado no projeto de Mike Pekovich.</description>
     </item>
-    <item><title>Serras de fita: marcas, modelos e tipos de guia</title><link>https://www.serraseformas.com.br/artigo-serras-de-fita-semelhantes-harvey-hw616.html</link><guid isPermaLink="true">https://www.serraseformas.com.br/artigo-serras-de-fita-semelhantes-harvey-hw616.html</guid><pubDate>Sun, 20 Dec 2026 22:00:00 -0300</pubDate><dc:creator>Alexandre Charão</dc:creator><category>Máquinas</category><description>Compare os tipos de guia de serras de fita Harvey, Laguna, Grizzly e Axminster. Identifique rolamentos e pastilhas antes de consultar uma regulagem.</description></item>
+    <item>
+      <title>Como limpar pincéis de verniz sem estragá-los</title>
+      <link>https://www.serraseformas.com.br/artigo-como-limpar-pinceis-de-verniz.html</link>
+      <guid isPermaLink="true">https://www.serraseformas.com.br/artigo-como-limpar-pinceis-de-verniz.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 -0300</pubDate>
+      <dc:creator>Alexandre Charão</dc:creator>
+      <category>Acabamento</category>
+      <description>Veja como limpar pincéis e trinchas após o verniz, escolher entre água e sabão, aguarrás ou thinner e separar corretamente os resíduos para descarte.</description>
+    </item>
     <item>
       <title>Como trocar as facas do desengrosso Makita 2012NB</title>
       <link>https://www.serraseformas.com.br/artigo-troca-facas-desengrosso-makita-2012nb.html</link>

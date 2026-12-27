@@ -99,7 +99,7 @@ DESCRICOES = {
     "artigo-sergio-rodrigues-conforto-e-madeira.html": "Conheça a história de Sérgio Rodrigues, da Oca à poltrona Mole. Veja as cadeiras Oscar e Kilin, o banco Mocho e como madeira, couro e palhinha dialogam.",
     "artigo-lina-bo-bardi-beleza-do-essencial.html": "As cadeiras Girafa e Frei Egídio e o mobiliário de uso coletivo do Sesc Pompeia na obra de Lina Bo Bardi.",
     "artigo-solventes-thinner-aguarras-querosene.html": "Descubra qual diluente usar em vernizes, esmaltes e seladoras de madeira, quando limpar as ferramentas e por que o querosene não é substituto universal.",
-    "artigo-thinner-aguarras-querosene-origens-e-quimica.html": "Aguarrás, querosene e thinner são a mesma coisa? Conheça a origem, a composição e as diferenças de evaporação e compatibilidade entre esses produtos.",
+    "artigo-thinner-aguarras-querosene-origens-e-quimica.html": "Aguarrás e querosene têm composições diferentes. Veja como se distinguem do thinner e confira por que a ficha do verniz indica qual diluente usar.",
     "artigo-como-limpar-pinceis-de-verniz.html": "Veja como limpar pincéis e trinchas após o verniz, escolher entre água e sabão, aguarrás ou thinner e separar corretamente os resíduos para descarte.",
     "artigo-do-que-e-feita-uma-lixa.html": "Conheça o suporte, o adesivo e os grãos abrasivos de uma lixa para madeira. Entenda como essas partes influenciam o corte, a durabilidade e a escolha.",
     "artigo-secar-e-armazenar-madeira.html": "Aprenda a secar e armazenar madeira em clima úmido com apoios alinhados, tabiques, ventilação e proteção da chuva. Saiba como acompanhar a umidade.",

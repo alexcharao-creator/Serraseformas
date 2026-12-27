@@ -668,3 +668,9 @@ h3.fab-cat{font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:upp
 .sf-share-status:empty{display:none}
 .sf-share-fallback{width:100%;margin:7px 0;padding:8px;font:14px/1.5 var(--sans,system-ui,sans-serif);box-sizing:border-box}
 @media print{.sf-compartilhar{display:none!important}}
+
+/* Moldura padrão para as fotos editoriais, inclusive capas. */
+.pg-artigo article :is(figure,.capa,.corpo) img:not(.icone,[src$=".svg"],.diagrama img){
+ box-sizing:border-box;
+ border:clamp(2px,.25vw,3px) solid var(--nogueira,#806044);
+}

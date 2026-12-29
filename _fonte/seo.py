@@ -80,6 +80,11 @@ TITULOS = {
     "artigo-lixas-graos-e-sequencia.html": "Qual lixa usar na madeira? Guia de granulometria",
 }
 DESCRICOES = {
+    "artigo-joaquim-tenreiro-leveza-da-madeira.html": "Das oficinas de móveis de estilo ao desenho moderno: a Poltrona Leve, a cadeira de três pés e a palhinha na obra de Joaquim Tenreiro.",
+    "artigo-jorge-zalszupin-madeira-moldada.html": "Como Jorge Zalszupin e a L’Atelier trabalharam o compensado moldado, da mesa Pétalas à poltrona Dinamarquesa, e o que essas curvas ensinam na oficina.",
+    "artigo-lina-bo-bardi-arte-de-sentar.html": "As cadeiras de Lina Bo Bardi: o Studio de Arte Palma, as poltronas de couro, o compensado e a Bowl de 1951, que se inclina sobre um aro de metal.",
+    "artigo-lina-bo-bardi-vida-e-historia.html": "Quem foi Lina Bo Bardi: de Roma a São Paulo, a Casa de Vidro, o MASP e os anos na Bahia da arquiteta que uniu madeira, cultura popular e design moderno.",
+    "artigo-moveis-dinamarqueses-vintage-lanoba-design.html": "Como a Lanoba Design garimpa móveis de meados do século XX em casas da Dinamarca e os restaura em Nova York, com Lars Noah Balderskilde e David Singh.",
     "artigo-regulagem-guia-inferior-serra-de-fita-harvey.html": "Veja como funciona a guia inferior da serra de fita, as pastilhas laterais e o apoio posterior. Fotos da Harvey HW616 e manual original como referência.",
     "artigo-regulagem-guia-superior-serra-de-fita-harvey.html": "Entenda como regular a guia superior da serra de fita, alinhar os rolamentos e conferir a lâmina. Exemplo ilustrado da Harvey HW616.",
     "artigo-serra-de-fita-harvey-hw616-manutencao.html": "Veja a revisão dos volantes, borrachas, tensão e alinhamento da lâmina, guias e manutenção periódica de uma serra de fita Harvey HW616.",
@@ -378,7 +383,7 @@ def ajustar_pagina(nome, s, secoes):
              "description": DESCR_SITE, "founder": {"@id": PESSOA_ID},
              "foundingLocation": {"@type": "Place", "name": LOCAL}, "knowsLanguage": "pt-BR"},
             {"@type": "Person", "@id": PESSOA_ID, "name": AUTOR, "url": DOM + SOBRE,
-             "description": "Aprendiz de marcenaria desde janeiro de 2020 e autor do Serras & Formas, em Petrópolis, RJ.",
+             "description": "Entusiasta da marcenaria e autor do Serras & Formas, em Petrópolis, RJ.",
              "homeLocation": {"@type": "Place", "name": LOCAL}, "knowsAbout": ASSUNTOS},
         ]}
         novo = script(grafo, "sf-entidades")
@@ -484,8 +489,8 @@ def gerar_llms(root, artigos, secoes, paginas):
         return item(DOM + ("" if p == "index.html" else p), t, ler_meta(s, "description") or "")
 
     linhas = [f"# {NOME}", "",
-              f"> Biblioteca brasileira de marcenaria em português, escrita por {AUTOR}, aprendiz de marcenaria "
-              "desde 2020, a partir da sua oficina em Petrópolis (RJ). Ferramentas manuais, afiação, máquinas, "
+              f"> Biblioteca brasileira de marcenaria em português, escrita por {AUTOR}, entusiasta da "
+              "marcenaria, a partir da sua oficina em Petrópolis (RJ). Ferramentas manuais, afiação, máquinas, "
               "encaixes, madeiras, acabamento, projetos e história do mobiliário.", "",
               "Site independente e sem fins comerciais. Cada artigo traz, no final, as fontes consultadas "
               "e os créditos das imagens. Ao citar um texto, indique o título do artigo e o endereço da página.", "",

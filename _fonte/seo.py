@@ -291,6 +291,26 @@ def secao_da_pagina(s, secoes):
     return m[1] if m and m[1] in secoes else None
 
 
+INSTAGRAM = "https://www.instagram.com/serraseformas/"
+
+
+def ligar_instagram(s):
+    """Garante o link do Instagram no rodapé, sem repetir o que a página já tem."""
+    if re.search(r'<a\b[^>]*href="' + re.escape(INSTAGRAM) + '"', s):
+        return s
+    nav = ('<nav aria-label="Serras &amp; Formas nas redes sociais">'
+           f'<a href="{INSTAGRAM}" rel="me">Instagram</a></nav>')
+    s, n = re.subn(r'(<div class="rod-links"><nav\b[^>]*>.*?</nav>)', lambda m: m[1] + nav, s, count=1, flags=re.S)
+    if not n and 'class="rodape"' not in s and "</main>" in s:
+        # Página montada à mão, sem o rodapé do site: rodapé curto com estilo próprio, fora da impressão.
+        s = s.replace("</main>", '</main>\n<style>@media print{.sf-rodape-curto{display:none!important}}</style>'
+                      '<footer class="sf-rodape-curto" style="max-width:760px;margin:0 auto;padding:24px 20px 40px;'
+                      'text-align:center;font:15px/1.6 Inter,Arial,sans-serif">'
+                      f'<a href="{INSTAGRAM}" rel="me" style="display:inline-block;padding:10px 12px;color:#65452F">'
+                      'Serras &amp; Formas no Instagram</a></footer>', 1)
+    return s
+
+
 def ajustar_pagina(nome, s, secoes):
     if "</head>" not in s:
         return s, None
@@ -408,6 +428,7 @@ def ajustar_pagina(nome, s, secoes):
     s = re.sub(r'((?:href|src)=["\'](?:\./)?(?:style\.css|site\.js))(?:\?v=[^"\']*)?(["\'])',
                lambda m: m[1] + "?v=sf85" + m[2], s)
     s = preencher_alt(s)
+    s = ligar_instagram(s)
     return s, info
 
 

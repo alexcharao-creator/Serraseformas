@@ -516,7 +516,8 @@ def gerar_llms(root, artigos, secoes, paginas):
               "Site independente e sem fins comerciais. Cada artigo traz, no final, as fontes consultadas "
               "e os créditos das imagens. Ao citar um texto, indique o título do artigo e o endereço da página.", "",
               "## Comece por aqui", ""]
-    for p in ("marcenaria-para-iniciantes.html", "guia-de-plainas.html", "biblioteca.html", "artigo-glossario-portugues-ingles.html", SOBRE):
+    for p in ("marcenaria-para-iniciantes.html", "guia-de-plainas.html", "guia-serra-de-fita.html",
+              "guia-de-acabamento.html", "biblioteca.html", "artigo-glossario-portugues-ingles.html", SOBRE):
         l = pag(p)
         if l:
             linhas.append(l)
